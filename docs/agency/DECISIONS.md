@@ -1,0 +1,18 @@
+# Registro de decisões
+
+| # | Data | Decisão | Motivo | Reversível? |
+|---|---|---|---|---|
+| D1 | 05/12/2026 | Trabalho em branch local `rebrand-memoria-de-calculo`, sem push | Publicação exige autorização do Lucas | Sim |
+| D2 | 05/12/2026 | Conceito "Memória de cálculo" (A) em vez de Planta de sistemas (B) ou Bancada experimental (C) | Pontuação 29/20/10 em `CREATIVE-DIRECTION.md` | Sim |
+| D3 | 05/12/2026 | Manter site estático no GitHub Pages; gerador próprio em Node sem dependências | Plataforma adequada; sem acesso ao npm no ambiente; menos manutenção | Sim; migração para Astro documentada |
+| D4 | 05/12/2026 | Remover a cena 3D (Three.js + GLB de 4,7 MB), cursor e partículas | Não servem ao posicionamento; custo de performance; dependência de CDN | Sim, via `git show e071181:assets/java_logo.glb` |
+| D5 | 05/12/2026 | Remover `assets/vendor`, `forms/` e imagens do template | Não usados; PHP não executa no GitHub Pages | Sim, pelo histórico |
+| D6 | 05/12/2026 | Revisor de NF-e como projeto principal | Projeto mais recente, público, testado e alinhado à trajetória fiscal | — |
+| D7 | 05/12/2026 | GeoSafra não incluído | Sem repositório ou documentação verificável | Adicionar em `projects.mjs` quando houver fonte |
+| D8 | 05/12/2026 | Instagram removido dos contatos; e-mail adicionado | E-mail já é público no README do perfil; Instagram é pessoal | Sim |
+| D9 | 05/12/2026 | Fontes auto-hospedadas (Bitter, Fira Sans, Anonymous Pro) em WOFF | Sem requisições a terceiros; o ambiente não tinha compressor WOFF2 | Converter para WOFF2 reduz ~30% |
+| D10 | 05/12/2026 | Versão em inglês completa (home e estudos de caso) | Recrutadores e líderes técnicos de fora do Brasil; custo baixo com o conteúdo em dados | Sim |
+| D11 | 05/12/2026 | Memória de cálculo da home é fictícia e rotulada como tal | Não expor notas reais; os valores seguem as regras do motor (CST 20, redução de base, carga de 7%) | — |
+| D12 | 05/12/2026 | Controle de abastecimento e todo-list retirados | Sem repositório ou evidência (abastecimento) e redundante com a API de usuários (todo-list), conforme o conselho | Sim |
+| D13 | 05/12/2026 | Página antiga do Pomodoro deixou de ser apontada para a raiz | O link anterior levava ao próprio portfólio; agora aponta para `/pomodoro/` publicado | — |
+| D14 | 05/12/2026 | Correções do conselho independente aplicadas (ver QUALITY-REPORT) | Afirmações sem prova sobre faturamento e piloto; JPA atribuído ao projeto errado | — |
