@@ -1,5 +1,5 @@
-// Templates do site. Funções puras: recebem dados e devolvem HTML como string.
-import { SITE_URL, person, ui, home } from './content/site.mjs';
+// Templates do site (v2 "Livro-razão ao vivo"). Funções puras: dados → HTML.
+import { SITE_URL, person, ui, home, live } from './content/site.mjs';
 import { projects, lab } from './content/projects.mjs';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -24,11 +24,16 @@ export const routes = {
 };
 
 const external = (href, label, extra = '') => html`<a href="${href}" rel="noopener" ${raw(extra)}>${label}<span class="ext" aria-hidden="true">↗</span></a>`;
+const pad = (n) => String(n).padStart(2, '0');
 
 export const markSvg = (size = 28) => html`<svg class="mark-svg" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg>`;
 
-function layout({ locale, path, alt, title, description, body, jsonLd, type = 'website' }) {
+/** Divide um texto em palavras para revelações tipográficas, mantendo o texto acessível. */
+const words = (text) => text.split(' ').map((w) => html`<span class="w"><span>${w}</span></span> `);
+
+function layout({ locale, path, alt, title, description, body, jsonLd, type = 'website', pageClass = '' }) {
   const t = ui[locale];
+  const l = live[locale];
   const other = locale === 'pt' ? 'en' : 'pt';
   const canonical = SITE_URL + path;
   const navBase = path === routes.home[locale] ? '' : routes.home[locale];
@@ -43,8 +48,8 @@ function layout({ locale, path, alt, title, description, body, jsonLd, type = 'w
 <link rel="alternate" hreflang="${ui.pt.lang}" href="${SITE_URL + alt.pt}">
 <link rel="alternate" hreflang="en" href="${SITE_URL + alt.en}">
 <link rel="alternate" hreflang="x-default" href="${SITE_URL + alt.pt}">
-<meta name="theme-color" content="#f6f8f2">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark">
 <meta name="author" content="${esc(person.fullName)}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="Lucas Souza">
@@ -59,15 +64,18 @@ function layout({ locale, path, alt, title, description, body, jsonLd, type = 'w
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/bitter-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="/assets/fonts/fira-sans-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/anton-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('ls-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('first-visit');sessionStorage.setItem('ls-seen','1')}}catch(e){}})(document.documentElement)</script>
 <script src="/assets/js/site.js" defer></script>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
-<body>
+<body class="${pageClass}">
 <a class="skip" href="#conteudo">${esc(t.skip)}</a>
+<div class="loader" aria-hidden="true"><span class="loader-label">${esc(l.loader)}</span><span class="loader-count">000</span><span class="loader-bar"></span></div>
+<div class="wipe" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
 <header class="masthead">
   <a class="brand" href="${routes.home[locale]}" aria-label="${esc(t.homeLabel)}">${markSvg()}<span>Lucas Souza</span></a>
   <nav class="nav" aria-label="${locale === 'pt' ? 'Principal' : 'Main'}">
@@ -81,21 +89,20 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 ${body}
 </main>
 <footer class="colophon">
-  <div class="colophon-inner">
-    <a class="brand" href="${routes.home[locale]}">${markSvg(22)}<span>Lucas Souza</span></a>
-    <p>${esc(t.footer)} ${external('https://github.com/lucassadvjr/lucassadvjr.github.io', t.sourceLink)}</p>
-    <p>© <span data-year>2026</span> ${esc(person.fullName)}</p>
-  </div>
+  <a class="brand" href="${routes.home[locale]}">${markSvg(22)}<span>Lucas Souza</span></a>
+  <p>${esc(t.footer)} ${external('https://github.com/lucassadvjr/lucassadvjr.github.io', t.sourceLink)}</p>
+  <p class="clock"><span>${esc(l.localTime)}</span> <time data-clock>--:--</time></p>
+  <p>© <span data-year>2026</span> ${esc(person.fullName)}</p>
 </footer>
 </body>
 </html>
 `;
 }
 
-function printout(p, animate = true) {
+function printout(p) {
   const openWords = new Set(['pendente', 'open']);
   return html`
-<figure class="printout${animate ? '' : ' case-figure'}" aria-label="${p.label}" ${raw(animate ? 'data-animate' : '')}>
+<figure class="printout" aria-label="${p.label}">
   <div class="paper">
     <p class="pr-head" aria-hidden="true">${p.head}</p>
     <table class="pr-table">
@@ -107,82 +114,99 @@ function printout(p, animate = true) {
     <p class="pr-foot">${p.foot}</p>
   </div>
   <p class="stamp" aria-hidden="true"><span>${p.stamp[0]}</span><span>${p.stamp[1]}</span></p>
-  <button class="replay" type="button" hidden>${p.replay}</button>
 </figure>`;
 }
 
-function picture(name, w, h, alt, sizes, eager = false) {
-  return html`<img src="/assets/img/work/${name}-800.webp" srcset="/assets/img/work/${name}-800.webp 800w, /assets/img/work/${name}-1600.webp 1600w" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}" ${raw(eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"')}>`;
+function picture(name, w, h, alt, sizes) {
+  return html`<img src="/assets/img/work/${name}-800.webp" srcset="/assets/img/work/${name}-800.webp 800w, /assets/img/work/${name}-1600.webp 1600w" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
 }
 
-function projectRecord(p, locale, index) {
+function layers(project, locale) {
+  const c = project[locale];
+  return html`<ol class="layers" aria-label="${c.flowTitle}">${c.flow.map(([k, v], i) => html`<li style="--i:${i}"><b>${k}</b><span>${v}</span></li>`)}</ol>`;
+}
+
+function panel(p, locale, i, total) {
   const c = p[locale];
   const t = ui[locale];
-  if (p.caseStudy) {
-    const href = routes.case(p.slug)[locale];
-    return html`
-<article class="record${index === 0 ? ' record-lead' : ''}" aria-labelledby="p-${p.slug}">
-  <header class="record-head">
-    <p class="record-kind">${c.kind}</p>
-    <h3 id="p-${p.slug}"><a href="${href}">${c.name}</a></h3>
-    <p class="record-summary">${c.summary}</p>
-  </header>
-  <dl class="fields">
-    ${c.fields.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}
-  </dl>
-  <div class="record-foot">
-    <ul class="stack" aria-label="${t.techLabel}">${p.stack.map((s) => html`<li>${s}</li>`)}</ul>
-    <p class="record-links"><a class="cta" href="${href}">${t.caseCta}<span class="sr-only">: ${c.name}</span></a>${p.repo ? external(p.repo, t.repo, `aria-label="${esc(t.repo)}: ${esc(c.name)}"`) : ''}</p>
-  </div>
-</article>`;
-  }
+  const l = live[locale];
+  const href = p.caseStudy ? routes.case(p.slug)[locale] : null;
+  let visual;
+  if (p.slug === 'revisor-nfe') visual = printout(home[locale].printout);
+  else if (p.caseStudy) visual = layers(p, locale);
+  else visual = html`<figure class="shot">${picture(p.images[0][0], p.images[0][1], p.images[0][2], c.alts[0], '(min-width: 900px) 45vw, 92vw')}</figure>`;
   return html`
-<article class="record record-small" aria-labelledby="p-${p.slug}">
-  <figure class="shot">${picture(p.images[0][0], p.images[0][1], p.images[0][2], c.alts[0], '(min-width: 900px) 40vw, 92vw')}</figure>
-  <div>
-    <p class="record-kind">${c.kind}</p>
-    <h4 id="p-${p.slug}">${c.name}</h4>
-    <p class="record-summary">${c.summary}</p>
+<article class="panel" aria-labelledby="p-${p.slug}" ${raw(href ? `data-cursor="${esc(l.cursorCase)}"` : '')}>
+  <div class="panel-copy">
+    <p class="panel-index"><span>${pad(i + 1)}</span>/${pad(total)}</p>
+    <p class="panel-kind">${c.kind}</p>
+    <h3 id="p-${p.slug}">${href ? html`<a href="${href}">${c.name}</a>` : c.name}</h3>
+    <p class="panel-summary">${c.summary}</p>
+    ${c.fields ? html`<dl class="fields">${c.fields.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>` : ''}
     <ul class="stack" aria-label="${t.techLabel}">${p.stack.map((s) => html`<li>${s}</li>`)}</ul>
-    ${p.repo ? html`<p class="record-links">${external(p.repo, t.repo, `aria-label="${esc(t.repo)}: ${esc(c.name)}"`)}</p>` : ''}
+    <p class="panel-links">
+      ${href ? html`<a class="cta cta-solid" href="${href}">${t.caseCta}<span class="sr-only">: ${c.name}</span></a>` : ''}
+      ${p.repo ? external(p.repo, t.repo, `aria-label="${esc(t.repo)}: ${esc(c.name)}"`) : ''}
+    </p>
   </div>
+  <div class="panel-visual">${visual}</div>
 </article>`;
 }
 
 export function renderHome(locale) {
   const h = home[locale];
   const t = ui[locale];
+  const l = live[locale];
   const lead = projects.find((p) => p.caseStudy);
+  const marquee = [...l.marquee, ...l.marquee];
   const body = html`
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <h1 id="hero-title">${h.hero.title}</h1>
-    <p class="hero-lead">${h.hero.lead}</p>
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="hero-meta">
+    <p>${l.role}</p>
+    <p>${l.place}</p>
     <p class="hero-status"><span class="dot" aria-hidden="true"></span>${h.hero.status}</p>
+  </div>
+  <h1 id="hero-title" class="hero-title">${l.heroLines.map((line, i) => html`<span class="line" style="--l:${i}"><span>${line}</span></span>`)}</h1>
+  <div class="hero-foot">
+    <p class="hero-lead">${h.hero.lead}</p>
     <p class="hero-actions">
       <a class="cta cta-solid" href="${routes.case(lead.slug)[locale]}">${h.hero.primary}</a>
       <a class="cta" href="mailto:${person.email}">${h.hero.secondary}</a>
     </p>
+    <p class="counter" aria-hidden="true"><span data-count>0000</span>${l.counter}</p>
   </div>
-  ${printout(h.printout)}
 </section>
 
-<section class="section" id="casos" aria-labelledby="casos-title">
-  <div class="section-head"><h2 id="casos-title">${h.work.title}</h2><p>${h.work.intro}</p></div>
-  ${projects.filter((p) => p.caseStudy).map((p, i) => projectRecord(p, locale, i))}
-  <h3 class="subhead">${h.work.more}</h3>
-  <div class="small-records">${projects.filter((p) => !p.caseStudy).map((p) => projectRecord(p, locale, 1))}</div>
+<section class="manifesto" id="manifesto" aria-label="${locale === 'pt' ? 'Manifesto' : 'Manifesto'}">
+  <p class="manifesto-text">${words(l.manifesto)}</p>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">${marquee.map((m) => html`<span>${m}</span><b>✓</b>`)}</div></div>
+
+<section class="work" id="casos" aria-labelledby="casos-title">
+  <header class="work-head">
+    <h2 id="casos-title" class="display">${h.work.title}</h2>
+    <p>${h.work.intro}</p>
+    <p class="work-hint" aria-hidden="true">${l.galleryHint}</p>
+  </header>
+  <div class="gallery">
+    <div class="gallery-sticky">
+      <div class="gallery-track">${projects.map((p, i) => panel(p, locale, i, projects.length))}</div>
+      <div class="gallery-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
 </section>
 
 <section class="section" id="metodo" aria-labelledby="metodo-title">
-  <div class="section-head"><h2 id="metodo-title">${h.method.title}</h2><p>${h.method.intro}</p></div>
-  <ul class="principles">
+  <div class="section-head"><h2 id="metodo-title" class="display">${h.method.title}</h2><p>${h.method.intro}</p></div>
+  <ol class="principles">
     ${h.method.items.map(([k, v]) => html`<li><h3 class="principle">${k}</h3><p>${v}</p></li>`)}
-  </ul>
+  </ol>
 </section>
 
 <section class="section" id="competencias" aria-labelledby="competencias-title">
-  <div class="section-head"><h2 id="competencias-title">${h.skills.title}</h2><p>${h.skills.intro}</p></div>
+  <div class="section-head"><h2 id="competencias-title" class="display">${h.skills.title}</h2><p>${h.skills.intro}</p></div>
   <div class="table-wrap">
     <table class="ledger">
       <thead><tr><th scope="col">${locale === 'pt' ? 'Problema' : 'Problem'}</th><th scope="col">${locale === 'pt' ? 'Com o quê' : 'With what'}</th><th scope="col">${h.skills.evidenceLabel}</th></tr></thead>
@@ -192,38 +216,41 @@ export function renderHome(locale) {
 </section>
 
 <section class="section" id="trajetoria" aria-labelledby="trajetoria-title">
-  <div class="section-head"><h2 id="trajetoria-title">${h.path.title}</h2><p>${h.path.intro}</p></div>
+  <div class="section-head"><h2 id="trajetoria-title" class="display">${h.path.title}</h2><p>${h.path.intro}</p></div>
   <div class="path">
     <ol class="timeline">
-      ${h.path.items.map(([when, role, org, text]) => html`<li><p class="when">${when}</p><h3>${role}</h3><p class="org">${org}</p><p>${text}</p></li>`)}
+      ${h.path.items.map(([when, role, org, text]) => html`<li><p class="when">${when}</p><div><h3>${role}</h3><p class="org">${org}</p><p>${text}</p></div></li>`)}
     </ol>
-    <figure class="portrait"><figcaption>${person.fullName}</figcaption><img src="/assets/img/work/lucas-souza-360.webp" srcset="/assets/img/work/lucas-souza-360.webp 360w, /assets/img/work/lucas-souza-720.webp 720w" sizes="(min-width: 900px) 280px, 60vw" width="360" height="450" alt="${h.path.photoAlt}" loading="lazy" decoding="async"></figure>
+    <figure class="portrait"><img src="/assets/img/work/lucas-souza-360.webp" srcset="/assets/img/work/lucas-souza-360.webp 360w, /assets/img/work/lucas-souza-720.webp 720w" sizes="(min-width: 900px) 300px, 70vw" width="360" height="450" alt="${h.path.photoAlt}" loading="lazy" decoding="async"><figcaption>${person.fullName}</figcaption></figure>
   </div>
 </section>
 
 <section class="section" id="bancada" aria-labelledby="bancada-title">
-  <div class="section-head"><h2 id="bancada-title">${h.lab.title}</h2><p>${h.lab.intro}</p></div>
+  <div class="section-head"><h2 id="bancada-title" class="display">${h.lab.title}</h2><p>${h.lab.intro}</p></div>
   <ul class="lab">
-    ${lab.map((l) => html`<li>
-      <h3>${l.name}</h3>
-      <p>${l[locale]}</p>
-      <p class="lab-stack">${locale === 'en' && l.stackEn ? l.stackEn : l.stack}</p>
-      <p class="lab-links">${l.url ? external(l.url, t.live, `aria-label="${esc(t.live)}: ${esc(l.name)}"`) : ''}${l.repo ? external(l.repo, t.repo, `aria-label="${esc(t.repo)}: ${esc(l.name)}"`) : ''}</p>
+    ${lab.map((item) => html`<li>
+      <h3>${item.name}</h3>
+      <p>${item[locale]}</p>
+      <p class="lab-stack">${item.stack}</p>
+      <p class="lab-links">${item.url ? external(item.url, t.live, `aria-label="${esc(t.live)}: ${esc(item.name)}"`) : ''}${item.repo ? external(item.repo, t.repo, `aria-label="${esc(t.repo)}: ${esc(item.name)}"`) : ''}</p>
     </li>`)}
   </ul>
 </section>
 
 <section class="contact" id="contato" aria-labelledby="contato-title">
-  <div class="contact-inner">
-    <h2 id="contato-title">${h.contact.title}</h2>
+  <h2 id="contato-title" class="contact-title"><span class="line"><span>${l.contactBig[0]}</span></span> <span class="line"><span>${l.contactBig[1]}</span></span></h2>
+  <div class="contact-grid">
     <p class="contact-body">${h.contact.body}</p>
-    <p class="contact-email"><span class="contact-label">${h.contact.emailLabel}</span><a href="mailto:${person.email}">${person.email}</a><button class="copy" type="button" data-copy="${person.email}" data-done="${h.contact.copied}" hidden>${h.contact.copy}</button><span class="copy-status" role="status"></span></p>
-    <p class="contact-label">${h.contact.others}</p>
-    <ul class="channels">
-      <li>${external(person.links.linkedin, 'LinkedIn')}</li>
-      <li>${external(person.links.github, 'GitHub')}</li>
-      <li>${external(person.links.whatsapp, `WhatsApp ${person.whatsappLabel}`)}</li>
-    </ul>
+    <div>
+      <p class="contact-email"><span class="contact-label">${h.contact.emailLabel}</span><a class="magnetic" href="mailto:${person.email}">${person.email}</a></p>
+      <p class="contact-copy"><button class="copy" type="button" data-copy="${person.email}" data-done="${h.contact.copied}" hidden>${h.contact.copy}</button><span class="copy-status" role="status"></span></p>
+      <p class="contact-label">${h.contact.others}</p>
+      <ul class="channels">
+        <li>${external(person.links.linkedin, 'LinkedIn')}</li>
+        <li>${external(person.links.github, 'GitHub')}</li>
+        <li>${external(person.links.whatsapp, `WhatsApp ${person.whatsappLabel}`)}</li>
+      </ul>
+    </div>
   </div>
 </section>`;
 
@@ -244,12 +271,13 @@ export function renderHome(locale) {
       sameAs: [person.links.github, person.links.linkedin],
     },
   };
-  return layout({ locale, path: routes.home[locale], alt: routes.home, title: h.title, description: h.description, body: String(body), jsonLd });
+  return layout({ locale, path: routes.home[locale], alt: routes.home, title: h.title, description: h.description, body: String(body), jsonLd, pageClass: 'page-home' });
 }
 
 export function renderCase(project, locale) {
   const c = project[locale];
   const t = ui[locale];
+  const l = live[locale];
   const cases = projects.filter((p) => p.caseStudy);
   const next = cases[(cases.indexOf(project) + 1) % cases.length];
   const alt = routes.case(project.slug);
@@ -257,47 +285,51 @@ export function renderCase(project, locale) {
 <article class="case" aria-labelledby="case-title">
   <header class="case-head">
     <p class="crumb"><a href="${routes.home[locale]}#casos">${t.backHome}</a></p>
-    <p class="record-kind">${c.kind}</p>
-    <h1 id="case-title">${c.title}</h1>
-    <p class="case-intro">${c.intro}</p>
-    <dl class="fields fields-facts">
-      ${c.facts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}
-      <div><dt>${t.techLabel}</dt><dd>${project.stack.join(', ')}</dd></div>
-    </dl>
-    ${project.repo ? html`<p class="record-links">${external(project.repo, `${t.repo}: github.com/lucassadvjr/${project.repo.split('/').pop()}`)}</p>` : ''}
+    <p class="panel-kind">${c.kind}</p>
+    <h1 id="case-title" class="case-title">${words(c.title)}</h1>
+    <div class="case-intro-grid">
+      <p class="case-intro">${c.intro}</p>
+      <dl class="fields fields-facts">
+        ${c.facts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}
+        <div><dt>${t.techLabel}</dt><dd>${project.stack.join(', ')}</dd></div>
+      </dl>
+    </div>
+    ${project.repo ? html`<p class="panel-links">${external(project.repo, `${t.repo}: github.com/lucassadvjr/${project.repo.split('/').pop()}`)}</p>` : ''}
   </header>
 
-  ${c.sections.map((s, i) => html`<section class="case-section"><h2>${s.heading}</h2>${s.body.map((p) => html`<p>${p}</p>`)}${i === 1 && project.slug === 'revisor-nfe' ? printout(home[locale].printout, false) : ''}</section>`)}
+  ${c.sections.map((s, i) => html`<section class="case-section"><h2>${s.heading}</h2><div class="case-body">${s.body.map((p) => html`<p>${p}</p>`)}${i === 1 && project.slug === 'revisor-nfe' ? printout(home[locale].printout) : ''}</div></section>`)}
 
-  <section class="case-section case-wide" aria-labelledby="flow-title">
+  <section class="case-section" aria-labelledby="flow-title">
     <h2 id="flow-title">${c.flowTitle}</h2>
-    <p>${c.flowIntro}</p>
-    <ol class="flow">${c.flow.map(([k, v]) => html`<li><h3>${k}</h3><p>${v}</p></li>`)}</ol>
+    <div class="case-body">
+      <p>${c.flowIntro}</p>
+      <ol class="flow">${c.flow.map(([k, v]) => html`<li><h3>${k}</h3><p>${v}</p></li>`)}</ol>
+    </div>
   </section>
 
-  <section class="case-section case-wide" aria-labelledby="dec-title">
+  <section class="case-section" aria-labelledby="dec-title">
     <h2 id="dec-title">${c.decisionsTitle}</h2>
-    <div class="decisions">${c.decisions.map(([k, v, why]) => html`<div class="decision"><h3>${k}</h3><p>${v}</p><p class="why">${why}</p></div>`)}</div>
+    <div class="case-body decisions">${c.decisions.map(([k, v, why]) => html`<div class="decision"><h3>${k}</h3><p>${v}</p><p class="why">${why}</p></div>`)}</div>
   </section>
 
   <section class="case-section" aria-labelledby="ver-title">
     <h2 id="ver-title">${c.verifyTitle}</h2>
-    <ul class="checks">${c.verify.map((v) => html`<li>${v}</li>`)}</ul>
+    <ul class="case-body checks">${c.verify.map((v) => html`<li>${v}</li>`)}</ul>
   </section>
 
   <section class="case-section" aria-labelledby="lim-title">
     <h2 id="lim-title">${c.limitsTitle}</h2>
-    <ul class="checks checks-open">${c.limits.map((v) => html`<li>${v}</li>`)}</ul>
+    <ul class="case-body checks checks-open">${c.limits.map((v) => html`<li>${v}</li>`)}</ul>
   </section>
 
   <section class="case-section" aria-labelledby="learn-title">
     <h2 id="learn-title">${c.learnedTitle}</h2>
-    <p class="learned">${c.learned}</p>
+    <p class="case-body learned">${c.learned}</p>
   </section>
 
-  <nav class="case-next" aria-label="${t.nextCase}">
-    <p class="contact-label">${t.nextCase}</p>
-    <a href="${routes.case(next.slug)[locale]}">${next[locale].title}</a>
+  <nav class="case-next" aria-label="${t.nextCase}" data-cursor="${l.cursorOpen}">
+    <p>${t.nextCase}</p>
+    <a href="${routes.case(next.slug)[locale]}">${next[locale].name}</a>
   </nav>
 </article>`;
   const jsonLd = {
@@ -311,18 +343,18 @@ export function renderCase(project, locale) {
     programmingLanguage: project.languages,
     author: { '@type': 'Person', name: person.fullName, url: SITE_URL + routes.home[locale] },
   };
-  return layout({ locale, path: alt[locale], alt, title: `${c.title} | Lucas Souza`, description: c.description, body: String(body), jsonLd, type: 'article' });
+  return layout({ locale, path: alt[locale], alt, title: `${c.title} | Lucas Souza`, description: c.description, body: String(body), jsonLd, type: 'article', pageClass: 'page-case' });
 }
 
 export function renderNotFound() {
   const body = html`
 <section class="notfound" aria-labelledby="nf-title">
-  <p class="stamp stamp-static" aria-hidden="true"><span>404</span><span>não confere</span></p>
+  <p class="notfound-code" aria-hidden="true">404</p>
   <h1 id="nf-title">${ui.pt.notFoundTitle}</h1>
   <p>${ui.pt.notFoundBody} <a href="/">${ui.pt.backHome}</a>.</p>
   <p lang="en">${ui.en.notFoundBody} <a href="/en/">${ui.en.backHome}</a>.</p>
 </section>`;
-  return layout({ locale: 'pt', path: '/404.html', alt: routes.home, title: `${ui.pt.notFoundTitle} | Lucas Souza`, description: ui.pt.notFoundBody, body: String(body) })
+  return layout({ locale: 'pt', path: '/404.html', alt: routes.home, title: `${ui.pt.notFoundTitle} | Lucas Souza`, description: ui.pt.notFoundBody, body: String(body), pageClass: 'page-404' })
     .replace('<link rel="canonical" href="https://lucassadvjr.github.io/404.html">', '<meta name="robots" content="noindex">');
 }
 

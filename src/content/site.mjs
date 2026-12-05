@@ -222,3 +222,41 @@ export const home = {
     },
   },
 };
+
+// Textos da camada interativa (v2 "Livro-razão ao vivo").
+export const live = {
+  pt: {
+    heroLines: ['Software', 'que mostra', 'a própria conta.'],
+    role: 'Desenvolvedor back-end',
+    place: 'Uberlândia, Brasil',
+    fieldLabel: 'Campo de dígitos interativo: passe o cursor para conferir os números',
+    counter: 'itens conferidos por você',
+    scroll: 'Role para conferir',
+    loader: 'Conferindo',
+    manifesto: 'Fui faturista antes de programar. Conferia documentos fiscais um a um. Hoje escrevo sistemas que fazem essa conferência e mostram cada conta, para que ninguém precise confiar no escuro.',
+    marquee: ['Java', 'Spring Boot', 'Python', 'NF-e', 'APIs REST', 'SQLite', 'PostgreSQL', 'IA com limites', 'Testes automatizados'],
+    galleryHint: 'Role para avançar pelos projetos',
+    cursorCase: 'Ver caso',
+    cursorOpen: 'Abrir',
+    localTime: 'Horário em Uberlândia',
+    contactBig: ['Vamos', 'conversar.'],
+    back: 'Voltar',
+  },
+  en: {
+    heroLines: ['Software', 'that shows', 'its work.'],
+    role: 'Back-end developer',
+    place: 'Uberlândia, Brazil',
+    fieldLabel: 'Interactive field of digits: move the cursor to check the numbers',
+    counter: 'items checked by you',
+    scroll: 'Scroll to check',
+    loader: 'Checking',
+    manifesto: 'I was a billing clerk before I wrote code. I checked tax documents one by one. Now I build systems that do that checking and show every calculation, so nobody has to trust in the dark.',
+    marquee: ['Java', 'Spring Boot', 'Python', 'NF-e', 'REST APIs', 'SQLite', 'PostgreSQL', 'AI with guardrails', 'Automated tests'],
+    galleryHint: 'Scroll to move through the projects',
+    cursorCase: 'Read case',
+    cursorOpen: 'Open',
+    localTime: 'Local time in Uberlândia',
+    contactBig: ['Let’s', 'talk.'],
+    back: 'Back',
+  },
+};

@@ -95,14 +95,12 @@ test('pares de cor de texto atingem contraste AA', () => {
   const css = readFileSync(join(ROOT, 'assets/css/site.css'), 'utf8');
   const token = (name) => css.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))[1];
   const pairs = [
-    ['ink', 'paper'], ['ink-2', 'paper'], ['ink-2', 'sheet'], ['ink-2', 'band'], ['stamp', 'paper'], ['stamp', 'sheet'],
-    ['alert', 'band'], ['alert', 'paper'], ['on-ink', 'ink'],
+    ['paper', 'void'], ['paper', 'void-2'], ['mute', 'void'], ['mute', 'void-2'], ['mute', 'void-3'], ['signal', 'void'], ['signal', 'void-2'], ['warn', 'void'],
+    ['ink', 'sheet'], ['ink-2', 'sheet'], ['ink-2', 'band'], ['stamp', 'sheet'], ['alert', 'band'],
   ];
   for (const [fg, bg] of pairs) {
     const r = ratio(token(fg), token(bg));
     assert.ok(r >= 4.5, `${fg} sobre ${bg}: ${r.toFixed(2)}`);
   }
-  assert.ok(ratio('#ffffff', token('stamp')) >= 4.5, 'texto branco no botão');
-  assert.ok(ratio('#b5c3b3', token('ink')) >= 4.5, 'rótulos no bloco de contato');
-  assert.ok(ratio('#cfdacd', token('ink')) >= 4.5, 'texto no bloco de contato');
+  assert.ok(ratio('#ffffff', token('signal-fill')) >= 4.5, 'texto branco no botão');
 });

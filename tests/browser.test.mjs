@@ -81,14 +81,16 @@ test('teclado: link de pular aparece primeiro e o foco é visível', { skip: ski
   await page.close();
 });
 
-test('movimento reduzido e ausência de JavaScript mostram a memória de cálculo completa', { skip: skip() }, async () => {
+test('movimento reduzido e ausência de JavaScript mostram o conteúdo completo, sem carregador', { skip: skip() }, async () => {
   for (const options of [{ reducedMotion: 'reduce' }, { javaScriptEnabled: false }]) {
     const context = await browser.newContext(options);
     const page = await context.newPage();
     await page.goto(base + '/');
-    const opacities = await page.$$eval('.printout tbody tr, .printout .stamp', (els) => els.map((el) => getComputedStyle(el).opacity));
+    const opacities = await page.$$eval('.printout tbody tr, .printout .stamp, .hero-title .line > span, .manifesto .w > span', (els) => els.map((el) => getComputedStyle(el).opacity));
     assert.ok(opacities.every((o) => Number(o) > 0.8), JSON.stringify(options));
-    assert.equal(await page.$eval('.replay', (el) => el.hidden), true);
+    const shifted = await page.$$eval('.hero-title .line > span', (els) => els.some((el) => getComputedStyle(el).transform !== 'none'));
+    assert.equal(shifted, false, `título deslocado com ${JSON.stringify(options)}`);
+    assert.equal(await page.$eval('.loader', (el) => getComputedStyle(el).display), 'none');
     await context.close();
   }
 });
