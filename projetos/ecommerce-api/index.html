@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ecommerce-api: isolar um fornecedor externo atrás de um modelo próprio | Lucas Souza</title>
+<meta name="description" content="Estudo de caso da ecommerce-api: API REST em Java e Spring Boot com integração externa, camada de mapeamento, tratamento de erros e testes com Mockito.">
+<link rel="canonical" href="https://lucassadvjr.github.io/projetos/ecommerce-api/">
+<link rel="alternate" hreflang="pt-BR" href="https://lucassadvjr.github.io/projetos/ecommerce-api/">
+<link rel="alternate" hreflang="en" href="https://lucassadvjr.github.io/en/projects/ecommerce-api/">
+<link rel="alternate" hreflang="x-default" href="https://lucassadvjr.github.io/projetos/ecommerce-api/">
+<meta name="theme-color" content="#f6f8f2">
+<meta name="color-scheme" content="light">
+<meta name="author" content="Lucas Souza de Andrade">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lucas Souza">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="ecommerce-api: isolar um fornecedor externo atrás de um modelo próprio | Lucas Souza">
+<meta property="og:description" content="Estudo de caso da ecommerce-api: API REST em Java e Spring Boot com integração externa, camada de mapeamento, tratamento de erros e testes com Mockito.">
+<meta property="og:url" content="https://lucassadvjr.github.io/projetos/ecommerce-api/">
+<meta property="og:image" content="https://lucassadvjr.github.io/assets/img/og-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bitter-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/fira-sans-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/assets/js/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"ecommerce-api","headline":"ecommerce-api: isolar um fornecedor externo atrás de um modelo próprio","description":"Estudo de caso da ecommerce-api: API REST em Java e Spring Boot com integração externa, camada de mapeamento, tratamento de erros e testes com Mockito.","inLanguage":"pt-BR","codeRepository":"https://github.com/lucassadvjr/ecommerce-api","programmingLanguage":["Java 17","Spring Boot","RestTemplate","Lombok","JUnit 5","Mockito","Maven"],"author":{"@type":"Person","name":"Lucas Souza de Andrade","url":"https://lucassadvjr.github.io/"}}</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="masthead">
+  <a class="brand" href="/" aria-label="Lucas Souza, página inicial"><svg class="mark-svg" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
+  <nav class="nav" aria-label="Principal">
+    <ul>
+      <li><a href="/#casos">Projetos</a></li><li><a href="/#metodo">Como trabalho</a></li><li><a href="/#trajetoria">Trajetória</a></li><li><a href="/#contato">Contato</a></li>
+      <li><a class="lang" href="/en/projects/ecommerce-api/" hreflang="en" lang="en"><abbr title="English">EN</abbr></a></li>
+    </ul>
+  </nav>
+</header>
+<main id="conteudo">
+
+<article class="case" aria-labelledby="case-title">
+  <header class="case-head">
+    <p class="crumb"><a href="/#casos">Voltar para a página inicial</a></p>
+    <p class="record-kind">API REST com integração externa</p>
+    <h1 id="case-title">ecommerce-api: isolar um fornecedor externo atrás de um modelo próprio</h1>
+    <p class="case-intro">Um projeto de estudo com uma pergunta prática: como expor dados de um serviço de terceiros sem deixar que o formato desse serviço vaze para quem consome a minha API? A resposta foi separar bem as camadas e testar o service sem depender da rede.</p>
+    <dl class="fields fields-facts">
+      <div><dt>Papel</dt><dd>Projeto pessoal de estudo</dd></div><div><dt>Período</dt><dd>2026</dd></div><div><dt>Situação</dt><dd>Concluído, com melhorias mapeadas</dd></div>
+      <div><dt>Stack</dt><dd>Java 17, Spring Boot, RestTemplate, Lombok, JUnit 5, Mockito, Maven</dd></div>
+    </dl>
+    <p class="record-links"><a href="https://github.com/lucassadvjr/ecommerce-api" rel="noopener" >Repositório: github.com/lucassadvjr/ecommerce-api<span class="ext" aria-hidden="true">↗</span></a></p>
+  </header>
+
+  <section class="case-section"><h2>O problema</h2><p>A API consome o catálogo público do DummyJSON. Se o controller devolvesse direto o JSON do fornecedor, qualquer mudança de formato do lado de lá quebraria quem usa a API.</p></section><section class="case-section"><h2>O que a API faz</h2><p>Oferece GET /products para listar e GET /products/{id} para buscar um produto. O service chama a integração, protege a lista contra resposta nula com Optional e converte cada ProductDTO externo em um ProductResponse interno.</p><p>Quando o fornecedor responde 404, o service lança ResourceNotFoundException, e um @ControllerAdvice transforma isso em uma resposta 404 com mensagem legível.</p></section>
+
+  <section class="case-section case-wide" aria-labelledby="flow-title">
+    <h2 id="flow-title">Arquitetura em camadas</h2>
+    <p>Cada camada tem uma responsabilidade. O formato do fornecedor só existe na integração e no mapper.</p>
+    <ol class="flow"><li><h3>ProductController</h3><p>Recebe a requisição HTTP e devolve o modelo interno.</p></li><li><h3>ProductService</h3><p>Regras de negócio, proteção contra resposta vazia e tradução de erros.</p></li><li><h3>ProductClient</h3><p>Única classe que conhece a URL e o formato do fornecedor.</p></li><li><h3>ProductMapper</h3><p>Converte o DTO externo no ProductResponse da API.</p></li><li><h3>GlobalExceptionHandler</h3><p>Converte exceções de domínio em respostas HTTP consistentes.</p></li></ol>
+  </section>
+
+  <section class="case-section case-wide" aria-labelledby="dec-title">
+    <h2 id="dec-title">Decisões</h2>
+    <div class="decisions"><div class="decision"><h3>Modelo interno separado do DTO externo</h3><p>O cliente da API recebe ProductResponse, não o objeto do fornecedor.</p><p class="why">Trocar de fornecedor passa a exigir mudanças apenas na integração e no mapper.</p></div><div class="decision"><h3>Erros como parte do contrato</h3><p>Produto inexistente vira 404 com corpo ErrorResponse, em vez de um erro 500 genérico.</p><p class="why">Quem consome a API consegue tratar o caso sem ler stack trace.</p></div><div class="decision"><h3>Testes que não dependem da rede</h3><p>O ProductClient é simulado com Mockito nos testes do service.</p><p class="why">Os testes ficam rápidos e não falham porque o fornecedor está fora do ar.</p></div></div>
+  </section>
+
+  <section class="case-section" aria-labelledby="ver-title">
+    <h2 id="ver-title">Como verifico</h2>
+    <ul class="checks"><li>Testes unitários do ProductService com JUnit 5 e Mockito, cobrindo listagem, busca por id e produto inexistente.</li><li>Teste de carregamento do contexto do Spring Boot.</li></ul>
+  </section>
+
+  <section class="case-section" aria-labelledby="lim-title">
+    <h2 id="lim-title">O que eu mudaria hoje</h2>
+    <ul class="checks checks-open"><li>Injetar um RestTemplate ou RestClient configurado como bean, com tempo limite de conexão e de leitura, em vez de criar a instância dentro do client.</li><li>Mover a URL do fornecedor para a configuração da aplicação.</li><li>Tratar falhas 5xx e de tempo limite do fornecedor com uma resposta 502 ou 503 explícita.</li><li>Adicionar testes de integração do controller com MockMvc.</li></ul>
+  </section>
+
+  <section class="case-section" aria-labelledby="learn-title">
+    <h2 id="learn-title">O que aprendi</h2>
+    <p class="learned">Escrever a lista de melhorias foi tão útil quanto escrever o código. Ver os limites de um projeto simples é o que me deu critério para as decisões do Revisor de NF-e, como manter dependências externas sob controle e tratar falhas como parte do resultado.</p>
+  </section>
+
+  <nav class="case-next" aria-label="Próximo estudo de caso">
+    <p class="contact-label">Próximo estudo de caso</p>
+    <a href="/projetos/revisor-nfe/">Revisor de NF-e: um conferente fiscal que mostra a conta</a>
+  </nav>
+</article>
+</main>
+<footer class="colophon">
+  <div class="colophon-inner">
+    <a class="brand" href="/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
+    <p>Site estático feito à mão, sem rastreadores. Código no GitHub. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >Ver o código deste site<span class="ext" aria-hidden="true">↗</span></a></p>
+    <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
+  </div>
+</footer>
+</body>
+</html>

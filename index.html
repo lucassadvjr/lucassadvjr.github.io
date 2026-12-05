@@ -1,102 +1,211 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a0e">
-  <meta name="description" content="Lucas Souza de Andrade — desenvolvedor back-end em formação, criando soluções digitais com Java e curiosidade.">
-  <title>Lucas Souza — Tecnologia em movimento</title>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/img/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Souza — desenvolvedor back-end | Software que mostra a própria conta</title>
+<meta name="description" content="Lucas Souza, desenvolvedor back-end em Uberlândia (Java, Spring Boot, Python). Transforma regras de negócio e fiscais em sistemas que mostram a conta.">
+<link rel="canonical" href="https://lucassadvjr.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://lucassadvjr.github.io/">
+<link rel="alternate" hreflang="en" href="https://lucassadvjr.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://lucassadvjr.github.io/">
+<meta name="theme-color" content="#f6f8f2">
+<meta name="color-scheme" content="light">
+<meta name="author" content="Lucas Souza de Andrade">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lucas Souza">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Lucas Souza — desenvolvedor back-end | Software que mostra a própria conta">
+<meta property="og:description" content="Lucas Souza, desenvolvedor back-end em Uberlândia (Java, Spring Boot, Python). Transforma regras de negócio e fiscais em sistemas que mostram a conta.">
+<meta property="og:url" content="https://lucassadvjr.github.io/">
+<meta property="og:image" content="https://lucassadvjr.github.io/assets/img/og-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bitter-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/fira-sans-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/assets/js/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","inLanguage":"pt-BR","mainEntity":{"@type":"Person","name":"Lucas Souza de Andrade","alternateName":"Lucas Souza","url":"https://lucassadvjr.github.io/","image":"https://lucassadvjr.github.io/assets/img/work/lucas-souza-720.webp","email":"mailto:lucassa211196@gmail.com","jobTitle":"Desenvolvedor back-end","address":{"@type":"PostalAddress","addressLocality":"Uberlândia","addressRegion":"MG","addressCountry":"BR"},"knowsAbout":["Java","Spring Boot","Python","NF-e","REST APIs","Automação de processos"],"sameAs":["https://github.com/lucassadvjr","https://www.linkedin.com/in/lucasouzandrade/"]}}</script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Pular para o conteúdo</a>
-  <div class="page-noise" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="brand" href="https://github.com/lucassadvjr/" aria-label="Lucas Souza — início"><span class="brand-mark">LS<span>↗</span></span><span class="brand-name">LUCAS<span class="accent">.</span>DEV</span></a>
-    <span class="header-coordinate">TECH / UBERLÂNDIA, BR</span>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><i class="bi bi-list"></i></button>
-    <nav id="site-nav" class="site-nav" aria-label="Navegação principal">
-      <a href="#sobre"><span>01</span>Sobre</a><a href="#habilidades"><span>02</span>Stack</a><a href="#experiencia"><span>03</span>Trajetória</a><a href="#projetos"><span>04</span>Projetos</a>
-      <a class="nav-contact" href="#contato">Iniciar conversa <i class="bi bi-arrow-up-right"></i></a>
-    </nav>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="masthead">
+  <a class="brand" href="/" aria-label="Lucas Souza, página inicial"><svg class="mark-svg" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
+  <nav class="nav" aria-label="Principal">
+    <ul>
+      <li><a href="#casos">Projetos</a></li><li><a href="#metodo">Como trabalho</a></li><li><a href="#trajetoria">Trajetória</a></li><li><a href="#contato">Contato</a></li>
+      <li><a class="lang" href="/en/" hreflang="en" lang="en"><abbr title="English">EN</abbr></a></li>
+    </ul>
+  </nav>
+</header>
+<main id="conteudo">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Software que mostra a própria conta.</h1>
+    <p class="hero-lead">Sou Lucas Souza, estudante de Engenharia de Software e desenvolvedor back-end em Uberlândia. Passei quase dois anos emitindo e conferindo notas fiscais antes de escrever sistemas que fazem essa conferência. Hoje construo back-ends que transformam regras de negócio complicadas em resultados que qualquer pessoa consegue verificar.</p>
+    <p class="hero-status"><span class="dot" aria-hidden="true"></span>Procurando estágio ou vaga júnior em desenvolvimento back-end.</p>
+    <p class="hero-actions">
+      <a class="cta cta-solid" href="/projetos/revisor-nfe/">Ler o estudo de caso do Revisor de NF-e</a>
+      <a class="cta" href="mailto:lucassa211196@gmail.com">Enviar um e-mail</a>
+    </p>
+  </div>
+  
+<figure class="printout" aria-label="Memória de cálculo de uma NF-e fictícia, no formato do Revisor de NF-e" data-animate>
+  <div class="paper">
+    <p class="pr-head" aria-hidden="true">MEMÓRIA DE CÁLCULO   NF-e mod. 55   exemplo fictício</p>
+    <table class="pr-table">
+      <thead><tr><th scope="col">item</th><th scope="col">conta</th><th scope="col">valor</th><th scope="col">resultado</th></tr></thead>
+      <tbody>
+        <tr style="--i:0" class="is-ok"><td>01</td><td class="pr-calc">base integral<span>vProd + vFrete − vDesc</span></td><td class="pr-num">1.000,00</td><td class="pr-verdict">confere</td></tr><tr style="--i:1" class="is-ok"><td>01</td><td class="pr-calc">base reduzida<span>1.000,00 × (1 − 61,11%)</span></td><td class="pr-num">388,90</td><td class="pr-verdict">confere</td></tr><tr style="--i:2" class="is-ok"><td>01</td><td class="pr-calc">ICMS próprio<span>388,90 × 18%</span></td><td class="pr-num">70,00</td><td class="pr-verdict">confere</td></tr><tr style="--i:3" class="is-ok"><td>01</td><td class="pr-calc">carga efetiva<span>70,00 ÷ 1.000,00</span></td><td class="pr-num">7,00%</td><td class="pr-verdict">confere</td></tr><tr style="--i:4" class="is-open"><td>02</td><td class="pr-calc">cBenef<span>ausente no XML</span></td><td class="pr-num">—</td><td class="pr-verdict">pendente</td></tr><tr style="--i:5" class="is-open"><td>02</td><td class="pr-calc">CEST<span>Conv. ICMS 142/18</span></td><td class="pr-num">—</td><td class="pr-verdict">pendente</td></tr>
+      </tbody>
+    </table>
+    <p class="pr-foot">Cada linha guarda o valor do XML, o calculado, a diferença e a fonte.</p>
+  </div>
+  <p class="stamp" aria-hidden="true"><span>2 pendências</span><span>para conferir</span></p>
+  <button class="replay" type="button" hidden>Imprimir de novo</button>
+</figure>
+</section>
+
+<section class="section" id="casos" aria-labelledby="casos-title">
+  <div class="section-head"><h2 id="casos-title">Projetos</h2><p>Poucos projetos, contados com o problema, as decisões e os limites. O primeiro é o mais recente e o mais completo.</p></div>
+  
+<article class="record record-lead" aria-labelledby="p-revisor-nfe">
+  <header class="record-head">
+    <p class="record-kind">Automação fiscal com IA sob controle</p>
+    <h3 id="p-revisor-nfe"><a href="/projetos/revisor-nfe/">Revisor de NF-e</a></h3>
+    <p class="record-summary">Revisa notas fiscais eletrônicas (modelo 55) recebidas por empresas de São Paulo e mostra a conta de cada conferência: bases, ICMS, ICMS-ST, totais, cBenef e CEST.</p>
   </header>
+  <dl class="fields">
+    <div><dt>Problema</dt><dd>Conferir uma NF-e à mão exige lembrar regras que mudam com a vigência e refazer contas item a item.</dd></div><div><dt>O que construí</dt><dd>Um motor de regras em Python com painel local, histórico em SQLite, memória de cálculo e parecer por IA restrito aos pontos interpretativos.</dd></div><div><dt>Como verifico</dt><dd>Mais de 240 testes automatizados, gabaritos de regressão e integração contínua em Linux e Windows.</dd></div>
+  </dl>
+  <div class="record-foot">
+    <ul class="stack" aria-label="Stack"><li>Python 3.11+</li><li>SQLite</li><li>HTTP local</li><li>JavaScript</li><li>Gemini / Ollama</li><li>pytest</li><li>GitHub Actions</li></ul>
+    <p class="record-links"><a class="cta" href="/projetos/revisor-nfe/">Ler o estudo de caso<span class="sr-only">: Revisor de NF-e</span></a><a href="https://github.com/lucassadvjr/revisorNFe" rel="noopener" aria-label="Repositório: Revisor de NF-e">Repositório<span class="ext" aria-hidden="true">↗</span></a></p>
+  </div>
+</article>
+<article class="record" aria-labelledby="p-ecommerce-api">
+  <header class="record-head">
+    <p class="record-kind">API REST com integração externa</p>
+    <h3 id="p-ecommerce-api"><a href="/projetos/ecommerce-api/">ecommerce-api</a></h3>
+    <p class="record-summary">API de produtos em Spring Boot que consome um catálogo externo, converte os dados para um modelo próprio e trata produto inexistente com uma resposta clara.</p>
+  </header>
+  <dl class="fields">
+    <div><dt>Problema</dt><dd>Expor produtos de um fornecedor externo sem acoplar o cliente ao formato desse fornecedor.</dd></div><div><dt>O que construí</dt><dd>Camadas de controller, service, mapper e integração, com tratamento global de erros.</dd></div><div><dt>Como verifico</dt><dd>Testes unitários do service com JUnit 5 e Mockito, isolando a API externa.</dd></div>
+  </dl>
+  <div class="record-foot">
+    <ul class="stack" aria-label="Stack"><li>Java 17</li><li>Spring Boot</li><li>RestTemplate</li><li>Lombok</li><li>JUnit 5</li><li>Mockito</li><li>Maven</li></ul>
+    <p class="record-links"><a class="cta" href="/projetos/ecommerce-api/">Ler o estudo de caso<span class="sr-only">: ecommerce-api</span></a><a href="https://github.com/lucassadvjr/ecommerce-api" rel="noopener" aria-label="Repositório: ecommerce-api">Repositório<span class="ext" aria-hidden="true">↗</span></a></p>
+  </div>
+</article>
+  <h3 class="subhead">Também construí</h3>
+  <div class="small-records">
+<article class="record record-small" aria-labelledby="p-erp-lsdev">
+  <figure class="shot"><img src="/assets/img/work/erp-dashboard-800.webp" srcset="/assets/img/work/erp-dashboard-800.webp 800w, /assets/img/work/erp-dashboard-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" width="1600" height="859" alt="Painel do ERP LSDEV com gráfico de vendas por dia e produtos mais vendidos" loading="lazy" decoding="async"></figure>
+  <div>
+    <p class="record-kind">Sistema desktop de gestão</p>
+    <h3 id="p-erp-lsdev">ERP LSDEV</h3>
+    <p class="record-summary">ERP desktop com cadastro de produtos, clientes e fornecedores, pedidos de compra e venda, perfis fiscais, entrada de NF-e e painel de vendas.</p>
+    <ul class="stack" aria-label="Stack"><li>Java</li><li>JavaFX</li><li>Spring Boot</li></ul>
+    
+  </div>
+</article>
+<article class="record record-small" aria-labelledby="p-lookfashion">
+  <figure class="shot"><img src="/assets/img/work/lookfashion-home-800.webp" srcset="/assets/img/work/lookfashion-home-800.webp 800w, /assets/img/work/lookfashion-home-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" width="1600" height="764" alt="Página inicial da loja LookFashion" loading="lazy" decoding="async"></figure>
+  <div>
+    <p class="record-kind">Loja virtual</p>
+    <h3 id="p-lookfashion">LookFashion</h3>
+    <p class="record-summary">Loja de moda feminina em Django, com catálogo, página de produto e fluxo de carrinho.</p>
+    <ul class="stack" aria-label="Stack"><li>Python</li><li>Django</li><li>SQLite</li></ul>
+    <p class="record-links"><a href="https://github.com/lucassadvjr/lookfashionapp" rel="noopener" aria-label="Repositório: LookFashion">Repositório<span class="ext" aria-hidden="true">↗</span></a></p>
+  </div>
+</article></div>
+</section>
 
-  <main id="main">
-    <section class="hero section-wrap" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-gridline" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="availability-dot"></span> DISPONÍVEL PARA OPORTUNIDADES <span class="eyebrow-index">// 2026</span></div>
-        <p class="hero-kicker">ENGENHARIA DE SOFTWARE <span>·</span> BACK-END</p>
-        <h1 id="hero-title">Tecnologia<br>em <span class="outline-word">movimento</span><span class="accent">.</span></h1>
-        <div class="hero-bottomline"><p class="hero-lead">Sou Lucas — desenvolvedor back-end em formação. Transformo curiosidade por tecnologia em soluções claras para problemas reais.</p><div class="hero-actions"><a class="button button-primary" href="#projetos">Explorar projetos <i class="bi bi-arrow-down-right"></i></a><a class="button button-quiet" href="https://wa.me/5564993323728" target="_blank" rel="noopener noreferrer" aria-label="Conversar com Lucas pelo WhatsApp">Vamos conversar <i class="bi bi-arrow-up-right"></i></a></div></div>
-        <div class="hero-meta"><span><i class="bi bi-geo-alt"></i> Uberlândia, MG — Brasil</span><span class="meta-divider"></span><span><i class="bi bi-braces"></i> Back-end · Java</span></div>
-      </div>
-      <div class="hero-visual" aria-label="Objeto Java tridimensional interativo">
-        <div class="visual-grid" aria-hidden="true"></div><div class="visual-orbit orbit-one" aria-hidden="true"></div><div class="visual-orbit orbit-two" aria-hidden="true"></div><div class="visual-glow"></div>
-        <canvas id="hero-canvas" aria-hidden="true"></canvas>
-        <div class="visual-crosshair crosshair-top" aria-hidden="true">+</div><div class="visual-crosshair crosshair-bottom" aria-hidden="true">+</div>
-        <div class="model-caption"><span class="caption-line"></span><span>JAVA / OBJECT 01</span><small id="visual-status">3D OBJECT · READY</small></div>
-        <div class="visual-label"><span class="label-pulse"></span><span>LIVE RENDER</span><span class="label-code">X <b>00.00</b> / Y <b>00.00</b></span></div>
-        <div class="visual-index">FIG. 001 <span>COFFEE / CODE</span></div>
-      </div>
-      <div class="hero-side-note">SYSTEMS THINKING <span>—</span> HUMAN FOCUS</div>
-      <a class="scroll-cue" href="#sobre"><span>DESLIZE PARA EXPLORAR</span><i class="bi bi-arrow-down"></i></a>
-    </section>
+<section class="section" id="metodo" aria-labelledby="metodo-title">
+  <div class="section-head"><h2 id="metodo-title">Como trabalho</h2><p>Princípios que saíram de projetos reais, cada um com a evidência ao lado.</p></div>
+  <ul class="principles">
+    <li><p class="principle">Toda conta tem fonte.</p><p>No Revisor de NF-e, cada linha da memória de cálculo traz o valor do XML, o valor calculado, a diferença e a norma consultada. Quem confere não precisa confiar em mim.</p></li><li><p class="principle">O que é regra, o código decide. O que é interpretação, vai para revisão.</p><p>Somas, bases e alíquotas são verificadas de forma determinística. A IA só recebe os pontos interpretativos e só pode citar referências que o sistema recuperou.</p></li><li><p class="principle">Confiança vem de teste, não de demonstração.</p><p>Testes de regressão com gabarito, XMLs sintéticos para todos os CST e CSOSN e integração contínua em Linux e Windows.</p></li><li><p class="principle">Primeiro entendo quem vai usar.</p><p>No suporte técnico, reproduzo o problema antes de propor solução. Levo o mesmo hábito para o código: o fluxo começa na pessoa que confere a nota, não na tabela do banco.</p></li>
+  </ul>
+</section>
 
-    <div class="ticker" aria-label="Java, produto digital, aprendizado contínuo"><div class="ticker-track"><span>JAVA / SPRING BOOT</span><b>✳</b><span>SISTEMAS COM PROPÓSITO</span><b>✳</b><span>APRENDER · CONSTRUIR · EVOLUIR</span><b>✳</b><span>JAVA / SPRING BOOT</span><b>✳</b><span>SISTEMAS COM PROPÓSITO</span><b>✳</b><span>APRENDER · CONSTRUIR · EVOLUIR</span><b>✳</b></div></div>
+<section class="section" id="competencias" aria-labelledby="competencias-title">
+  <div class="section-head"><h2 id="competencias-title">Onde consigo ajudar</h2><p>Agrupado pelo tipo de problema, com o projeto onde isso aparece.</p></div>
+  <div class="table-wrap">
+    <table class="ledger">
+      <thead><tr><th scope="col">Problema</th><th scope="col">Com o quê</th><th scope="col">Onde aparece</th></tr></thead>
+      <tbody><tr><th scope="row">APIs e back-end em Java</th><td>Java 17, Spring Boot, Spring Data JPA, Hibernate, REST, Maven</td><td>ecommerce-api, API de usuários, ERP LSDEV</td></tr><tr><th scope="row">Regras fiscais e automação</th><td>Python, leitura de XML de NF-e, SQLite, PostgreSQL, catálogos versionados</td><td>Revisor de NF-e, rotina de suporte na Wit Gestão</td></tr><tr><th scope="row">IA aplicada com limites</th><td>Google Gemini, Ollama local, embeddings para recuperar casos parecidos</td><td>Revisor de NF-e</td></tr><tr><th scope="row">Qualidade e operação</th><td>pytest, JUnit 5, Mockito, GitHub Actions, Playwright, diagnóstico de bugs</td><td>Revisor de NF-e, ecommerce-api, suporte técnico</td></tr><tr><th scope="row">Interfaces</th><td>HTML, CSS, JavaScript, Django, JavaFX</td><td>Este site, LookFashion, Pomodoro, ERP LSDEV</td></tr></tbody>
+    </table>
+  </div>
+</section>
 
-    <section class="section-wrap section-block about-section" id="sobre" aria-labelledby="about-title">
-      <div class="section-topline reveal"><span class="section-index">01 <i>/</i> SOBRE</span><span class="section-aside">O DESENVOLVEDOR POR TRÁS DO CÓDIGO</span></div>
-      <div class="about-grid">
-        <h2 id="about-title" class="section-title reveal">Curiosidade<br>que vira <span class="accent">solução.</span></h2>
-        <div class="about-copy reveal"><span class="micro-label">UM POUCO SOBRE MIM <i>↘</i></span><p class="about-intro">A tecnologia é onde quero construir minha trajetória. Gosto de aprender na prática, entender como as coisas funcionam e criar software útil, claro e bem estruturado.</p><p>Atualmente curso Engenharia de Software e trabalho com suporte técnico. Essa combinação me ajuda a enxergar os problemas de quem usa a tecnologia e pensar em soluções com cuidado.</p><p>Busco minha próxima oportunidade como desenvolvedor estagiário ou júnior para contribuir com dedicação e continuar evoluindo junto com a equipe.</p><a class="text-link" href="https://www.linkedin.com/in/lucasouzandrade/" target="_blank" rel="noopener noreferrer">Conheça minha trajetória <i class="bi bi-arrow-up-right"></i></a></div>
-      </div>
-      <div class="fact-row reveal"><div><strong>2024<span>—</span>27</strong><span>Engenharia de Software</span></div><div><strong>MG<span>,</span> BR</strong><span>Base em Uberlândia</span></div><div><strong>∞</strong><span>Curiosidade em evolução</span></div><div class="fact-stamp">L / S<br><small>BUILDING<br>WITH INTENT</small></div></div>
-    </section>
+<section class="section" id="trajetoria" aria-labelledby="trajetoria-title">
+  <div class="section-head"><h2 id="trajetoria-title">Trajetória</h2><p>Comecei pela operação. Isso explica por que gosto de sistemas que conferem o próprio trabalho.</p></div>
+  <div class="path">
+    <ol class="timeline">
+      <li><p class="when">dez 2023 – ago 2025</p><h3>Faturista</h3><p class="org">Transcol Transportes e Logística, Rio Verde (GO)</p><p>Emissão e conferência de documentos fiscais eletrônicos, integração com sistemas TMS e ERP e apoio aos processos operacionais e financeiros.</p></li><li><p class="when">2024 – 2027</p><h3>Engenharia de Software</h3><p class="org">Bacharelado em andamento</p><p>Desenvolvimento distribuído, redes, virtualização e sistemas escaláveis, aplicados em projetos pessoais.</p></li><li><p class="when">set 2025 – hoje</p><h3>Assistente de suporte</h3><p class="org">Wit Gestão, Uberlândia (MG)</p><p>Diagnóstico de problemas, reprodução de bugs para o time de produto e documentação de soluções. Uso Python em automações e PostgreSQL para analisar dados.</p></li>
+    </ol>
+    <figure class="portrait"><img src="/assets/img/work/lucas-souza-360.webp" srcset="/assets/img/work/lucas-souza-360.webp 360w, /assets/img/work/lucas-souza-720.webp 720w" sizes="(min-width: 900px) 280px, 60vw" width="360" height="450" alt="Lucas Souza, de terno azul-marinho, sorrindo ao ar livre" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
 
-    <section class="section-wrap section-block skills-section" id="habilidades" aria-labelledby="skills-title">
-      <div class="section-topline reveal"><span class="section-index">02 <i>/</i> STACK</span><span class="section-aside">FERRAMENTAS EM CONSTRUÇÃO</span></div>
-      <div class="skills-heading"><h2 id="skills-title" class="section-title reveal">Uma base para<br><span class="accent">ideias reais.</span></h2><p class="skills-note reveal">Conhecimento construído com estudo, prática e projetos pessoais. Meu foco atual está no ecossistema Java e nos fundamentos de desenvolvimento back-end.</p></div>
-      <div class="skill-groups">
-        <article class="skill-group reveal"><div class="skill-group-head"><span class="skill-number">01</span><h3>Back-end</h3><i class="bi bi-braces"></i></div><p class="skill-desc">Lógica, APIs e arquitetura de aplicações.</p><div class="tag-list"><span>Java</span><span>Spring Boot</span><span>JPA / Hibernate</span><span>PHP</span></div></article>
-        <article class="skill-group reveal"><div class="skill-group-head"><span class="skill-number">02</span><h3>Web</h3><i class="bi bi-window"></i></div><p class="skill-desc">Interfaces funcionais, responsivas e acessíveis.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Django</span></div></article>
-        <article class="skill-group reveal"><div class="skill-group-head"><span class="skill-number">03</span><h3>Dados & operação</h3><i class="bi bi-database"></i></div><p class="skill-desc">Dados confiáveis e atenção ao que acontece em produção.</p><div class="tag-list"><span>SQL</span><span>Git</span><span>Suporte técnico</span><span>Troubleshooting</span></div></article>
-      </div>
-      <div class="skills-foot reveal"><span><i class="availability-dot"></i> EM APRENDIZADO CONTÍNUO</span><span>STACK / 001—003</span></div>
-    </section>
+<section class="section" id="bancada" aria-labelledby="bancada-title">
+  <div class="section-head"><h2 id="bancada-title">Bancada</h2><p>Estudos e experimentos menores. Servem para testar uma ideia, uma linguagem ou um tipo de interação.</p></div>
+  <ul class="lab">
+    <li>
+      <h3>Pomodoro</h3>
+      <p>Timer de foco com lista de tarefas e música do YouTube incorporada.</p>
+      <p class="lab-stack">HTML, CSS, JavaScript</p>
+      <p class="lab-links"><a href="https://lucassadvjr.github.io/pomodoro/" rel="noopener" aria-label="Ver publicado: Pomodoro">Ver publicado<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/lucassadvjr/pomodoro" rel="noopener" aria-label="Repositório: Pomodoro">Repositório<span class="ext" aria-hidden="true">↗</span></a></p>
+    </li><li>
+      <h3>Luz &amp; Fé</h3>
+      <p>Página narrativa em que a rolagem conduz a transição de imagem e texto, com respeito à redução de movimento.</p>
+      <p class="lab-stack">HTML, CSS, JavaScript</p>
+      <p class="lab-links"><a href="https://lucassadvjr.github.io/faith/" rel="noopener" aria-label="Ver publicado: Luz &amp; Fé">Ver publicado<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/lucassadvjr/faith" rel="noopener" aria-label="Repositório: Luz &amp; Fé">Repositório<span class="ext" aria-hidden="true">↗</span></a></p>
+    </li><li>
+      <h3>API de usuários</h3>
+      <p>CRUD de usuários com busca por e-mail, para praticar persistência com JPA.</p>
+      <p class="lab-stack">Java, Spring Boot, Spring Data JPA</p>
+      <p class="lab-links"><a href="https://github.com/lucassadvjr/springboot-api-usuarios" rel="noopener" aria-label="Repositório: API de usuários">Repositório<span class="ext" aria-hidden="true">↗</span></a></p>
+    </li><li>
+      <h3>todo-list</h3>
+      <p>Lista de tarefas para exercitar a estrutura de um projeto Spring Boot.</p>
+      <p class="lab-stack">Java, Spring Boot</p>
+      <p class="lab-links"><a href="https://github.com/lucassadvjr/todo-list" rel="noopener" aria-label="Repositório: todo-list">Repositório<span class="ext" aria-hidden="true">↗</span></a></p>
+    </li><li>
+      <h3>Controle de abastecimento</h3>
+      <p>Aplicativo para registrar abastecimentos e acompanhar custos.</p>
+      <p class="lab-stack">Aplicativo móvel</p>
+      <p class="lab-links"></p>
+    </li>
+  </ul>
+</section>
 
-    <section class="section-wrap section-block experience-section" id="experiencia" aria-labelledby="experience-title">
-      <div class="section-topline reveal"><span class="section-index">03 <i>/</i> TRAJETÓRIA</span><span class="section-aside">PESSOAS, SISTEMAS & APRENDIZADO</span></div>
-      <div class="experience-heading"><h2 id="experience-title" class="section-title reveal">Aprendizado<br><span class="muted">em campo.</span></h2><p class="experience-intro reveal">Cada experiência ampliou minha visão sobre como tecnologia e pessoas se encontram no dia a dia.</p></div>
-      <div class="timeline">
-        <article class="timeline-item reveal"><div class="timeline-date">SET 2025 <span>—</span> ATUAL</div><div class="timeline-marker"><i></i></div><div class="timeline-content"><span class="role-type">TECNOLOGIA · SUPORTE</span><h3>Assistente de Suporte</h3><p class="company">Wit Gestão <span>· Uberlândia, MG</span></p><p>Atendimento e diagnóstico de problemas, orientação de usuários, testes para reprodução de bugs e registro de soluções. Atuação próxima às equipes de produto para encaminhar feedback e melhorar a experiência.</p><div class="tag-list"><span>Suporte ao usuário</span><span>Resolução de problemas</span><span>Documentação</span></div></div><span class="timeline-seq">LOG_01</span></article>
-        <article class="timeline-item reveal"><div class="timeline-date">2024 <span>—</span> 2027</div><div class="timeline-marker"><i></i></div><div class="timeline-content"><span class="role-type">FORMAÇÃO</span><h3>Engenharia de Software</h3><p class="company">Bacharelado <span>· Graduação em andamento</span></p><p>Estudos de desenvolvimento distribuído, redes de computadores, virtualização e sistemas escaláveis, combinados com projetos pessoais e aprendizado prático.</p></div><span class="timeline-seq">LOG_02</span></article>
-        <article class="timeline-item reveal"><div class="timeline-date">DEZ 2023 <span>—</span> AGO 2025</div><div class="timeline-marker"><i></i></div><div class="timeline-content"><span class="role-type">OPERAÇÕES · LOGÍSTICA</span><h3>Faturista</h3><p class="company">Transcol Transportes e Logística <span>· Rio Verde, GO</span></p><p>Emissão e conferência de documentos fiscais eletrônicos, integração com sistemas TMS e ERPs e apoio aos processos operacionais e financeiros.</p></div><span class="timeline-seq">LOG_03</span></article>
-      </div>
-    </section>
-
-    <section class="section-wrap section-block projects-section" id="projetos" aria-labelledby="projects-title">
-      <div class="section-topline reveal"><span class="section-index">04 <i>/</i> PROJETOS</span><span class="section-aside">EXPERIMENTOS QUE VIRARAM PRODUTO</span></div>
-      <div class="project-heading reveal"><div><h2 id="projects-title" class="section-title">Feito com<br><span class="accent">intenção.</span></h2><p>Projetos pessoais, problemas reais e muita vontade de aprender fazendo.</p></div><a class="text-link github-link" href="https://github.com/lucassadvjr" target="_blank" rel="noopener noreferrer">Ver GitHub <i class="bi bi-arrow-up-right"></i></a></div>
-      <div class="project-grid">
-        <article class="project-card reveal"><a class="project-image" href="assets/img/portfolio/erp-javafx/Dashboard.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem do ERP LSDEV"><img src="assets/img/portfolio/erp-javafx/Dashboard.png" data-fallback="assets/img/portfolio/erp-javafx/Nfe_entrada.png" alt="Painel de relatórios do sistema ERP LSDEV" loading="lazy"><span class="image-label">INTERFACE / 001</span><span class="image-open"><i class="bi bi-arrow-up-right"></i></span><span class="project-fallback"><i class="bi bi-bar-chart-line"></i><strong>ERP LSDEV</strong><small>Prévia do dashboard indisponível</small></span></a><div class="project-info"><div class="project-titleline"><span class="project-number">01 — DESKTOP</span><span class="project-state"><i></i> SISTEMA</span></div><h3>ERP LSDEV</h3><p>Sistema ERP desktop para gestão de produtos, dashboard e notas fiscais, desenvolvido com JavaFX e Spring Boot.</p><div class="tag-list"><span>Java</span><span>JavaFX</span><span>Spring Boot</span></div></div></article>
-        <article class="project-card reveal"><a class="project-image" href="assets/img/portfolio/pomodoro_site/home-pomo.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem do site Pomodoro"><img src="assets/img/portfolio/pomodoro_site/home-pomo.png" alt="Interface do site de estudos Pomodoro" loading="lazy"><span class="image-label">WEB APP / 002</span><span class="image-open"><i class="bi bi-arrow-up-right"></i></span></a><div class="project-info"><div class="project-titleline"><span class="project-number">02 — WEB</span><span class="project-state"><i></i> PUBLICADO</span></div><h3>Estudos Pomodoro</h3><p>Um espaço de estudo com timer Pomodoro, playlists e interface adaptável para dispositivos móveis.</p><div class="tag-list"><span>JavaScript</span><span>Web</span></div><a class="project-link" href="https://lucassadvjr.github.io/" target="_blank" rel="noopener noreferrer">Visitar projeto <i class="bi bi-arrow-up-right"></i></a></div></article>
-        <article class="project-card reveal"><a class="project-image" href="assets/img/portfolio/lookfashion/Home.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem do LookFashion"><img src="assets/img/portfolio/lookfashion/Home.png" alt="Página inicial da loja LookFashion" loading="lazy"><span class="image-label">E-COMMERCE / 003</span><span class="image-open"><i class="bi bi-arrow-up-right"></i></span></a><div class="project-info"><div class="project-titleline"><span class="project-number">03 — E-COMMERCE</span><span class="project-state"><i></i> DJANGO</span></div><h3>LookFashion</h3><p>Loja de moda feminina com catálogo, detalhes de produtos e fluxo de carrinho, criada com Django.</p><div class="tag-list"><span>Python</span><span>Django</span></div></div></article>
-        <article class="project-card reveal"><a class="project-image" href="assets/img/portfolio/abastecimentovs/cadastro_app.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem do aplicativo de abastecimento"><img src="assets/img/portfolio/abastecimentovs/cadastro_app.png" alt="Tela de cadastro do aplicativo de abastecimento" loading="lazy"><span class="image-label">MOBILE APP / 004</span><span class="image-open"><i class="bi bi-arrow-up-right"></i></span></a><div class="project-info"><div class="project-titleline"><span class="project-number">04 — APLICATIVO</span><span class="project-state"><i></i> MOBILE</span></div><h3>Controle de abastecimento</h3><p>Aplicativo para registrar abastecimentos e acompanhar custos operacionais de forma simples.</p><div class="tag-list"><span>Aplicativo</span><span>Gestão</span></div></div></article>
-      </div>
-      <div class="projects-foot reveal"><span>04 PROJETOS SELECIONADOS</span><span>FEITO ENTRE CÓDIGO, CAFÉ & CURIOSIDADE <b>✳</b></span></div>
-    </section>
-
-    <section class="contact-section" id="contato" aria-labelledby="contact-title"><div class="contact-gridline" aria-hidden="true"></div><div class="section-wrap contact-inner reveal"><div class="contact-top"><span class="section-index">05 <i>/</i> CONTATO</span><span class="contact-availability"><i class="availability-dot"></i> CONVERSAS ABERTAS</span></div><p class="contact-kicker">A PRÓXIMA IDEIA PODE COMEÇAR AQUI</p><h2 id="contact-title">Vamos construir<br>algo <span class="accent">juntos?</span></h2><div class="contact-bottom"><p>Aberto a oportunidades de estágio, posições júnior e conversas sobre tecnologia.</p><a class="button button-primary" href="https://wa.me/5564993323728" target="_blank" rel="noopener noreferrer" aria-label="Conversar com Lucas pelo WhatsApp">Diga olá <i class="bi bi-arrow-up-right"></i></a></div><div class="contact-socials"><a href="https://github.com/lucassadvjr" target="_blank" rel="noopener noreferrer">GitHub <i class="bi bi-arrow-up-right"></i></a><a href="https://wa.me/5564993323728" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Lucas: mais cinquenta e cinco, sessenta e quatro, nove nove três três dois, três sete dois oito">WhatsApp · +55 64 99332-3728 <i class="bi bi-arrow-up-right"></i></a><a href="https://www.linkedin.com/in/lucasouzandrade/" target="_blank" rel="noopener noreferrer">LinkedIn <i class="bi bi-arrow-up-right"></i></a><a href="https://www.instagram.com/lucasouzandrade/" target="_blank" rel="noopener noreferrer">Instagram <i class="bi bi-arrow-up-right"></i></a><span>UBERLÂNDIA · BR</span></div></div></section>
-  </main>
-  <footer class="site-footer section-wrap"><a class="brand" href="https://github.com/lucassadvjr/" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Lucas Souza"><span class="brand-mark">LS<span>↗</span></span><span class="brand-name">LUCAS<span class="accent">.</span>DEV</span></a><span>Feito com curiosidade e café.</span><span>© <span id="year"></span> Lucas Souza</span></footer>
-  <script type="module" src="assets/js/main.js"></script>
-  <script type="module" src="assets/js/motion-effects.js"></script>
+<section class="contact" id="contato" aria-labelledby="contato-title">
+  <div class="contact-inner">
+    <h2 id="contato-title">Vamos conversar sobre um problema real.</h2>
+    <p class="contact-body">Estou aberto a estágio e vagas júnior em back-end, e a conversas sobre automação de processos fiscais e operacionais. E-mail é o caminho mais rápido.</p>
+    <p class="contact-email"><span class="contact-label">E-mail</span><a href="mailto:lucassa211196@gmail.com">lucassa211196@gmail.com</a><button class="copy" type="button" data-copy="lucassa211196@gmail.com" data-done="E-mail copiado" hidden>Copiar e-mail</button><span class="copy-status" role="status"></span></p>
+    <p class="contact-label">Outros canais</p>
+    <ul class="channels">
+      <li><a href="https://www.linkedin.com/in/lucasouzandrade/" rel="noopener" >LinkedIn<span class="ext" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/lucassadvjr" rel="noopener" >GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://wa.me/5564993323728" rel="noopener" >WhatsApp +55 64 99332-3728<span class="ext" aria-hidden="true">↗</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="colophon">
+  <div class="colophon-inner">
+    <a class="brand" href="/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
+    <p>Site estático feito à mão, sem rastreadores. Código no GitHub. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >Ver o código deste site<span class="ext" aria-hidden="true">↗</span></a></p>
+    <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
+  </div>
+</footer>
 </body>
 </html>
