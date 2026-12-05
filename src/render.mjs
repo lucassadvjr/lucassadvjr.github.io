@@ -167,7 +167,7 @@ export function renderHome(locale) {
     <p>${l.place}</p>
     <p class="hero-status"><span class="dot" aria-hidden="true"></span>${h.hero.status}</p>
   </div>
-  <h1 id="hero-title" class="hero-title">${l.heroLines.map((line, i) => html`<span class="line" style="--l:${i}"><span>${line}</span></span>`)}</h1>
+  <h1 id="hero-title" class="hero-title">${l.heroLines.map((line, i) => html`${i ? ' ' : ''}<span class="line" style="--l:${i}"><span>${line}</span></span>`)}</h1>
   <div class="hero-foot">
     <p class="hero-lead">${h.hero.lead}</p>
     <p class="hero-actions">

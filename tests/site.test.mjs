@@ -68,6 +68,8 @@ for (const page of pages) {
     }
     const ld = doc.match(/<script type="application\/ld\+json">(.+?)<\/script>/s);
     if (ld) JSON.parse(ld[1]);
+    const h1Text = doc.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '');
+    assert.doesNotMatch(h1Text, /\S(?:que|that)\b|mostraa|showsits/, `h1 sem espaços entre linhas: ${h1Text}`);
     assert.doesNotMatch(doc, /lorem ipsum|\bTODO\b|>undefined<|\[object Object\]/);
   });
 }
