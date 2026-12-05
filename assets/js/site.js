@@ -239,6 +239,11 @@ void main(){
   const layoutGallery = () => {
     pinned = !!track && wide.matches && !reduce;
     root.classList.toggle('pin', pinned);
+    if (pinned) {
+      // Só fixa se todos os painéis couberem inteiros na altura da tela.
+      const tooTall = [...track.querySelectorAll('.panel')].some((panel) => panel.scrollHeight > panel.clientHeight + 2);
+      if (tooTall) { pinned = false; root.classList.remove('pin'); }
+    }
     if (!pinned) { if (track) track.style.transform = ''; return; }
     travel = Math.max(0, track.scrollWidth - window.innerWidth);
     gallery.style.setProperty('--gallery-h', `${travel + window.innerHeight}px`);

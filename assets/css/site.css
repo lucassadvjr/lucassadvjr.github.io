@@ -131,9 +131,9 @@ a:hover .ext { transform: translate(2px, -2px); }
 @keyframes pulse { 50% { box-shadow: 0 0 0 9px #6e84ff00; } }
 .hero-title {
   align-self: end; margin: 2rem 0 1.5rem;
-  font: 400 clamp(3.6rem, 13.4vw, 16rem)/.84 var(--display); text-transform: uppercase; letter-spacing: -.01em;
+  font: 400 clamp(3.4rem, min(13.4vw, 21svh), 16rem)/.84 var(--display); text-transform: uppercase; letter-spacing: -.01em;
 }
-.line { display: block; overflow: hidden; padding: .12em 0 .02em; margin-top: -.12em; }
+.line { display: block; overflow: hidden; padding: .24em 0 .02em; margin-top: -.24em; }
 .line > span { display: block; }
 .hero-title .line:nth-child(2) { padding-left: 12vw; }
 .hero-title .line:nth-child(3) { color: transparent; -webkit-text-stroke: 1.5px var(--paper); }
@@ -220,7 +220,7 @@ a:hover .ext { transform: translate(2px, -2px); }
   .pin .gallery { position: relative; height: var(--gallery-h, 400vh); }
   .pin .gallery-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; align-content: center; }
   .pin .gallery-track { display: flex; gap: 2.5vw; width: max-content; padding: 4.5rem var(--gutter) 0; will-change: transform; }
-  .pin .panel { width: min(84vw, 82rem); height: min(78vh, 46rem); overflow: hidden; }
+  .pin .panel { width: min(84vw, 82rem); height: min(86vh, 48rem); overflow: hidden; }
   .pin .gallery-progress { display: block; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 2rem; height: 1px; background: var(--line); }
   .pin .gallery-progress span { display: block; height: 100%; background: var(--signal); transform-origin: left; transform: scaleX(var(--progress, 0)); }
   .pin .panel .fields dd { font-size: .875rem; }
@@ -433,7 +433,7 @@ a:hover .ext { transform: translate(2px, -2px); }
 }
 
 @media (max-width: 40rem) {
-  .hero-title { font-size: 16.5vw; }
+  .hero-title { font-size: min(16.5vw, 15svh); }
   .hero-title .line:nth-child(2) { padding-left: 8vw; }
   .hero-meta { gap: .25rem 1.5rem; font-size: .8125rem; }
   .hero-status { margin-left: 0; }
@@ -452,3 +452,20 @@ a:hover .ext { transform: translate(2px, -2px); }
   .layers b { overflow-wrap: anywhere; font-size: .8125rem; }
 }
 .panel-links a, .case-next a, .crumb a { overflow-wrap: anywhere; max-width: 100%; }
+
+/* Galeria fixada: versão compacta dos painéis para caber em telas de notebook */
+@media (min-width: 75rem) {
+  .pin .panel { padding: 2rem 2.5rem; gap: 1.5rem 3rem; }
+  .pin .panel-index span { font-size: 2.75rem; }
+  .pin .panel-kind { margin-top: .75rem; }
+  .pin .panel h3 { font-size: clamp(2.6rem, 4.4vw, 4.6rem); }
+  .pin .panel-summary { margin-top: .9rem; font-size: 1rem; }
+  .pin .fields { margin-top: 1.1rem; }
+  .pin .fields > div { padding: .6rem .8rem .7rem; }
+  .pin .fields dd { font-size: .8125rem; line-height: 1.45; }
+  .pin .panel .stack { display: none; }
+  .pin .panel-links { margin-top: 1.1rem; }
+  .pin .paper { font-size: .75rem; }
+  .pin .pr-table td { height: 2.8em; }
+  .pin .layers li { padding: .7rem 1rem; }
+}
