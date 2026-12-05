@@ -8,6 +8,7 @@ export const projects = [
     repo: 'https://github.com/lucassadvjr/revisorNFe',
     year: '2026',
     stack: ['Python 3.11+', 'SQLite', 'HTTP local', 'JavaScript', 'Gemini / Ollama', 'pytest', 'GitHub Actions'],
+    languages: ['Python', 'JavaScript'],
     pt: {
       name: 'Revisor de NF-e',
       kind: 'Automação fiscal com IA sob controle',
@@ -15,16 +16,16 @@ export const projects = [
       fields: [
         ['Problema', 'Conferir uma NF-e à mão exige lembrar regras que mudam com a vigência e refazer contas item a item.'],
         ['O que construí', 'Um motor de regras em Python com painel local, histórico em SQLite, memória de cálculo e parecer por IA restrito aos pontos interpretativos.'],
-        ['Como verifico', 'Mais de 240 testes automatizados, gabaritos de regressão e integração contínua em Linux e Windows.'],
+        ['Como verifico', '244 testes automatizados aprovados, gabaritos de regressão e integração contínua em Linux e Windows.'],
       ],
-      status: 'Em desenvolvimento ativo, uso local em piloto',
+      status: 'Em desenvolvimento ativo',
       title: 'Revisor de NF-e: um conferente fiscal que mostra a conta',
-      description: 'Estudo de caso do Revisor de NF-e: motor de regras fiscais em Python, memória de cálculo rastreável, IA restrita a pontos interpretativos e mais de 240 testes.',
-      intro: 'Quem recebe uma nota fiscal precisa saber se os códigos, as bases e os impostos fazem sentido antes de lançá-la. Trabalhei com isso na prática como faturista. O Revisor de NF-e é a ferramenta que eu gostaria de ter tido: confere o que é aritmética, aponta o que precisa de julgamento e mostra a conta de tudo.',
+      description: 'Estudo de caso do Revisor de NF-e: motor de regras fiscais em Python, memória de cálculo rastreável, IA restrita a pontos interpretativos e 244 testes.',
+      intro: 'Quem recebe uma nota fiscal precisa saber se os códigos, as bases e os impostos fazem sentido antes de lançá-la. Conheço esse trabalho do lado de quem emite: fui faturista e conferia documentos fiscais eletrônicos todos os dias. O Revisor de NF-e é a ferramenta que eu gostaria de ter tido: confere o que é aritmética, aponta o que precisa de julgamento e mostra a conta de tudo.',
       facts: [
         ['Papel', 'Projeto pessoal: concepção, regras, código e testes'],
         ['Período', 'Desde novembro de 2026'],
-        ['Situação', 'Em desenvolvimento ativo, uso local em piloto'],
+        ['Situação', 'Em desenvolvimento ativo; testado com XMLs sintéticos e cinco NF-e reais de referência'],
       ],
       sections: [
         {
@@ -43,15 +44,15 @@ export const projects = [
         },
       ],
       flowTitle: 'Arquitetura',
-      flowIntro: 'O painel e a linha de comando compartilham o mesmo motor. A IA fica no fim da cadeia e só recebe o que as regras não conseguem decidir.',
+      flowIntro: 'O caminho de uma nota pelo painel local. A linha de comando usa o mesmo motor, das etapas 1 a 5. A IA fica no fim da cadeia e só recebe o que as regras não conseguem decidir.',
       flow: [
         ['XML da NF-e', 'Analisado em memória no servidor local. O XML bruto não sai da máquina.'],
         ['Parser e modelo da nota', 'Lê somente os campos usados pela revisão.'],
-        ['Motor de regras', 'ICMS, base, ST, CFOP, totais, integridade da chave e dos CNPJs, IBS/CBS informativo.'],
         ['Catálogos versionados', 'cBenef SP (315 códigos), snapshot CEST com 1.475 registros e hash SHA-256, vigências em JSON.'],
+        ['Motor de regras', 'ICMS, base, ST, CFOP, totais, integridade da chave e dos CNPJs, IBS/CBS informativo.'],
         ['Memória de cálculo e achados', 'Cada achado tem código, regra, item, severidade, fonte e vigência.'],
+        ['Histórico em SQLite', 'Guarda revisões e decisões de conferência e recupera casos parecidos do mesmo fornecedor para o parecer.'],
         ['Parecer por IA', 'Gemini ou Ollama local, só para pontos interpretativos, citando apenas referências recuperadas.'],
-        ['Histórico em SQLite', 'Revisões, decisões de conferência e casos parecidos por fornecedor.'],
       ],
       decisionsTitle: 'Decisões de engenharia',
       decisions: [
@@ -63,7 +64,7 @@ export const projects = [
       ],
       verifyTitle: 'Como o resultado é verificado',
       verify: [
-        'Mais de 240 testes automatizados com pytest. O registro de progresso do projeto aponta 244 testes aprovados na etapa mais recente.',
+        '244 testes automatizados com pytest aprovados na etapa mais recente registrada no projeto (dezembro de 2026).',
         'Testes de regressão com gabarito: mudanças no comportamento do motor aparecem como diferença em um arquivo versionado.',
         'XMLs sintéticos cobrindo os 12 CST e os 10 CSOSN, e testes nos limites de vigência (31/12/2026 e 01/01/2027).',
         'Integração contínua no GitHub Actions em Ubuntu e Windows, com Python 3.11 e 3.13, incluindo um teste de fluxo no navegador com Playwright.',
@@ -85,16 +86,16 @@ export const projects = [
       fields: [
         ['Problem', 'Checking an invoice by hand means remembering rules that change over time and redoing the math item by item.'],
         ['What I built', 'A Python rules engine with a local dashboard, SQLite history, a calculation log and an AI opinion limited to interpretive points.'],
-        ['How I verify it', 'More than 240 automated tests, golden regression files and continuous integration on Linux and Windows.'],
+        ['How I verify it', '244 passing automated tests, golden regression files and continuous integration on Linux and Windows.'],
       ],
-      status: 'Actively developed, used locally in a pilot',
+      status: 'Actively developed',
       title: 'NF-e Reviewer: a tax checker that shows its math',
-      description: 'Case study of the NF-e Reviewer: a Python tax rules engine with a traceable calculation log, AI limited to interpretive points and more than 240 tests.',
-      intro: 'Whoever receives a tax invoice in Brazil needs to know whether the codes, bases and taxes make sense before booking it. I did that work by hand as a billing clerk. The NF-e Reviewer is the tool I wish I had: it checks the arithmetic, flags what needs judgement and shows the math for everything.',
+      description: 'Case study of the NF-e Reviewer: a Python tax rules engine with a traceable calculation log, AI limited to interpretive points and 244 tests.',
+      intro: 'Whoever receives a tax invoice in Brazil needs to know whether the codes, bases and taxes make sense before booking it. I know this work from the issuing side: as a billing clerk I checked electronic tax documents every day. The NF-e Reviewer is the tool I wish I had: it checks the arithmetic, flags what needs judgement and shows the math for everything.',
       facts: [
         ['Role', 'Personal project: concept, rules, code and tests'],
         ['Period', 'Since November 2026'],
-        ['Status', 'Actively developed, used locally in a pilot'],
+        ['Status', 'Actively developed; tested with synthetic XML files and five real reference invoices'],
       ],
       sections: [
         {
@@ -113,15 +114,15 @@ export const projects = [
         },
       ],
       flowTitle: 'Architecture',
-      flowIntro: 'The dashboard and the command line share the same engine. The AI sits at the end of the chain and only receives what the rules cannot decide.',
+      flowIntro: 'The path of an invoice through the local dashboard. The command line uses the same engine, steps 1 to 5. The AI sits at the end of the chain and only receives what the rules cannot decide.',
       flow: [
         ['NF-e XML', 'Parsed in memory by the local server. The raw XML never leaves the machine.'],
         ['Parser and invoice model', 'Reads only the fields the review uses.'],
-        ['Rules engine', 'ICMS, base, tax substitution, CFOP, totals, access key and CNPJ integrity, IBS/CBS for information.'],
         ['Versioned catalogs', 'São Paulo cBenef (315 codes), a CEST snapshot with 1,475 records and a SHA-256 hash, validity windows in JSON.'],
+        ['Rules engine', 'ICMS, base, tax substitution, CFOP, totals, access key and CNPJ integrity, IBS/CBS for information.'],
         ['Calculation log and findings', 'Each finding has a code, rule, item, severity, source and validity.'],
+        ['SQLite history', 'Stores reviews and check decisions and retrieves similar cases from the same supplier for the opinion.'],
         ['AI opinion', 'Gemini or local Ollama, only for interpretive points, citing only retrieved references.'],
-        ['SQLite history', 'Reviews, check decisions and similar cases per supplier.'],
       ],
       decisionsTitle: 'Engineering decisions',
       decisions: [
@@ -133,7 +134,7 @@ export const projects = [
       ],
       verifyTitle: 'How results are verified',
       verify: [
-        'More than 240 automated pytest tests. The project’s progress log records 244 passing tests at the latest stage.',
+        '244 automated pytest tests passing at the latest stage recorded in the project (December 2026).',
         'Golden regression tests: any change in engine behaviour shows up as a diff in a versioned file.',
         'Synthetic XML files covering all 12 CST and 10 CSOSN tax situation codes, plus tests at validity boundaries (12/31/2026 and 01/01/2027).',
         'Continuous integration on GitHub Actions on Ubuntu and Windows with Python 3.11 and 3.13, including a browser flow test with Playwright.',
@@ -155,6 +156,7 @@ export const projects = [
     repo: 'https://github.com/lucassadvjr/ecommerce-api',
     year: '2026',
     stack: ['Java 17', 'Spring Boot', 'RestTemplate', 'Lombok', 'JUnit 5', 'Mockito', 'Maven'],
+    languages: ['Java'],
     pt: {
       name: 'ecommerce-api',
       kind: 'API REST com integração externa',
@@ -349,18 +351,6 @@ export const lab = [
     pt: 'CRUD de usuários com busca por e-mail, para praticar persistência com JPA.',
     en: 'User CRUD with lookup by email, to practice persistence with JPA.',
   },
-  {
-    name: 'todo-list',
-    repo: 'https://github.com/lucassadvjr/todo-list',
-    stack: 'Java, Spring Boot',
-    pt: 'Lista de tarefas para exercitar a estrutura de um projeto Spring Boot.',
-    en: 'A task list to practice the structure of a Spring Boot project.',
-  },
-  {
-    name: 'Controle de abastecimento',
-    stack: 'Aplicativo móvel',
-    stackEn: 'Mobile app',
-    pt: 'Aplicativo para registrar abastecimentos e acompanhar custos.',
-    en: 'An app to log refuelling and track costs.',
-  },
+
+
 ];

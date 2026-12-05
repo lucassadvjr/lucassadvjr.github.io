@@ -29,10 +29,9 @@ export const ui = {
       ['#contato', 'Contato'],
     ],
     otherLang: { label: 'English', short: 'EN' },
-    menu: 'Menu',
-    closeMenu: 'Fechar menu',
+    techLabel: 'Tecnologias',
     homeLabel: 'Lucas Souza, página inicial',
-    footer: 'Site estático feito à mão, sem rastreadores. Código no GitHub.',
+    footer: 'Site estático feito à mão, sem rastreadores.',
     sourceLink: 'Ver o código deste site',
     backHome: 'Voltar para a página inicial',
     caseCta: 'Ler o estudo de caso',
@@ -53,10 +52,9 @@ export const ui = {
       ['#contato', 'Contact'],
     ],
     otherLang: { label: 'Português', short: 'PT' },
-    menu: 'Menu',
-    closeMenu: 'Close menu',
+    techLabel: 'Technologies',
     homeLabel: 'Lucas Souza, home',
-    footer: 'Hand-built static site, no trackers. Source on GitHub.',
+    footer: 'Hand-built static site, no trackers.',
     sourceLink: 'See this site’s source',
     backHome: 'Back to the home page',
     caseCta: 'Read the case study',
@@ -70,11 +68,11 @@ export const ui = {
 
 export const home = {
   pt: {
-    title: 'Lucas Souza — desenvolvedor back-end | Software que mostra a própria conta',
+    title: 'Lucas Souza — desenvolvedor back-end (Java, Python)',
     description: 'Lucas Souza, desenvolvedor back-end em Uberlândia (Java, Spring Boot, Python). Transforma regras de negócio e fiscais em sistemas que mostram a conta.',
     hero: {
       title: 'Software que mostra a própria conta.',
-      lead: 'Sou Lucas Souza, estudante de Engenharia de Software e desenvolvedor back-end em Uberlândia. Passei quase dois anos emitindo e conferindo notas fiscais antes de escrever sistemas que fazem essa conferência. Hoje construo back-ends que transformam regras de negócio complicadas em resultados que qualquer pessoa consegue verificar.',
+      lead: 'Sou Lucas Souza, estudante de Engenharia de Software e desenvolvedor back-end em Uberlândia. Fui faturista antes de programar. Hoje escrevo sistemas que transformam regras fiscais e de negócio em resultados que qualquer pessoa consegue conferir.',
       status: 'Procurando estágio ou vaga júnior em desenvolvimento back-end.',
       primary: 'Ler o estudo de caso do Revisor de NF-e',
       secondary: 'Enviar um e-mail',
@@ -116,7 +114,7 @@ export const home = {
       intro: 'Agrupado pelo tipo de problema, com o projeto onde isso aparece.',
       evidenceLabel: 'Onde aparece',
       areas: [
-        ['APIs e back-end em Java', 'Java 17, Spring Boot, Spring Data JPA, Hibernate, REST, Maven', 'ecommerce-api, API de usuários, ERP LSDEV'],
+        ['APIs e back-end em Java', 'Java 17, Spring Boot, REST, Spring Data JPA, JUnit 5, Maven', 'ecommerce-api (REST e integração), API de usuários (JPA), ERP LSDEV'],
         ['Regras fiscais e automação', 'Python, leitura de XML de NF-e, SQLite, PostgreSQL, catálogos versionados', 'Revisor de NF-e, rotina de suporte na Wit Gestão'],
         ['IA aplicada com limites', 'Google Gemini, Ollama local, embeddings para recuperar casos parecidos', 'Revisor de NF-e'],
         ['Qualidade e operação', 'pytest, JUnit 5, Mockito, GitHub Actions, Playwright, diagnóstico de bugs', 'Revisor de NF-e, ecommerce-api, suporte técnico'],
@@ -147,11 +145,11 @@ export const home = {
     },
   },
   en: {
-    title: 'Lucas Souza — back-end developer | Software that shows its work',
+    title: 'Lucas Souza — back-end developer (Java, Python)',
     description: 'Lucas Souza, Software Engineering student in Uberlândia, Brazil. Back-end developer (Java, Spring Boot, Python) who turns business and tax rules into verifiable systems.',
     hero: {
       title: 'Software that shows its work.',
-      lead: 'I’m Lucas Souza, a Software Engineering student and back-end developer in Uberlândia, Brazil. I spent almost two years issuing and checking tax invoices before writing systems that do that checking. Today I build back ends that turn messy business rules into results anyone can verify.',
+      lead: 'I’m Lucas Souza, a Software Engineering student and back-end developer in Uberlândia, Brazil. I worked as a billing clerk before I wrote code. Now I build systems that turn tax and business rules into results anyone can check.',
       status: 'Looking for a back-end internship or junior role.',
       primary: 'Read the NF-e Reviewer case study',
       secondary: 'Send an email',
@@ -193,7 +191,7 @@ export const home = {
       intro: 'Grouped by kind of problem, with the project where it shows up.',
       evidenceLabel: 'Where it shows',
       areas: [
-        ['Java back ends and APIs', 'Java 17, Spring Boot, Spring Data JPA, Hibernate, REST, Maven', 'ecommerce-api, users API, ERP LSDEV'],
+        ['Java back ends and APIs', 'Java 17, Spring Boot, REST, Spring Data JPA, JUnit 5, Maven', 'ecommerce-api (REST and integration), users API (JPA), ERP LSDEV'],
         ['Tax rules and automation', 'Python, NF-e XML parsing, SQLite, PostgreSQL, versioned catalogs', 'NF-e Reviewer, support work at Wit Gestão'],
         ['AI with guardrails', 'Google Gemini, local Ollama, embeddings to retrieve similar cases', 'NF-e Reviewer'],
         ['Quality and operations', 'pytest, JUnit 5, Mockito, GitHub Actions, Playwright, bug triage', 'NF-e Reviewer, ecommerce-api, technical support'],

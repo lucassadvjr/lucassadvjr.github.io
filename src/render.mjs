@@ -73,9 +73,9 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
   <nav class="nav" aria-label="${locale === 'pt' ? 'Principal' : 'Main'}">
     <ul>
       ${t.nav.map(([hash, label]) => `<li><a href="${navBase}${hash}">${esc(label)}</a></li>`).join('')}
-      <li><a class="lang" href="${alt[other]}" hreflang="${ui[other].lang}" lang="${ui[other].lang}"><abbr title="${esc(ui[locale].otherLang.label)}">${ui[locale].otherLang.short}</abbr></a></li>
     </ul>
   </nav>
+  <a class="lang" href="${alt[other]}" hreflang="${ui[other].lang}" lang="${ui[other].lang}" aria-label="${esc(ui[locale].otherLang.label)}">${ui[locale].otherLang.short}</a>
 </header>
 <main id="conteudo">
 ${body}
@@ -131,7 +131,7 @@ function projectRecord(p, locale, index) {
     ${c.fields.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}
   </dl>
   <div class="record-foot">
-    <ul class="stack" aria-label="Stack">${p.stack.map((s) => html`<li>${s}</li>`)}</ul>
+    <ul class="stack" aria-label="${t.techLabel}">${p.stack.map((s) => html`<li>${s}</li>`)}</ul>
     <p class="record-links"><a class="cta" href="${href}">${t.caseCta}<span class="sr-only">: ${c.name}</span></a>${p.repo ? external(p.repo, t.repo, `aria-label="${esc(t.repo)}: ${esc(c.name)}"`) : ''}</p>
   </div>
 </article>`;
@@ -141,9 +141,9 @@ function projectRecord(p, locale, index) {
   <figure class="shot">${picture(p.images[0][0], p.images[0][1], p.images[0][2], c.alts[0], '(min-width: 900px) 40vw, 92vw')}</figure>
   <div>
     <p class="record-kind">${c.kind}</p>
-    <h3 id="p-${p.slug}">${c.name}</h3>
+    <h4 id="p-${p.slug}">${c.name}</h4>
     <p class="record-summary">${c.summary}</p>
-    <ul class="stack" aria-label="Stack">${p.stack.map((s) => html`<li>${s}</li>`)}</ul>
+    <ul class="stack" aria-label="${t.techLabel}">${p.stack.map((s) => html`<li>${s}</li>`)}</ul>
     ${p.repo ? html`<p class="record-links">${external(p.repo, t.repo, `aria-label="${esc(t.repo)}: ${esc(c.name)}"`)}</p>` : ''}
   </div>
 </article>`;
@@ -177,7 +177,7 @@ export function renderHome(locale) {
 <section class="section" id="metodo" aria-labelledby="metodo-title">
   <div class="section-head"><h2 id="metodo-title">${h.method.title}</h2><p>${h.method.intro}</p></div>
   <ul class="principles">
-    ${h.method.items.map(([k, v]) => html`<li><p class="principle">${k}</p><p>${v}</p></li>`)}
+    ${h.method.items.map(([k, v]) => html`<li><h3 class="principle">${k}</h3><p>${v}</p></li>`)}
   </ul>
 </section>
 
@@ -197,7 +197,7 @@ export function renderHome(locale) {
     <ol class="timeline">
       ${h.path.items.map(([when, role, org, text]) => html`<li><p class="when">${when}</p><h3>${role}</h3><p class="org">${org}</p><p>${text}</p></li>`)}
     </ol>
-    <figure class="portrait"><img src="/assets/img/work/lucas-souza-360.webp" srcset="/assets/img/work/lucas-souza-360.webp 360w, /assets/img/work/lucas-souza-720.webp 720w" sizes="(min-width: 900px) 280px, 60vw" width="360" height="450" alt="${h.path.photoAlt}" loading="lazy" decoding="async"></figure>
+    <figure class="portrait"><figcaption>${person.fullName}</figcaption><img src="/assets/img/work/lucas-souza-360.webp" srcset="/assets/img/work/lucas-souza-360.webp 360w, /assets/img/work/lucas-souza-720.webp 720w" sizes="(min-width: 900px) 280px, 60vw" width="360" height="450" alt="${h.path.photoAlt}" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 
@@ -240,7 +240,7 @@ export function renderHome(locale) {
       email: `mailto:${person.email}`,
       jobTitle: locale === 'pt' ? 'Desenvolvedor back-end' : 'Back-end developer',
       address: { '@type': 'PostalAddress', addressLocality: 'Uberlândia', addressRegion: 'MG', addressCountry: 'BR' },
-      knowsAbout: ['Java', 'Spring Boot', 'Python', 'NF-e', 'REST APIs', 'Automação de processos'],
+      knowsAbout: locale === 'pt' ? ['Java', 'Spring Boot', 'Python', 'NF-e', 'APIs REST', 'Automação de processos fiscais'] : ['Java', 'Spring Boot', 'Python', 'NF-e', 'REST APIs', 'Tax process automation'],
       sameAs: [person.links.github, person.links.linkedin],
     },
   };
@@ -262,7 +262,7 @@ export function renderCase(project, locale) {
     <p class="case-intro">${c.intro}</p>
     <dl class="fields fields-facts">
       ${c.facts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}
-      <div><dt>Stack</dt><dd>${project.stack.join(', ')}</dd></div>
+      <div><dt>${t.techLabel}</dt><dd>${project.stack.join(', ')}</dd></div>
     </dl>
     ${project.repo ? html`<p class="record-links">${external(project.repo, `${t.repo}: github.com/lucassadvjr/${project.repo.split('/').pop()}`)}</p>` : ''}
   </header>
@@ -308,7 +308,7 @@ export function renderCase(project, locale) {
     description: c.description,
     inLanguage: ui[locale].lang,
     codeRepository: project.repo,
-    programmingLanguage: project.stack,
+    programmingLanguage: project.languages,
     author: { '@type': 'Person', name: person.fullName, url: SITE_URL + routes.home[locale] },
   };
   return layout({ locale, path: alt[locale], alt, title: `${c.title} | Lucas Souza`, description: c.description, body: String(body), jsonLd, type: 'article' });
