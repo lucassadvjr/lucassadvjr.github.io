@@ -34,6 +34,6 @@ Preciso, honesto, prático, calmo. Nunca grandiloquente. Mostra a evidência ao 
 
 ## O que ficou de fora, e por quê
 
-- **GeoSafra / dados da NASA**: citado no briefing, mas não há repositório público nem conteúdo no projeto que permita verificar. Não incluído. Se existir, basta adicionar em `src/content/projects.mjs`.
+- **GeoSafra / dados da NASA**: incluído depois que o Lucas indicou o repositório da dupla (NASA Space Apps Challenge 2026). O papel descrito é o que os commits mostram: o geo-service em Python/FastAPI.
 - **Instagram**: canal pessoal; mantidos LinkedIn, GitHub, e-mail e WhatsApp.
 - **"∞ curiosidade", "LIVE RENDER", coordenadas falsas**: decoração sem informação.

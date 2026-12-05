@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoSafra: rotação de culturas com dados da NASA | Lucas Souza</title>
+<meta name="description" content="Estudo de caso do GeoSafra, feito em dupla no NASA Space Apps Challenge 2026: serviço Python/FastAPI com NASA POWER, SRTM e MODIS e um motor de rotação auditável.">
+<link rel="canonical" href="https://lucassadvjr.github.io/projetos/geosafra/">
+<link rel="alternate" hreflang="pt-BR" href="https://lucassadvjr.github.io/projetos/geosafra/">
+<link rel="alternate" hreflang="en" href="https://lucassadvjr.github.io/en/projects/geosafra/">
+<link rel="alternate" hreflang="x-default" href="https://lucassadvjr.github.io/projetos/geosafra/">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="Lucas Souza de Andrade">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lucas Souza">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="GeoSafra: rotação de culturas com dados da NASA | Lucas Souza">
+<meta property="og:description" content="Estudo de caso do GeoSafra, feito em dupla no NASA Space Apps Challenge 2026: serviço Python/FastAPI com NASA POWER, SRTM e MODIS e um motor de rotação auditável.">
+<meta property="og:url" content="https://lucassadvjr.github.io/projetos/geosafra/">
+<meta property="og:image" content="https://lucassadvjr.github.io/assets/img/og-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/anton-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('ls-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('first-visit');sessionStorage.setItem('ls-seen','1')}}catch(e){}})(document.documentElement)</script>
+<script src="/assets/js/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"GeoSafra","headline":"GeoSafra: rotação de culturas com dados da NASA","description":"Estudo de caso do GeoSafra, feito em dupla no NASA Space Apps Challenge 2026: serviço Python/FastAPI com NASA POWER, SRTM e MODIS e um motor de rotação auditável.","inLanguage":"pt-BR","codeRepository":"https://github.com/Atomo87/Space-Apps-Hackathon","programmingLanguage":["Python","PHP","TypeScript"],"author":{"@type":"Person","name":"Lucas Souza de Andrade","url":"https://lucassadvjr.github.io/"}}</script>
+</head>
+<body class="page-case">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="loader" aria-hidden="true"><span class="loader-label">Conferindo</span><span class="loader-count">000</span><span class="loader-bar"></span></div>
+<div class="wipe" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+<header class="masthead">
+  <a class="brand" href="/" aria-label="Lucas Souza, página inicial"><svg class="mark-svg" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
+  <nav class="nav" aria-label="Principal">
+    <ul>
+      <li><a href="/#casos">Projetos</a></li><li><a href="/#metodo">Como trabalho</a></li><li><a href="/#trajetoria">Trajetória</a></li><li><a href="/#contato">Contato</a></li>
+    </ul>
+  </nav>
+  <a class="lang" href="/en/projects/geosafra/" hreflang="en" lang="en" aria-label="English">EN</a>
+</header>
+<main id="conteudo">
+
+<article class="case" aria-labelledby="case-title">
+  <header class="case-head">
+    <p class="crumb"><a href="/#casos">Voltar para a página inicial</a></p>
+    <p class="panel-kind">NASA Space Apps Challenge 2026, em dupla</p>
+    <h1 id="case-title" class="case-title"><span class="w"><span>GeoSafra:</span></span> <span class="w"><span>rotação</span></span> <span class="w"><span>de</span></span> <span class="w"><span>culturas</span></span> <span class="w"><span>com</span></span> <span class="w"><span>dados</span></span> <span class="w"><span>da</span></span> <span class="w"><span>NASA</span></span> </h1>
+    <div class="case-intro-grid">
+      <p class="case-intro">O GeoSafra nasceu no NASA Space Apps Challenge 2026, em Uberlândia, para o desafio “Virada no Campo: adaptando fazendas com dados da NASA”. Fiz o projeto em dupla com o Leandro (@Atomo87): ele construiu a aplicação web em Laravel e eu, o serviço de dados que conversa com a NASA e calcula as análises.</p>
+      <dl class="fields fields-facts">
+        <div><dt>Papel</dt><dd>Serviço de dados e motor (geo-service); contrato e integração com a aplicação web feitos em conjunto</dd></div><div><dt>Contexto</dt><dd>NASA Space Apps Challenge 2026, Uberlândia (MG), novembro de 2026</dd></div><div><dt>Situação</dt><dd>Publicado em geosafra.softrix.com.br</dd></div>
+        <div><dt>Tecnologias</dt><dd>Python, FastAPI, NASA POWER, SRTM, MODIS / HLS, NASA Earthdata, pytest, Docker, Render</dd></div>
+      </dl>
+    </div>
+    <p class="panel-links"><a href="https://geosafra.softrix.com.br/" rel="noopener" >Ver publicado: geosafra.softrix.com.br<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/Atomo87/Space-Apps-Hackathon" rel="noopener" >Repositório: github.com/Atomo87/Space-Apps-Hackathon<span class="ext" aria-hidden="true">↗</span></a></p>
+  </header>
+
+  <section class="case-section"><h2>O problema</h2><div class="case-body"><p>Quem planeja a rotação de um talhão precisa responder perguntas que dependem de clima e relevo: em que meses o solo fica descoberto, quando a lavoura atual sofre com calor, veranico, geada ou chuva forte, e se outra sequência de culturas protegeria melhor o solo.</p><p>Os dados para isso existem e são públicos, mas estão espalhados em várias missões da NASA, com resoluções e formatos diferentes.</p></div></section><section class="case-section"><h2>O que o sistema faz</h2><div class="case-body"><p>O agricultor desenha o talhão. O sistema busca cerca de 21 anos de clima diário da NASA POWER e o relevo do SRTM, calcula indicadores como evapotranspiração (FAO-56), balanço hídrico, dias de calor, geada e declividade, e compara a rotação atual com duas ou três alternativas.</p><p>Cada alternativa vem com o porquê, as evidências com fonte e período, os benefícios, as lacunas de informação e os riscos que precisam de revisão local. A ferramenta apoia o agricultor e o agrônomo, sem substituí-los.</p></div></section>
+
+  <section class="case-section" aria-labelledby="flow-title">
+    <h2 id="flow-title">Arquitetura</h2>
+    <div class="case-body">
+      <p>Duas partes separadas por um contrato. A aplicação web nunca chama a NASA: ela pede ao geo-service um perfil climático e de relevo, guarda o resultado e recalcula prioridades e cenários sem consultar a NASA de novo.</p>
+      <ol class="flow"><li><h3>Aplicação web (Leandro)</h3><p>Laravel 12 com Inertia e Vue: contas, cadastro do talhão, MySQL e interface.</p></li><li><h3>Contrato entre as partes</h3><p>Formato do perfil climático, do relevo e da análise, escrito em conjunto antes do código.</p></li><li><h3>geo-service (minha parte)</h3><p>API em Python/FastAPI, protegida por token, publicada em Docker no Render.</p></li><li><h3>Fontes da NASA</h3><p>POWER (clima diário), SRTM (relevo de 30 m), MODIS e HLS (cobertura verde), LST e ET (calor e água), SMAP, GPM, ECOSTRESS e GRACE-FO via Earthdata.</p></li><li><h3>Indicadores</h3><p>Evapotranspiração FAO-56, balanço hídrico ano a ano, risco de geada e calor, fator LS do RUSLE para erosão.</p></li><li><h3>Motor de rotação</h3><p>Filtros eliminatórios, nove critérios ligados às prioridades do agricultor e resiliência climática com peso fixo.</p></li><li><h3>Explicação</h3><p>Diagnóstico, evidências com fonte e período, benefícios, lacunas, riscos e conflitos entre critérios.</p></li></ol>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="dec-title">
+    <h2 id="dec-title">Decisões de engenharia</h2>
+    <div class="case-body decisions"><div class="decision"><h3>Regras e critérios, sem aprendizado de máquina</h3><p>A escolha da rotação usa um motor determinístico de regras e múltiplos critérios. Cada nota pode ser rastreada até um dado e uma regra.</p><p class="why">Num hackathon, com especialistas avaliando, um resultado auditável vale mais que um modelo que ninguém consegue explicar.</p></div><div class="decision"><h3>Python só no serviço de dados</h3><p>A hospedagem compartilhada da aplicação web não roda Python, então todo o processamento científico ficou no geo-service, no Render.</p><p class="why">A separação também permitiu que os dois trabalhassem em paralelo a partir do contrato.</p></div><div class="decision"><h3>Catálogo de culturas versionado em JSON</h3><p>Cada atributo de cultura tem fonte ou aparece marcado como hipótese a validar.</p><p class="why">Deixa claro o que é dado e o que é suposição.</p></div><div class="decision"><h3>Falhas parciais não derrubam a análise</h3><p>Se o relevo não vier, a análise segue e registra a lacuna, com confiança menor no critério de erosão.</p><p class="why">APIs científicas oscilam; o usuário precisa saber o que faltou, não receber um erro.</p></div></div>
+  </section>
+
+  <section class="case-section" aria-labelledby="ver-title">
+    <h2 id="ver-title">Como o resultado é verificado</h2>
+    <ul class="case-body checks"><li>98 testes em pytest no geo-service, com dados sintéticos e sem depender da internet.</li><li>A aplicação web tem seus próprios testes (Pest), e a integração contínua roda as duas suítes a cada envio.</li><li>Cada critério do motor está documentado com a fórmula, o limiar e a fonte.</li></ul>
+  </section>
+
+  <section class="case-section" aria-labelledby="lim-title">
+    <h2 id="lim-title">Limites conhecidos</h2>
+    <ul class="case-body checks checks-open"><li>O clima da POWER tem grade de cerca de 50 km e não capta baixadas sujeitas a geada nem microclimas.</li><li>O catálogo de culturas é simplificado e precisa de validação com agrônomos da região.</li><li>A erosão ainda não considera o tipo de solo nem práticas de conservação.</li><li>A primeira análise de um talhão leva de 2 a 5 minutos; as seguintes usam cache.</li><li>Os cenários ajustam o clima histórico. Não são previsão do tempo.</li></ul>
+  </section>
+
+  <section class="case-section" aria-labelledby="learn-title">
+    <h2 id="learn-title">O que aprendi</h2>
+    <p class="case-body learned">Trabalhar a partir de um contrato escrito antes do código foi o que permitiu a duas pessoas entregar um sistema completo durante o hackathon. E, de novo, a mesma lição do Revisor: com dados imperfeitos, dizer o que falta é parte do resultado.</p>
+  </section>
+
+  <nav class="case-next" aria-label="Próximo estudo de caso" data-cursor="Abrir">
+    <p>Próximo estudo de caso</p>
+    <a href="/projetos/ecommerce-api/">ecommerce-api</a>
+  </nav>
+</article>
+</main>
+<footer class="colophon">
+  <a class="brand" href="/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
+  <p>Site estático feito à mão, sem rastreadores. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >Ver o código deste site<span class="ext" aria-hidden="true">↗</span></a></p>
+  <p class="clock"><span>Horário em Uberlândia</span> <time data-clock>--:--</time></p>
+  <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
+</footer>
+</body>
+</html>

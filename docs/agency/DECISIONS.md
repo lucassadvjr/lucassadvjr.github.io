@@ -8,7 +8,7 @@
 | D4 | 05/12/2026 | Remover a cena 3D (Three.js + GLB de 4,7 MB), cursor e partículas | Não servem ao posicionamento; custo de performance; dependência de CDN | Sim, via `git show e071181:assets/java_logo.glb` |
 | D5 | 05/12/2026 | Remover `assets/vendor`, `forms/` e imagens do template | Não usados; PHP não executa no GitHub Pages | Sim, pelo histórico |
 | D6 | 05/12/2026 | Revisor de NF-e como projeto principal | Projeto mais recente, público, testado e alinhado à trajetória fiscal | — |
-| D7 | 05/12/2026 | GeoSafra não incluído | Sem repositório ou documentação verificável | Adicionar em `projects.mjs` quando houver fonte |
+| D7 | 05/12/2026 | GeoSafra incluído como segundo estudo de caso, após o Lucas indicar o repositório | Fonte: github.com/Atomo87/Space-Apps-Hackathon; autoria do geo-service confirmada pelos commits de lucassadvjr; parceiro (Leandro, @Atomo87) creditado | — |
 | D8 | 05/12/2026 | Instagram removido dos contatos; e-mail adicionado | E-mail já é público no README do perfil; Instagram é pessoal | Sim |
 | D9 | 05/12/2026 | Fontes auto-hospedadas (Bitter, Fira Sans, Anonymous Pro) em WOFF | Sem requisições a terceiros; o ambiente não tinha compressor WOFF2 | Converter para WOFF2 reduz ~30% |
 | D10 | 05/12/2026 | Versão em inglês completa (home e estudos de caso) | Recrutadores e líderes técnicos de fora do Brasil; custo baixo com o conteúdo em dados | Sim |

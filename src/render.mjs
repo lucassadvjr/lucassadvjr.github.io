@@ -123,7 +123,7 @@ function picture(name, w, h, alt, sizes) {
 
 function layers(project, locale) {
   const c = project[locale];
-  return html`<ol class="layers" aria-label="${c.flowTitle}">${c.flow.map(([k, v], i) => html`<li style="--i:${i}"><b>${k}</b><span>${v}</span></li>`)}</ol>`;
+  return html`<ol class="layers${c.flow.length > 5 ? ' layers-compact' : ''}" aria-label="${c.flowTitle}">${c.flow.map(([k, v], i) => html`<li style="--i:${i}"><b>${k}</b><span>${v}</span></li>`)}</ol>`;
 }
 
 function panel(p, locale, i, total) {
@@ -146,6 +146,7 @@ function panel(p, locale, i, total) {
     <ul class="stack" aria-label="${t.techLabel}">${p.stack.map((s) => html`<li>${s}</li>`)}</ul>
     <p class="panel-links">
       ${href ? html`<a class="cta cta-solid" href="${href}">${t.caseCta}<span class="sr-only">: ${c.name}</span></a>` : ''}
+      ${p.url ? external(p.url, t.live, `aria-label="${esc(t.live)}: ${esc(c.name)}"`) : ''}
       ${p.repo ? external(p.repo, t.repo, `aria-label="${esc(t.repo)}: ${esc(c.name)}"`) : ''}
     </p>
   </div>
@@ -267,7 +268,7 @@ export function renderHome(locale) {
       email: `mailto:${person.email}`,
       jobTitle: locale === 'pt' ? 'Desenvolvedor back-end' : 'Back-end developer',
       address: { '@type': 'PostalAddress', addressLocality: 'Uberlândia', addressRegion: 'MG', addressCountry: 'BR' },
-      knowsAbout: locale === 'pt' ? ['Java', 'Spring Boot', 'Python', 'NF-e', 'APIs REST', 'Automação de processos fiscais'] : ['Java', 'Spring Boot', 'Python', 'NF-e', 'REST APIs', 'Tax process automation'],
+      knowsAbout: locale === 'pt' ? ['Java', 'Spring Boot', 'Python', 'FastAPI', 'NF-e', 'APIs REST', 'Dados da NASA', 'Automação de processos fiscais'] : ['Java', 'Spring Boot', 'Python', 'FastAPI', 'NF-e', 'REST APIs', 'NASA Earth data', 'Tax process automation'],
       sameAs: [person.links.github, person.links.linkedin],
     },
   };
@@ -294,7 +295,7 @@ export function renderCase(project, locale) {
         <div><dt>${t.techLabel}</dt><dd>${project.stack.join(', ')}</dd></div>
       </dl>
     </div>
-    ${project.repo ? html`<p class="panel-links">${external(project.repo, `${t.repo}: github.com/lucassadvjr/${project.repo.split('/').pop()}`)}</p>` : ''}
+    <p class="panel-links">${project.url ? external(project.url, `${t.live}: ${project.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}`) : ''}${project.repo ? external(project.repo, `${t.repo}: ${project.repo.replace('https://github.com/', 'github.com/')}`) : ''}</p>
   </header>
 
   ${c.sections.map((s, i) => html`<section class="case-section"><h2>${s.heading}</h2><div class="case-body">${s.body.map((p) => html`<p>${p}</p>`)}${i === 1 && project.slug === 'revisor-nfe' ? printout(home[locale].printout) : ''}</div></section>`)}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoSafra: crop rotation with NASA data | Lucas Souza</title>
+<meta name="description" content="Case study of GeoSafra, built as a team of two at NASA Space Apps Challenge 2026: a Python/FastAPI service with NASA POWER, SRTM and MODIS and an auditable rotation engine.">
+<link rel="canonical" href="https://lucassadvjr.github.io/en/projects/geosafra/">
+<link rel="alternate" hreflang="pt-BR" href="https://lucassadvjr.github.io/projetos/geosafra/">
+<link rel="alternate" hreflang="en" href="https://lucassadvjr.github.io/en/projects/geosafra/">
+<link rel="alternate" hreflang="x-default" href="https://lucassadvjr.github.io/projetos/geosafra/">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="Lucas Souza de Andrade">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lucas Souza">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="GeoSafra: crop rotation with NASA data | Lucas Souza">
+<meta property="og:description" content="Case study of GeoSafra, built as a team of two at NASA Space Apps Challenge 2026: a Python/FastAPI service with NASA POWER, SRTM and MODIS and an auditable rotation engine.">
+<meta property="og:url" content="https://lucassadvjr.github.io/en/projects/geosafra/">
+<meta property="og:image" content="https://lucassadvjr.github.io/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/anton-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('ls-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('first-visit');sessionStorage.setItem('ls-seen','1')}}catch(e){}})(document.documentElement)</script>
+<script src="/assets/js/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"GeoSafra","headline":"GeoSafra: crop rotation with NASA data","description":"Case study of GeoSafra, built as a team of two at NASA Space Apps Challenge 2026: a Python/FastAPI service with NASA POWER, SRTM and MODIS and an auditable rotation engine.","inLanguage":"en","codeRepository":"https://github.com/Atomo87/Space-Apps-Hackathon","programmingLanguage":["Python","PHP","TypeScript"],"author":{"@type":"Person","name":"Lucas Souza de Andrade","url":"https://lucassadvjr.github.io/en/"}}</script>
+</head>
+<body class="page-case">
+<a class="skip" href="#conteudo">Skip to content</a>
+<div class="loader" aria-hidden="true"><span class="loader-label">Checking</span><span class="loader-count">000</span><span class="loader-bar"></span></div>
+<div class="wipe" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+<header class="masthead">
+  <a class="brand" href="/en/" aria-label="Lucas Souza, home"><svg class="mark-svg" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
+  <nav class="nav" aria-label="Main">
+    <ul>
+      <li><a href="/en/#casos">Work</a></li><li><a href="/en/#metodo">How I work</a></li><li><a href="/en/#trajetoria">Background</a></li><li><a href="/en/#contato">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="lang" href="/projetos/geosafra/" hreflang="pt-BR" lang="pt-BR" aria-label="Português">PT</a>
+</header>
+<main id="conteudo">
+
+<article class="case" aria-labelledby="case-title">
+  <header class="case-head">
+    <p class="crumb"><a href="/en/#casos">Back to the home page</a></p>
+    <p class="panel-kind">NASA Space Apps Challenge 2026, team of two</p>
+    <h1 id="case-title" class="case-title"><span class="w"><span>GeoSafra:</span></span> <span class="w"><span>crop</span></span> <span class="w"><span>rotation</span></span> <span class="w"><span>with</span></span> <span class="w"><span>NASA</span></span> <span class="w"><span>data</span></span> </h1>
+    <div class="case-intro-grid">
+      <p class="case-intro">GeoSafra was built at NASA Space Apps Challenge 2026 in Uberlândia, Brazil, for a challenge on adapting farms with NASA data. I built it with Leandro (@Atomo87): he built the Laravel web app and I built the data service that talks to NASA and computes the analyses.</p>
+      <dl class="fields fields-facts">
+        <div><dt>Role</dt><dd>Data service and engine (geo-service); contract and integration with the web app done together</dd></div><div><dt>Context</dt><dd>NASA Space Apps Challenge 2026, Uberlândia, Brazil, November 2026</dd></div><div><dt>Status</dt><dd>Live at geosafra.softrix.com.br</dd></div>
+        <div><dt>Technologies</dt><dd>Python, FastAPI, NASA POWER, SRTM, MODIS / HLS, NASA Earthdata, pytest, Docker, Render</dd></div>
+      </dl>
+    </div>
+    <p class="panel-links"><a href="https://geosafra.softrix.com.br/" rel="noopener" >See it live: geosafra.softrix.com.br<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/Atomo87/Space-Apps-Hackathon" rel="noopener" >Repository: github.com/Atomo87/Space-Apps-Hackathon<span class="ext" aria-hidden="true">↗</span></a></p>
+  </header>
+
+  <section class="case-section"><h2>The problem</h2><div class="case-body"><p>Planning a field’s rotation means answering questions that depend on climate and terrain: which months the soil is left bare, when the current crop suffers from heat, dry spells, frost or heavy rain, and whether another crop sequence would protect the soil better.</p><p>The data exists and is public, but it is spread across several NASA missions with different resolutions and formats.</p></div></section><section class="case-section"><h2>What the system does</h2><div class="case-body"><p>The farmer draws the field. The system fetches about 21 years of daily NASA POWER climate and SRTM terrain, computes indicators such as evapotranspiration (FAO-56), water balance, heat days, frost and slope, and compares the current rotation with two or three alternatives.</p><p>Each alternative comes with the reasoning, evidence with source and period, benefits, information gaps and risks that need local review. The tool supports the farmer and the agronomist without replacing them.</p></div></section>
+
+  <section class="case-section" aria-labelledby="flow-title">
+    <h2 id="flow-title">Architecture</h2>
+    <div class="case-body">
+      <p>Two parts separated by a contract. The web app never calls NASA: it asks the geo-service for a climate and terrain profile, stores it and recalculates priorities and scenarios without querying NASA again.</p>
+      <ol class="flow"><li><h3>Web app (Leandro)</h3><p>Laravel 12 with Inertia and Vue: accounts, field registration, MySQL and the interface.</p></li><li><h3>Contract between the parts</h3><p>Shape of the climate profile, terrain and analysis, written together before the code.</p></li><li><h3>geo-service (my part)</h3><p>A Python/FastAPI API, token-protected, deployed with Docker on Render.</p></li><li><h3>NASA sources</h3><p>POWER (daily climate), SRTM (30 m terrain), MODIS and HLS (green cover), LST and ET (heat and water), SMAP, GPM, ECOSTRESS and GRACE-FO via Earthdata.</p></li><li><h3>Indicators</h3><p>FAO-56 evapotranspiration, year-by-year water balance, frost and heat risk, RUSLE LS factor for erosion.</p></li><li><h3>Rotation engine</h3><p>Hard filters, nine criteria tied to the farmer’s priorities and climate resilience with a fixed weight.</p></li><li><h3>Explanation</h3><p>Diagnosis, evidence with source and period, benefits, gaps, risks and trade-offs between criteria.</p></li></ol>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="dec-title">
+    <h2 id="dec-title">Engineering decisions</h2>
+    <div class="case-body decisions"><div class="decision"><h3>Rules and criteria, no machine learning</h3><p>Rotation choice uses a deterministic rules and multi-criteria engine. Every score can be traced to a piece of data and a rule.</p><p class="why">At a hackathon judged by experts, an auditable result is worth more than a model nobody can explain.</p></div><div class="decision"><h3>Python only in the data service</h3><p>The web app’s shared hosting cannot run Python, so all scientific processing lives in the geo-service on Render.</p><p class="why">The split also let both of us work in parallel from the contract.</p></div><div class="decision"><h3>Crop catalog versioned in JSON</h3><p>Every crop attribute has a source or is flagged as a hypothesis to validate.</p><p class="why">It makes clear what is data and what is assumption.</p></div><div class="decision"><h3>Partial failures don’t break the analysis</h3><p>If terrain data doesn’t arrive, the analysis continues and records the gap, with lower confidence in the erosion criterion.</p><p class="why">Scientific APIs are flaky; users need to know what is missing, not get an error.</p></div></div>
+  </section>
+
+  <section class="case-section" aria-labelledby="ver-title">
+    <h2 id="ver-title">How results are verified</h2>
+    <ul class="case-body checks"><li>98 pytest tests in the geo-service, with synthetic data and no internet dependency.</li><li>The web app has its own tests (Pest), and continuous integration runs both suites on every push.</li><li>Each engine criterion is documented with its formula, threshold and source.</li></ul>
+  </section>
+
+  <section class="case-section" aria-labelledby="lim-title">
+    <h2 id="lim-title">Known limits</h2>
+    <ul class="case-body checks checks-open"><li>POWER climate uses a grid of about 50 km and misses frost-prone lowlands and microclimates.</li><li>The crop catalog is simplified and needs validation with local agronomists.</li><li>Erosion does not yet account for soil type or conservation practices.</li><li>The first analysis of a field takes 2 to 5 minutes; later ones use the cache.</li><li>Scenarios adjust historical climate. They are not weather forecasts.</li></ul>
+  </section>
+
+  <section class="case-section" aria-labelledby="learn-title">
+    <h2 id="learn-title">What I learned</h2>
+    <p class="case-body learned">Working from a contract written before the code is what let two people ship a complete system during the hackathon. And, again, the same lesson as the Reviewer: with imperfect data, saying what is missing is part of the result.</p>
+  </section>
+
+  <nav class="case-next" aria-label="Next case study" data-cursor="Open">
+    <p>Next case study</p>
+    <a href="/en/projects/ecommerce-api/">ecommerce-api</a>
+  </nav>
+</article>
+</main>
+<footer class="colophon">
+  <a class="brand" href="/en/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
+  <p>Hand-built static site, no trackers. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >See this site’s source<span class="ext" aria-hidden="true">↗</span></a></p>
+  <p class="clock"><span>Local time in Uberlândia</span> <time data-clock>--:--</time></p>
+  <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
+</footer>
+</body>
+</html>

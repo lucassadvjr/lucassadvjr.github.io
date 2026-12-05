@@ -46,3 +46,4 @@ Títulos com 40–80 caracteres, descrições com 70–175 (verificados nos test
 | Fatos da ecommerce-api | Código e README de `lucassadvjr/ecommerce-api` |
 | Pomodoro e Luz & Fé publicados | Verificados em 05/12/2026 |
 | E-mail | README público do perfil do GitHub |
+| GeoSafra (papel, dados, testes, limites) | README e `docs/motor.md` de `Atomo87/Space-Apps-Hackathon`; autoria pelo `git log`; 98 funções de teste em `geo-service/tests` |

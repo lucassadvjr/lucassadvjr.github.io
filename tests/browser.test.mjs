@@ -15,7 +15,7 @@ for (const id of ['playwright', '/opt/npm-tools/node_modules/playwright']) {
   try { ({ chromium } = require(id)); break; } catch { /* tenta o próximo */ }
 }
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff': 'font/woff', '.ico': 'image/x-icon', '.xml': 'application/xml', '.txt': 'text/plain' };
-const PAGES = ['/', '/en/', '/projetos/revisor-nfe/', '/projetos/ecommerce-api/', '/en/projects/revisor-nfe/', '/en/projects/ecommerce-api/'];
+const PAGES = ['/', '/en/', '/projetos/revisor-nfe/', '/projetos/geosafra/', '/projetos/ecommerce-api/', '/en/projects/revisor-nfe/', '/en/projects/geosafra/', '/en/projects/ecommerce-api/'];
 
 let server; let base; let browser;
 before(async () => {
