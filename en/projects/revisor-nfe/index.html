@@ -9,8 +9,8 @@
 <link rel="alternate" hreflang="pt-BR" href="https://lucassadvjr.github.io/projetos/revisor-nfe/">
 <link rel="alternate" hreflang="en" href="https://lucassadvjr.github.io/en/projects/revisor-nfe/">
 <link rel="alternate" hreflang="x-default" href="https://lucassadvjr.github.io/projetos/revisor-nfe/">
-<meta name="theme-color" content="#f6f8f2">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark">
 <meta name="author" content="Lucas Souza de Andrade">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lucas Souza">
@@ -25,15 +25,18 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/bitter-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="/assets/fonts/fira-sans-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/anton-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('ls-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('first-visit');sessionStorage.setItem('ls-seen','1')}}catch(e){}})(document.documentElement)</script>
 <script src="/assets/js/site.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"NF-e Reviewer","headline":"NF-e Reviewer: a tax checker that shows its math","description":"Case study of the NF-e Reviewer: a Python tax rules engine with a traceable calculation log, AI limited to interpretive points and 244 tests.","inLanguage":"en","codeRepository":"https://github.com/lucassadvjr/revisorNFe","programmingLanguage":["Python","JavaScript"],"author":{"@type":"Person","name":"Lucas Souza de Andrade","url":"https://lucassadvjr.github.io/en/"}}</script>
 </head>
-<body>
+<body class="page-case">
 <a class="skip" href="#conteudo">Skip to content</a>
+<div class="loader" aria-hidden="true"><span class="loader-label">Checking</span><span class="loader-count">000</span><span class="loader-bar"></span></div>
+<div class="wipe" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
 <header class="masthead">
   <a class="brand" href="/en/" aria-label="Lucas Souza, home"><svg class="mark-svg" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
   <nav class="nav" aria-label="Main">
@@ -48,18 +51,20 @@
 <article class="case" aria-labelledby="case-title">
   <header class="case-head">
     <p class="crumb"><a href="/en/#casos">Back to the home page</a></p>
-    <p class="record-kind">Tax automation with AI under control</p>
-    <h1 id="case-title">NF-e Reviewer: a tax checker that shows its math</h1>
-    <p class="case-intro">Whoever receives a tax invoice in Brazil needs to know whether the codes, bases and taxes make sense before booking it. I know this work from the issuing side: as a billing clerk I checked electronic tax documents every day. The NF-e Reviewer is the tool I wish I had: it checks the arithmetic, flags what needs judgement and shows the math for everything.</p>
-    <dl class="fields fields-facts">
-      <div><dt>Role</dt><dd>Personal project: concept, rules, code and tests</dd></div><div><dt>Period</dt><dd>Since November 2026</dd></div><div><dt>Status</dt><dd>Actively developed; tested with synthetic XML files and five real reference invoices</dd></div>
-      <div><dt>Technologies</dt><dd>Python 3.11+, SQLite, HTTP local, JavaScript, Gemini / Ollama, pytest, GitHub Actions</dd></div>
-    </dl>
-    <p class="record-links"><a href="https://github.com/lucassadvjr/revisorNFe" rel="noopener" >Repository: github.com/lucassadvjr/revisorNFe<span class="ext" aria-hidden="true">↗</span></a></p>
+    <p class="panel-kind">Tax automation with AI under control</p>
+    <h1 id="case-title" class="case-title"><span class="w"><span>NF-e</span></span> <span class="w"><span>Reviewer:</span></span> <span class="w"><span>a</span></span> <span class="w"><span>tax</span></span> <span class="w"><span>checker</span></span> <span class="w"><span>that</span></span> <span class="w"><span>shows</span></span> <span class="w"><span>its</span></span> <span class="w"><span>math</span></span> </h1>
+    <div class="case-intro-grid">
+      <p class="case-intro">Whoever receives a tax invoice in Brazil needs to know whether the codes, bases and taxes make sense before booking it. I know this work from the issuing side: as a billing clerk I checked electronic tax documents every day. The NF-e Reviewer is the tool I wish I had: it checks the arithmetic, flags what needs judgement and shows the math for everything.</p>
+      <dl class="fields fields-facts">
+        <div><dt>Role</dt><dd>Personal project: concept, rules, code and tests</dd></div><div><dt>Period</dt><dd>Since November 2026</dd></div><div><dt>Status</dt><dd>Actively developed; tested with synthetic XML files and five real reference invoices</dd></div>
+        <div><dt>Technologies</dt><dd>Python 3.11+, SQLite, HTTP local, JavaScript, Gemini / Ollama, pytest, GitHub Actions</dd></div>
+      </dl>
+    </div>
+    <p class="panel-links"><a href="https://github.com/lucassadvjr/revisorNFe" rel="noopener" >Repository: github.com/lucassadvjr/revisorNFe<span class="ext" aria-hidden="true">↗</span></a></p>
   </header>
 
-  <section class="case-section"><h2>The problem</h2><p>An NF-e (model 55) carries dozens of tax fields per item. For a São Paulo company receiving it, the critical points are whether the tax situation code matches the issuer’s tax regime, the ICMS base and amount, tax substitution, the cBenef and CEST codes and the invoice totals.</p><p>These rules have validity periods. São Paulo’s cBenef table, for instance, has dated editions, and a code that is valid today may not apply to an invoice from months ago. Checking this by hand is slow and relies on the checker’s memory.</p></section><section class="case-section"><h2>What the system does</h2><p>The user uploads the XML and states the store’s tax regime and the purpose of the purchase. The engine reads the invoice, applies the rules and returns three things: the conclusion, the list of open alerts and the calculation log.</p><p>The calculation log is the core of the project. For each check it shows the value declared in the XML, the computed value, the difference, the result (matches, differs or inconclusive) and the source. A filter narrows the list to what does not match.</p>
-<figure class="printout case-figure" aria-label="Calculation log for a fictional Brazilian invoice (NF-e), in the NF-e Reviewer format" >
+  <section class="case-section"><h2>The problem</h2><div class="case-body"><p>An NF-e (model 55) carries dozens of tax fields per item. For a São Paulo company receiving it, the critical points are whether the tax situation code matches the issuer’s tax regime, the ICMS base and amount, tax substitution, the cBenef and CEST codes and the invoice totals.</p><p>These rules have validity periods. São Paulo’s cBenef table, for instance, has dated editions, and a code that is valid today may not apply to an invoice from months ago. Checking this by hand is slow and relies on the checker’s memory.</p></div></section><section class="case-section"><h2>What the system does</h2><div class="case-body"><p>The user uploads the XML and states the store’s tax regime and the purpose of the purchase. The engine reads the invoice, applies the rules and returns three things: the conclusion, the list of open alerts and the calculation log.</p><p>The calculation log is the core of the project. For each check it shows the value declared in the XML, the computed value, the difference, the result (matches, differs or inconclusive) and the source. A filter narrows the list to what does not match.</p>
+<figure class="printout" aria-label="Calculation log for a fictional Brazilian invoice (NF-e), in the NF-e Reviewer format">
   <div class="paper">
     <p class="pr-head" aria-hidden="true">CALCULATION LOG   NF-e model 55   fictional sample</p>
     <table class="pr-table">
@@ -71,47 +76,47 @@
     <p class="pr-foot">Every line keeps the XML value, the computed value, the difference and the source.</p>
   </div>
   <p class="stamp" aria-hidden="true"><span>2 items</span><span>to review</span></p>
-  <button class="replay" type="button" hidden>Print again</button>
-</figure></section>
+</figure></div></section>
 
-  <section class="case-section case-wide" aria-labelledby="flow-title">
+  <section class="case-section" aria-labelledby="flow-title">
     <h2 id="flow-title">Architecture</h2>
-    <p>The path of an invoice through the local dashboard. The command line uses the same engine, steps 1 to 5. The AI sits at the end of the chain and only receives what the rules cannot decide.</p>
-    <ol class="flow"><li><h3>NF-e XML</h3><p>Parsed in memory by the local server. The raw XML never leaves the machine.</p></li><li><h3>Parser and invoice model</h3><p>Reads only the fields the review uses.</p></li><li><h3>Versioned catalogs</h3><p>São Paulo cBenef (315 codes), a CEST snapshot with 1,475 records and a SHA-256 hash, validity windows in JSON.</p></li><li><h3>Rules engine</h3><p>ICMS, base, tax substitution, CFOP, totals, access key and CNPJ integrity, IBS/CBS for information.</p></li><li><h3>Calculation log and findings</h3><p>Each finding has a code, rule, item, severity, source and validity.</p></li><li><h3>SQLite history</h3><p>Stores reviews and check decisions and retrieves similar cases from the same supplier for the opinion.</p></li><li><h3>AI opinion</h3><p>Gemini or local Ollama, only for interpretive points, citing only retrieved references.</p></li></ol>
+    <div class="case-body">
+      <p>The path of an invoice through the local dashboard. The command line uses the same engine, steps 1 to 5. The AI sits at the end of the chain and only receives what the rules cannot decide.</p>
+      <ol class="flow"><li><h3>NF-e XML</h3><p>Parsed in memory by the local server. The raw XML never leaves the machine.</p></li><li><h3>Parser and invoice model</h3><p>Reads only the fields the review uses.</p></li><li><h3>Versioned catalogs</h3><p>São Paulo cBenef (315 codes), a CEST snapshot with 1,475 records and a SHA-256 hash, validity windows in JSON.</p></li><li><h3>Rules engine</h3><p>ICMS, base, tax substitution, CFOP, totals, access key and CNPJ integrity, IBS/CBS for information.</p></li><li><h3>Calculation log and findings</h3><p>Each finding has a code, rule, item, severity, source and validity.</p></li><li><h3>SQLite history</h3><p>Stores reviews and check decisions and retrieves similar cases from the same supplier for the opinion.</p></li><li><h3>AI opinion</h3><p>Gemini or local Ollama, only for interpretive points, citing only retrieved references.</p></li></ol>
+    </div>
   </section>
 
-  <section class="case-section case-wide" aria-labelledby="dec-title">
+  <section class="case-section" aria-labelledby="dec-title">
     <h2 id="dec-title">Engineering decisions</h2>
-    <div class="decisions"><div class="decision"><h3>Deterministic rules before AI</h3><p>Bases, taxes and totals cannot depend on a language model. The engine resolves all the arithmetic. The AI gets groups of up to two items with the remaining interpretive findings, and when nothing is pending the opinion is built locally with no model call.</p><p class="why">Alternative considered: send the whole invoice to the AI. Rejected because the result would be neither reproducible nor auditable.</p></div><div class="decision"><h3>Local catalogs with date and hash</h3><p>The review never goes online. The CEST snapshot stores a content hash and the date it was fetched. An expired or incomplete snapshot raises an alert instead of staying silent.</p><p class="why">Alternative: query official sources on every review. Rejected because it depends on the network and would make results change from day to day.</p></div><div class="decision"><h3>Standard library at runtime</h3><p>The engine and dashboard use only Python’s standard library. The single installed dependency is pytest.</p><p class="why">Fewer dependencies mean a smaller attack surface and an easy install on the computer of whoever checks invoices.</p></div><div class="decision"><h3>Private by default</h3><p>The raw XML stays local. The API key travels in the HTTPS header, lives in memory and is kept out of the history. The server validates Host and Origin on every route.</p><p class="why">Invoices carry company data and transaction values.</p></div><div class="decision"><h3>Memory that suggests, never applies</h3><p>Earlier decisions for the same product from the same supplier become suggestions, with visible origin and date. Confirmation stays with the person.</p><p class="why">Applying them automatically would hide old mistakes inside new reviews.</p></div></div>
+    <div class="case-body decisions"><div class="decision"><h3>Deterministic rules before AI</h3><p>Bases, taxes and totals cannot depend on a language model. The engine resolves all the arithmetic. The AI gets groups of up to two items with the remaining interpretive findings, and when nothing is pending the opinion is built locally with no model call.</p><p class="why">Alternative considered: send the whole invoice to the AI. Rejected because the result would be neither reproducible nor auditable.</p></div><div class="decision"><h3>Local catalogs with date and hash</h3><p>The review never goes online. The CEST snapshot stores a content hash and the date it was fetched. An expired or incomplete snapshot raises an alert instead of staying silent.</p><p class="why">Alternative: query official sources on every review. Rejected because it depends on the network and would make results change from day to day.</p></div><div class="decision"><h3>Standard library at runtime</h3><p>The engine and dashboard use only Python’s standard library. The single installed dependency is pytest.</p><p class="why">Fewer dependencies mean a smaller attack surface and an easy install on the computer of whoever checks invoices.</p></div><div class="decision"><h3>Private by default</h3><p>The raw XML stays local. The API key travels in the HTTPS header, lives in memory and is kept out of the history. The server validates Host and Origin on every route.</p><p class="why">Invoices carry company data and transaction values.</p></div><div class="decision"><h3>Memory that suggests, never applies</h3><p>Earlier decisions for the same product from the same supplier become suggestions, with visible origin and date. Confirmation stays with the person.</p><p class="why">Applying them automatically would hide old mistakes inside new reviews.</p></div></div>
   </section>
 
   <section class="case-section" aria-labelledby="ver-title">
     <h2 id="ver-title">How results are verified</h2>
-    <ul class="checks"><li>244 automated pytest tests passing at the latest stage recorded in the project (December 2026).</li><li>Golden regression tests: any change in engine behaviour shows up as a diff in a versioned file.</li><li>Synthetic XML files covering all 12 CST and 10 CSOSN tax situation codes, plus tests at validity boundaries (12/31/2026 and 01/01/2027).</li><li>Continuous integration on GitHub Actions on Ubuntu and Windows with Python 3.11 and 3.13, including a browser flow test with Playwright.</li></ul>
+    <ul class="case-body checks"><li>244 automated pytest tests passing at the latest stage recorded in the project (December 2026).</li><li>Golden regression tests: any change in engine behaviour shows up as a diff in a versioned file.</li><li>Synthetic XML files covering all 12 CST and 10 CSOSN tax situation codes, plus tests at validity boundaries (12/31/2026 and 01/01/2027).</li><li>Continuous integration on GitHub Actions on Ubuntu and Windows with Python 3.11 and 3.13, including a browser flow test with Playwright.</li></ul>
   </section>
 
   <section class="case-section" aria-labelledby="lim-title">
     <h2 id="lim-title">Known limits</h2>
-    <ul class="checks checks-open"><li>The bundled catalogs have partial coverage. Some rules are simplifications that still need validation by an accountant.</li><li>The loaded validity windows end on 12/31/2026 and must be reviewed before 2027.</li><li>XSD validation, digital signatures and live queries to the tax authority are out of the current scope.</li><li>The art. 39 map is a triage aid. It does not prove eligibility for a tax benefit.</li></ul>
+    <ul class="case-body checks checks-open"><li>The bundled catalogs have partial coverage. Some rules are simplifications that still need validation by an accountant.</li><li>The loaded validity windows end on 12/31/2026 and must be reviewed before 2027.</li><li>XSD validation, digital signatures and live queries to the tax authority are out of the current scope.</li><li>The art. 39 map is a triage aid. It does not prove eligibility for a tax benefit.</li></ul>
   </section>
 
   <section class="case-section" aria-labelledby="learn-title">
     <h2 id="learn-title">What I learned</h2>
-    <p class="learned">In a regulated domain, a useful system is one that admits what it doesn’t know. Coverage warnings such as “no validity loaded for the issue date” mattered as much as the rules: they stop the system’s silence from being read as approval.</p>
+    <p class="case-body learned">In a regulated domain, a useful system is one that admits what it doesn’t know. Coverage warnings such as “no validity loaded for the issue date” mattered as much as the rules: they stop the system’s silence from being read as approval.</p>
   </section>
 
-  <nav class="case-next" aria-label="Next case study">
-    <p class="contact-label">Next case study</p>
-    <a href="/en/projects/ecommerce-api/">ecommerce-api: hiding an external supplier behind my own model</a>
+  <nav class="case-next" aria-label="Next case study" data-cursor="Open">
+    <p>Next case study</p>
+    <a href="/en/projects/ecommerce-api/">ecommerce-api</a>
   </nav>
 </article>
 </main>
 <footer class="colophon">
-  <div class="colophon-inner">
-    <a class="brand" href="/en/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
-    <p>Hand-built static site, no trackers. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >See this site’s source<span class="ext" aria-hidden="true">↗</span></a></p>
-    <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
-  </div>
+  <a class="brand" href="/en/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
+  <p>Hand-built static site, no trackers. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >See this site’s source<span class="ext" aria-hidden="true">↗</span></a></p>
+  <p class="clock"><span>Local time in Uberlândia</span> <time data-clock>--:--</time></p>
+  <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
 </footer>
 </body>
 </html>

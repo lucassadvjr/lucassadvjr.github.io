@@ -9,8 +9,8 @@
 <link rel="alternate" hreflang="pt-BR" href="https://lucassadvjr.github.io/">
 <link rel="alternate" hreflang="en" href="https://lucassadvjr.github.io/en/">
 <link rel="alternate" hreflang="x-default" href="https://lucassadvjr.github.io/">
-<meta name="theme-color" content="#f6f8f2">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark">
 <meta name="author" content="Lucas Souza de Andrade">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lucas Souza">
@@ -25,15 +25,18 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/bitter-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="/assets/fonts/fira-sans-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/anton-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('ls-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('first-visit');sessionStorage.setItem('ls-seen','1')}}catch(e){}})(document.documentElement)</script>
 <script src="/assets/js/site.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","inLanguage":"en","mainEntity":{"@type":"Person","name":"Lucas Souza de Andrade","alternateName":"Lucas Souza","url":"https://lucassadvjr.github.io/en/","image":"https://lucassadvjr.github.io/assets/img/work/lucas-souza-720.webp","email":"mailto:lucassa211196@gmail.com","jobTitle":"Back-end developer","address":{"@type":"PostalAddress","addressLocality":"Uberlândia","addressRegion":"MG","addressCountry":"BR"},"knowsAbout":["Java","Spring Boot","Python","NF-e","REST APIs","Tax process automation"],"sameAs":["https://github.com/lucassadvjr","https://www.linkedin.com/in/lucasouzandrade/"]}}</script>
 </head>
-<body>
+<body class="page-home">
 <a class="skip" href="#conteudo">Skip to content</a>
+<div class="loader" aria-hidden="true"><span class="loader-label">Checking</span><span class="loader-count">000</span><span class="loader-bar"></span></div>
+<div class="wipe" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
 <header class="masthead">
   <a class="brand" href="/en/" aria-label="Lucas Souza, home"><svg class="mark-svg" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
   <nav class="nav" aria-label="Main">
@@ -46,17 +49,53 @@
 <main id="conteudo">
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <h1 id="hero-title">Software that shows its work.</h1>
-    <p class="hero-lead">I’m Lucas Souza, a Software Engineering student and back-end developer in Uberlândia, Brazil. I worked as a billing clerk before I wrote code. Now I build systems that turn tax and business rules into results anyone can check.</p>
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="hero-meta">
+    <p>Back-end developer</p>
+    <p>Uberlândia, Brazil</p>
     <p class="hero-status"><span class="dot" aria-hidden="true"></span>Looking for a back-end internship or junior role.</p>
+  </div>
+  <h1 id="hero-title" class="hero-title"><span class="line" style="--l:0"><span>Software</span></span><span class="line" style="--l:1"><span>that shows</span></span><span class="line" style="--l:2"><span>its work.</span></span></h1>
+  <div class="hero-foot">
+    <p class="hero-lead">I’m Lucas Souza, a Software Engineering student and back-end developer in Uberlândia, Brazil. I worked as a billing clerk before I wrote code. Now I build systems that turn tax and business rules into results anyone can check.</p>
     <p class="hero-actions">
       <a class="cta cta-solid" href="/en/projects/revisor-nfe/">Read the NF-e Reviewer case study</a>
       <a class="cta" href="mailto:lucassa211196@gmail.com">Send an email</a>
     </p>
+    <p class="counter" aria-hidden="true"><span data-count>0000</span>items checked by you</p>
   </div>
-  
-<figure class="printout" aria-label="Calculation log for a fictional Brazilian invoice (NF-e), in the NF-e Reviewer format" data-animate>
+</section>
+
+<section class="manifesto" id="manifesto" aria-label="Manifesto">
+  <p class="manifesto-text"><span class="w"><span>I</span></span> <span class="w"><span>was</span></span> <span class="w"><span>a</span></span> <span class="w"><span>billing</span></span> <span class="w"><span>clerk</span></span> <span class="w"><span>before</span></span> <span class="w"><span>I</span></span> <span class="w"><span>wrote</span></span> <span class="w"><span>code.</span></span> <span class="w"><span>I</span></span> <span class="w"><span>checked</span></span> <span class="w"><span>tax</span></span> <span class="w"><span>documents</span></span> <span class="w"><span>one</span></span> <span class="w"><span>by</span></span> <span class="w"><span>one.</span></span> <span class="w"><span>Now</span></span> <span class="w"><span>I</span></span> <span class="w"><span>build</span></span> <span class="w"><span>systems</span></span> <span class="w"><span>that</span></span> <span class="w"><span>do</span></span> <span class="w"><span>that</span></span> <span class="w"><span>checking</span></span> <span class="w"><span>and</span></span> <span class="w"><span>show</span></span> <span class="w"><span>every</span></span> <span class="w"><span>calculation,</span></span> <span class="w"><span>so</span></span> <span class="w"><span>nobody</span></span> <span class="w"><span>has</span></span> <span class="w"><span>to</span></span> <span class="w"><span>trust</span></span> <span class="w"><span>in</span></span> <span class="w"><span>the</span></span> <span class="w"><span>dark.</span></span> </p>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Java</span><b>✓</b><span>Spring Boot</span><b>✓</b><span>Python</span><b>✓</b><span>NF-e</span><b>✓</b><span>REST APIs</span><b>✓</b><span>SQLite</span><b>✓</b><span>PostgreSQL</span><b>✓</b><span>AI with guardrails</span><b>✓</b><span>Automated tests</span><b>✓</b><span>Java</span><b>✓</b><span>Spring Boot</span><b>✓</b><span>Python</span><b>✓</b><span>NF-e</span><b>✓</b><span>REST APIs</span><b>✓</b><span>SQLite</span><b>✓</b><span>PostgreSQL</span><b>✓</b><span>AI with guardrails</span><b>✓</b><span>Automated tests</span><b>✓</b></div></div>
+
+<section class="work" id="casos" aria-labelledby="casos-title">
+  <header class="work-head">
+    <h2 id="casos-title" class="display">Work</h2>
+    <p>A few projects, told with the problem, the decisions and the limits. The first one is the most recent and the most complete.</p>
+    <p class="work-hint" aria-hidden="true">Scroll to move through the projects</p>
+  </header>
+  <div class="gallery">
+    <div class="gallery-sticky">
+      <div class="gallery-track">
+<article class="panel" aria-labelledby="p-revisor-nfe" data-cursor="Read case">
+  <div class="panel-copy">
+    <p class="panel-index"><span>01</span>/04</p>
+    <p class="panel-kind">Tax automation with AI under control</p>
+    <h3 id="p-revisor-nfe"><a href="/en/projects/revisor-nfe/">NF-e Reviewer</a></h3>
+    <p class="panel-summary">Reviews Brazilian electronic invoices (NF-e model 55) received by companies in São Paulo and shows the math behind every check: tax bases, ICMS, ICMS-ST, totals, cBenef and CEST codes.</p>
+    <dl class="fields"><div><dt>Problem</dt><dd>Checking an invoice by hand means remembering rules that change over time and redoing the math item by item.</dd></div><div><dt>What I built</dt><dd>A Python rules engine with a local dashboard, SQLite history, a calculation log and an AI opinion limited to interpretive points.</dd></div><div><dt>How I verify it</dt><dd>244 passing automated tests, golden regression files and continuous integration on Linux and Windows.</dd></div></dl>
+    <ul class="stack" aria-label="Technologies"><li>Python 3.11+</li><li>SQLite</li><li>HTTP local</li><li>JavaScript</li><li>Gemini / Ollama</li><li>pytest</li><li>GitHub Actions</li></ul>
+    <p class="panel-links">
+      <a class="cta cta-solid" href="/en/projects/revisor-nfe/">Read the case study<span class="sr-only">: NF-e Reviewer</span></a>
+      <a href="https://github.com/lucassadvjr/revisorNFe" rel="noopener" aria-label="Repository: NF-e Reviewer">Repository<span class="ext" aria-hidden="true">↗</span></a>
+    </p>
+  </div>
+  <div class="panel-visual">
+<figure class="printout" aria-label="Calculation log for a fictional Brazilian invoice (NF-e), in the NF-e Reviewer format">
   <div class="paper">
     <p class="pr-head" aria-hidden="true">CALCULATION LOG   NF-e model 55   fictional sample</p>
     <table class="pr-table">
@@ -68,74 +107,67 @@
     <p class="pr-foot">Every line keeps the XML value, the computed value, the difference and the source.</p>
   </div>
   <p class="stamp" aria-hidden="true"><span>2 items</span><span>to review</span></p>
-  <button class="replay" type="button" hidden>Print again</button>
-</figure>
-</section>
-
-<section class="section" id="casos" aria-labelledby="casos-title">
-  <div class="section-head"><h2 id="casos-title">Work</h2><p>A few projects, told with the problem, the decisions and the limits. The first one is the most recent and the most complete.</p></div>
-  
-<article class="record record-lead" aria-labelledby="p-revisor-nfe">
-  <header class="record-head">
-    <p class="record-kind">Tax automation with AI under control</p>
-    <h3 id="p-revisor-nfe"><a href="/en/projects/revisor-nfe/">NF-e Reviewer</a></h3>
-    <p class="record-summary">Reviews Brazilian electronic invoices (NF-e model 55) received by companies in São Paulo and shows the math behind every check: tax bases, ICMS, ICMS-ST, totals, cBenef and CEST codes.</p>
-  </header>
-  <dl class="fields">
-    <div><dt>Problem</dt><dd>Checking an invoice by hand means remembering rules that change over time and redoing the math item by item.</dd></div><div><dt>What I built</dt><dd>A Python rules engine with a local dashboard, SQLite history, a calculation log and an AI opinion limited to interpretive points.</dd></div><div><dt>How I verify it</dt><dd>244 passing automated tests, golden regression files and continuous integration on Linux and Windows.</dd></div>
-  </dl>
-  <div class="record-foot">
-    <ul class="stack" aria-label="Technologies"><li>Python 3.11+</li><li>SQLite</li><li>HTTP local</li><li>JavaScript</li><li>Gemini / Ollama</li><li>pytest</li><li>GitHub Actions</li></ul>
-    <p class="record-links"><a class="cta" href="/en/projects/revisor-nfe/">Read the case study<span class="sr-only">: NF-e Reviewer</span></a><a href="https://github.com/lucassadvjr/revisorNFe" rel="noopener" aria-label="Repository: NF-e Reviewer">Repository<span class="ext" aria-hidden="true">↗</span></a></p>
-  </div>
+</figure></div>
 </article>
-<article class="record" aria-labelledby="p-ecommerce-api">
-  <header class="record-head">
-    <p class="record-kind">REST API with an external integration</p>
+<article class="panel" aria-labelledby="p-ecommerce-api" data-cursor="Read case">
+  <div class="panel-copy">
+    <p class="panel-index"><span>02</span>/04</p>
+    <p class="panel-kind">REST API with an external integration</p>
     <h3 id="p-ecommerce-api"><a href="/en/projects/ecommerce-api/">ecommerce-api</a></h3>
-    <p class="record-summary">A Spring Boot products API that consumes an external catalog, maps the data to its own model and handles missing products with a clear response.</p>
-  </header>
-  <dl class="fields">
-    <div><dt>Problem</dt><dd>Expose a third-party supplier’s products without coupling clients to that supplier’s format.</dd></div><div><dt>What I built</dt><dd>Controller, service, mapper and integration layers, with global error handling.</dd></div><div><dt>How I verify it</dt><dd>Service unit tests with JUnit 5 and Mockito, isolating the external API.</dd></div>
-  </dl>
-  <div class="record-foot">
+    <p class="panel-summary">A Spring Boot products API that consumes an external catalog, maps the data to its own model and handles missing products with a clear response.</p>
+    <dl class="fields"><div><dt>Problem</dt><dd>Expose a third-party supplier’s products without coupling clients to that supplier’s format.</dd></div><div><dt>What I built</dt><dd>Controller, service, mapper and integration layers, with global error handling.</dd></div><div><dt>How I verify it</dt><dd>Service unit tests with JUnit 5 and Mockito, isolating the external API.</dd></div></dl>
     <ul class="stack" aria-label="Technologies"><li>Java 17</li><li>Spring Boot</li><li>RestTemplate</li><li>Lombok</li><li>JUnit 5</li><li>Mockito</li><li>Maven</li></ul>
-    <p class="record-links"><a class="cta" href="/en/projects/ecommerce-api/">Read the case study<span class="sr-only">: ecommerce-api</span></a><a href="https://github.com/lucassadvjr/ecommerce-api" rel="noopener" aria-label="Repository: ecommerce-api">Repository<span class="ext" aria-hidden="true">↗</span></a></p>
+    <p class="panel-links">
+      <a class="cta cta-solid" href="/en/projects/ecommerce-api/">Read the case study<span class="sr-only">: ecommerce-api</span></a>
+      <a href="https://github.com/lucassadvjr/ecommerce-api" rel="noopener" aria-label="Repository: ecommerce-api">Repository<span class="ext" aria-hidden="true">↗</span></a>
+    </p>
   </div>
+  <div class="panel-visual"><ol class="layers" aria-label="Layered architecture"><li style="--i:0"><b>ProductController</b><span>Receives the HTTP request and returns the internal model.</span></li><li style="--i:1"><b>ProductService</b><span>Business rules, empty-response guard and error translation.</span></li><li style="--i:2"><b>ProductClient</b><span>The only class that knows the supplier’s URL and format.</span></li><li style="--i:3"><b>ProductMapper</b><span>Maps the external DTO to the API’s ProductResponse.</span></li><li style="--i:4"><b>GlobalExceptionHandler</b><span>Turns domain exceptions into consistent HTTP responses.</span></li></ol></div>
 </article>
-  <h3 class="subhead">I also built</h3>
-  <div class="small-records">
-<article class="record record-small" aria-labelledby="p-erp-lsdev">
-  <figure class="shot"><img src="/assets/img/work/erp-dashboard-800.webp" srcset="/assets/img/work/erp-dashboard-800.webp 800w, /assets/img/work/erp-dashboard-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" width="1600" height="859" alt="ERP LSDEV dashboard with daily sales chart and top-selling products" loading="lazy" decoding="async"></figure>
-  <div>
-    <p class="record-kind">Desktop business system</p>
-    <h4 id="p-erp-lsdev">ERP LSDEV</h4>
-    <p class="record-summary">Desktop ERP with products, customers and suppliers, purchase and sales orders, tax profiles, NF-e intake and a sales dashboard.</p>
-    <ul class="stack" aria-label="Technologies"><li>Java</li><li>JavaFX</li><li>Spring Boot</li></ul>
+<article class="panel" aria-labelledby="p-erp-lsdev" >
+  <div class="panel-copy">
+    <p class="panel-index"><span>03</span>/04</p>
+    <p class="panel-kind">Desktop business system</p>
+    <h3 id="p-erp-lsdev">ERP LSDEV</h3>
+    <p class="panel-summary">Desktop ERP with products, customers and suppliers, purchase and sales orders, tax profiles, NF-e intake and a sales dashboard.</p>
     
+    <ul class="stack" aria-label="Technologies"><li>Java</li><li>JavaFX</li><li>Spring Boot</li></ul>
+    <p class="panel-links">
+      
+      
+    </p>
   </div>
+  <div class="panel-visual"><figure class="shot"><img src="/assets/img/work/erp-dashboard-800.webp" srcset="/assets/img/work/erp-dashboard-800.webp 800w, /assets/img/work/erp-dashboard-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 92vw" width="1600" height="859" alt="ERP LSDEV dashboard with daily sales chart and top-selling products" loading="lazy" decoding="async"></figure></div>
 </article>
-<article class="record record-small" aria-labelledby="p-lookfashion">
-  <figure class="shot"><img src="/assets/img/work/lookfashion-home-800.webp" srcset="/assets/img/work/lookfashion-home-800.webp 800w, /assets/img/work/lookfashion-home-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" width="1600" height="764" alt="LookFashion store home page" loading="lazy" decoding="async"></figure>
-  <div>
-    <p class="record-kind">Online store</p>
-    <h4 id="p-lookfashion">LookFashion</h4>
-    <p class="record-summary">A women’s fashion store built with Django, with catalog, product page and cart flow.</p>
+<article class="panel" aria-labelledby="p-lookfashion" >
+  <div class="panel-copy">
+    <p class="panel-index"><span>04</span>/04</p>
+    <p class="panel-kind">Online store</p>
+    <h3 id="p-lookfashion">LookFashion</h3>
+    <p class="panel-summary">A women’s fashion store built with Django, with catalog, product page and cart flow.</p>
+    
     <ul class="stack" aria-label="Technologies"><li>Python</li><li>Django</li><li>SQLite</li></ul>
-    <p class="record-links"><a href="https://github.com/lucassadvjr/lookfashionapp" rel="noopener" aria-label="Repository: LookFashion">Repository<span class="ext" aria-hidden="true">↗</span></a></p>
+    <p class="panel-links">
+      
+      <a href="https://github.com/lucassadvjr/lookfashionapp" rel="noopener" aria-label="Repository: LookFashion">Repository<span class="ext" aria-hidden="true">↗</span></a>
+    </p>
   </div>
+  <div class="panel-visual"><figure class="shot"><img src="/assets/img/work/lookfashion-home-800.webp" srcset="/assets/img/work/lookfashion-home-800.webp 800w, /assets/img/work/lookfashion-home-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 92vw" width="1600" height="764" alt="LookFashion store home page" loading="lazy" decoding="async"></figure></div>
 </article></div>
+      <div class="gallery-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
 </section>
 
 <section class="section" id="metodo" aria-labelledby="metodo-title">
-  <div class="section-head"><h2 id="metodo-title">How I work</h2><p>Principles that came out of real projects, each with its evidence.</p></div>
-  <ul class="principles">
+  <div class="section-head"><h2 id="metodo-title" class="display">How I work</h2><p>Principles that came out of real projects, each with its evidence.</p></div>
+  <ol class="principles">
     <li><h3 class="principle">Every number has a source.</h3><p>In the NF-e Reviewer, every line of the calculation log shows the XML value, the computed value, the difference and the rule it came from. Whoever checks it doesn’t have to trust me.</p></li><li><h3 class="principle">Rules are decided by code. Interpretation goes to review.</h3><p>Sums, tax bases and rates are checked deterministically. The AI only receives the interpretive points and may only cite references the system retrieved.</p></li><li><h3 class="principle">Confidence comes from tests, not demos.</h3><p>Golden regression tests, synthetic XML files for every tax situation code, and continuous integration on Linux and Windows.</p></li><li><h3 class="principle">First I understand who will use it.</h3><p>In technical support I reproduce the problem before proposing a fix. I bring the same habit to code: the flow starts with the person checking the invoice, not with the database table.</p></li>
-  </ul>
+  </ol>
 </section>
 
 <section class="section" id="competencias" aria-labelledby="competencias-title">
-  <div class="section-head"><h2 id="competencias-title">Where I can help</h2><p>Grouped by kind of problem, with the project where it shows up.</p></div>
+  <div class="section-head"><h2 id="competencias-title" class="display">Where I can help</h2><p>Grouped by kind of problem, with the project where it shows up.</p></div>
   <div class="table-wrap">
     <table class="ledger">
       <thead><tr><th scope="col">Problem</th><th scope="col">With what</th><th scope="col">Where it shows</th></tr></thead>
@@ -145,17 +177,17 @@
 </section>
 
 <section class="section" id="trajetoria" aria-labelledby="trajetoria-title">
-  <div class="section-head"><h2 id="trajetoria-title">Background</h2><p>I started in operations. That is why I like systems that check their own work.</p></div>
+  <div class="section-head"><h2 id="trajetoria-title" class="display">Background</h2><p>I started in operations. That is why I like systems that check their own work.</p></div>
   <div class="path">
     <ol class="timeline">
-      <li><p class="when">Dec 2023 – Aug 2025</p><h3>Billing clerk</h3><p class="org">Transcol Transportes e Logística, Rio Verde, Brazil</p><p>Issued and checked electronic tax documents, worked with TMS and ERP integrations and supported operational and financial processes.</p></li><li><p class="when">2024 – 2027</p><h3>Software Engineering</h3><p class="org">Bachelor’s degree, in progress</p><p>Distributed development, networks, virtualization and scalable systems, applied in personal projects.</p></li><li><p class="when">Sep 2025 – now</p><h3>Support assistant</h3><p class="org">Wit Gestão, Uberlândia, Brazil</p><p>Troubleshooting, reproducing bugs for the product team and documenting fixes. I use Python for automations and PostgreSQL to analyze data.</p></li>
+      <li><p class="when">Dec 2023 – Aug 2025</p><div><h3>Billing clerk</h3><p class="org">Transcol Transportes e Logística, Rio Verde, Brazil</p><p>Issued and checked electronic tax documents, worked with TMS and ERP integrations and supported operational and financial processes.</p></div></li><li><p class="when">2024 – 2027</p><div><h3>Software Engineering</h3><p class="org">Bachelor’s degree, in progress</p><p>Distributed development, networks, virtualization and scalable systems, applied in personal projects.</p></div></li><li><p class="when">Sep 2025 – now</p><div><h3>Support assistant</h3><p class="org">Wit Gestão, Uberlândia, Brazil</p><p>Troubleshooting, reproducing bugs for the product team and documenting fixes. I use Python for automations and PostgreSQL to analyze data.</p></div></li>
     </ol>
-    <figure class="portrait"><figcaption>Lucas Souza de Andrade</figcaption><img src="/assets/img/work/lucas-souza-360.webp" srcset="/assets/img/work/lucas-souza-360.webp 360w, /assets/img/work/lucas-souza-720.webp 720w" sizes="(min-width: 900px) 280px, 60vw" width="360" height="450" alt="Lucas Souza in a navy suit, smiling outdoors" loading="lazy" decoding="async"></figure>
+    <figure class="portrait"><img src="/assets/img/work/lucas-souza-360.webp" srcset="/assets/img/work/lucas-souza-360.webp 360w, /assets/img/work/lucas-souza-720.webp 720w" sizes="(min-width: 900px) 300px, 70vw" width="360" height="450" alt="Lucas Souza in a navy suit, smiling outdoors" loading="lazy" decoding="async"><figcaption>Lucas Souza de Andrade</figcaption></figure>
   </div>
 </section>
 
 <section class="section" id="bancada" aria-labelledby="bancada-title">
-  <div class="section-head"><h2 id="bancada-title">Workbench</h2><p>Smaller studies and experiments, used to try an idea, a language or a kind of interaction.</p></div>
+  <div class="section-head"><h2 id="bancada-title" class="display">Workbench</h2><p>Smaller studies and experiments, used to try an idea, a language or a kind of interaction.</p></div>
   <ul class="lab">
     <li>
       <h3>Pomodoro</h3>
@@ -177,25 +209,27 @@
 </section>
 
 <section class="contact" id="contato" aria-labelledby="contato-title">
-  <div class="contact-inner">
-    <h2 id="contato-title">Let’s talk about a real problem.</h2>
+  <h2 id="contato-title" class="contact-title"><span class="line"><span>Let’s</span></span> <span class="line"><span>talk.</span></span></h2>
+  <div class="contact-grid">
     <p class="contact-body">I’m open to back-end internships and junior roles, and to conversations about automating tax and operational processes. Email is the fastest way to reach me.</p>
-    <p class="contact-email"><span class="contact-label">Email</span><a href="mailto:lucassa211196@gmail.com">lucassa211196@gmail.com</a><button class="copy" type="button" data-copy="lucassa211196@gmail.com" data-done="Email copied" hidden>Copy email</button><span class="copy-status" role="status"></span></p>
-    <p class="contact-label">Other channels</p>
-    <ul class="channels">
-      <li><a href="https://www.linkedin.com/in/lucasouzandrade/" rel="noopener" >LinkedIn<span class="ext" aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/lucassadvjr" rel="noopener" >GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
-      <li><a href="https://wa.me/5564993323728" rel="noopener" >WhatsApp +55 64 99332-3728<span class="ext" aria-hidden="true">↗</span></a></li>
-    </ul>
+    <div>
+      <p class="contact-email"><span class="contact-label">Email</span><a class="magnetic" href="mailto:lucassa211196@gmail.com">lucassa211196@gmail.com</a></p>
+      <p class="contact-copy"><button class="copy" type="button" data-copy="lucassa211196@gmail.com" data-done="Email copied" hidden>Copy email</button><span class="copy-status" role="status"></span></p>
+      <p class="contact-label">Other channels</p>
+      <ul class="channels">
+        <li><a href="https://www.linkedin.com/in/lucasouzandrade/" rel="noopener" >LinkedIn<span class="ext" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/lucassadvjr" rel="noopener" >GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://wa.me/5564993323728" rel="noopener" >WhatsApp +55 64 99332-3728<span class="ext" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 </main>
 <footer class="colophon">
-  <div class="colophon-inner">
-    <a class="brand" href="/en/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
-    <p>Hand-built static site, no trackers. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >See this site’s source<span class="ext" aria-hidden="true">↗</span></a></p>
-    <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
-  </div>
+  <a class="brand" href="/en/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
+  <p>Hand-built static site, no trackers. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >See this site’s source<span class="ext" aria-hidden="true">↗</span></a></p>
+  <p class="clock"><span>Local time in Uberlândia</span> <time data-clock>--:--</time></p>
+  <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
 </footer>
 </body>
 </html>

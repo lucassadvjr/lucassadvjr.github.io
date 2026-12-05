@@ -9,8 +9,8 @@
 <link rel="alternate" hreflang="pt-BR" href="https://lucassadvjr.github.io/projetos/ecommerce-api/">
 <link rel="alternate" hreflang="en" href="https://lucassadvjr.github.io/en/projects/ecommerce-api/">
 <link rel="alternate" hreflang="x-default" href="https://lucassadvjr.github.io/projetos/ecommerce-api/">
-<meta name="theme-color" content="#f6f8f2">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark">
 <meta name="author" content="Lucas Souza de Andrade">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lucas Souza">
@@ -25,15 +25,18 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/bitter-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="/assets/fonts/fira-sans-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/anton-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('ls-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('first-visit');sessionStorage.setItem('ls-seen','1')}}catch(e){}})(document.documentElement)</script>
 <script src="/assets/js/site.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"ecommerce-api","headline":"ecommerce-api: hiding an external supplier behind my own model","description":"Case study of ecommerce-api: a Java and Spring Boot REST API with an external integration, a mapping layer, error handling and Mockito tests.","inLanguage":"en","codeRepository":"https://github.com/lucassadvjr/ecommerce-api","programmingLanguage":["Java"],"author":{"@type":"Person","name":"Lucas Souza de Andrade","url":"https://lucassadvjr.github.io/en/"}}</script>
 </head>
-<body>
+<body class="page-case">
 <a class="skip" href="#conteudo">Skip to content</a>
+<div class="loader" aria-hidden="true"><span class="loader-label">Checking</span><span class="loader-count">000</span><span class="loader-bar"></span></div>
+<div class="wipe" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
 <header class="masthead">
   <a class="brand" href="/en/" aria-label="Lucas Souza, home"><svg class="mark-svg" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
   <nav class="nav" aria-label="Main">
@@ -48,56 +51,59 @@
 <article class="case" aria-labelledby="case-title">
   <header class="case-head">
     <p class="crumb"><a href="/en/#casos">Back to the home page</a></p>
-    <p class="record-kind">REST API with an external integration</p>
-    <h1 id="case-title">ecommerce-api: hiding an external supplier behind my own model</h1>
-    <p class="case-intro">A study project with a practical question: how do I expose data from a third-party service without letting its format leak into the clients of my API? The answer was clean layering and service tests that don’t need the network.</p>
-    <dl class="fields fields-facts">
-      <div><dt>Role</dt><dd>Personal study project</dd></div><div><dt>Period</dt><dd>2026</dd></div><div><dt>Status</dt><dd>Completed, with improvements mapped</dd></div>
-      <div><dt>Technologies</dt><dd>Java 17, Spring Boot, RestTemplate, Lombok, JUnit 5, Mockito, Maven</dd></div>
-    </dl>
-    <p class="record-links"><a href="https://github.com/lucassadvjr/ecommerce-api" rel="noopener" >Repository: github.com/lucassadvjr/ecommerce-api<span class="ext" aria-hidden="true">↗</span></a></p>
+    <p class="panel-kind">REST API with an external integration</p>
+    <h1 id="case-title" class="case-title"><span class="w"><span>ecommerce-api:</span></span> <span class="w"><span>hiding</span></span> <span class="w"><span>an</span></span> <span class="w"><span>external</span></span> <span class="w"><span>supplier</span></span> <span class="w"><span>behind</span></span> <span class="w"><span>my</span></span> <span class="w"><span>own</span></span> <span class="w"><span>model</span></span> </h1>
+    <div class="case-intro-grid">
+      <p class="case-intro">A study project with a practical question: how do I expose data from a third-party service without letting its format leak into the clients of my API? The answer was clean layering and service tests that don’t need the network.</p>
+      <dl class="fields fields-facts">
+        <div><dt>Role</dt><dd>Personal study project</dd></div><div><dt>Period</dt><dd>2026</dd></div><div><dt>Status</dt><dd>Completed, with improvements mapped</dd></div>
+        <div><dt>Technologies</dt><dd>Java 17, Spring Boot, RestTemplate, Lombok, JUnit 5, Mockito, Maven</dd></div>
+      </dl>
+    </div>
+    <p class="panel-links"><a href="https://github.com/lucassadvjr/ecommerce-api" rel="noopener" >Repository: github.com/lucassadvjr/ecommerce-api<span class="ext" aria-hidden="true">↗</span></a></p>
   </header>
 
-  <section class="case-section"><h2>The problem</h2><p>The API consumes DummyJSON’s public catalog. If the controller returned the supplier’s JSON as is, any format change on their side would break every client of the API.</p></section><section class="case-section"><h2>What the API does</h2><p>It offers GET /products to list and GET /products/{id} to fetch one product. The service calls the integration, guards the list against a null response with Optional and maps each external ProductDTO to an internal ProductResponse.</p><p>When the supplier answers 404, the service throws ResourceNotFoundException and a @ControllerAdvice turns it into a 404 response with a readable message.</p></section>
+  <section class="case-section"><h2>The problem</h2><div class="case-body"><p>The API consumes DummyJSON’s public catalog. If the controller returned the supplier’s JSON as is, any format change on their side would break every client of the API.</p></div></section><section class="case-section"><h2>What the API does</h2><div class="case-body"><p>It offers GET /products to list and GET /products/{id} to fetch one product. The service calls the integration, guards the list against a null response with Optional and maps each external ProductDTO to an internal ProductResponse.</p><p>When the supplier answers 404, the service throws ResourceNotFoundException and a @ControllerAdvice turns it into a 404 response with a readable message.</p></div></section>
 
-  <section class="case-section case-wide" aria-labelledby="flow-title">
+  <section class="case-section" aria-labelledby="flow-title">
     <h2 id="flow-title">Layered architecture</h2>
-    <p>Each layer has one job. The supplier’s format only exists in the integration and the mapper.</p>
-    <ol class="flow"><li><h3>ProductController</h3><p>Receives the HTTP request and returns the internal model.</p></li><li><h3>ProductService</h3><p>Business rules, empty-response guard and error translation.</p></li><li><h3>ProductClient</h3><p>The only class that knows the supplier’s URL and format.</p></li><li><h3>ProductMapper</h3><p>Maps the external DTO to the API’s ProductResponse.</p></li><li><h3>GlobalExceptionHandler</h3><p>Turns domain exceptions into consistent HTTP responses.</p></li></ol>
+    <div class="case-body">
+      <p>Each layer has one job. The supplier’s format only exists in the integration and the mapper.</p>
+      <ol class="flow"><li><h3>ProductController</h3><p>Receives the HTTP request and returns the internal model.</p></li><li><h3>ProductService</h3><p>Business rules, empty-response guard and error translation.</p></li><li><h3>ProductClient</h3><p>The only class that knows the supplier’s URL and format.</p></li><li><h3>ProductMapper</h3><p>Maps the external DTO to the API’s ProductResponse.</p></li><li><h3>GlobalExceptionHandler</h3><p>Turns domain exceptions into consistent HTTP responses.</p></li></ol>
+    </div>
   </section>
 
-  <section class="case-section case-wide" aria-labelledby="dec-title">
+  <section class="case-section" aria-labelledby="dec-title">
     <h2 id="dec-title">Decisions</h2>
-    <div class="decisions"><div class="decision"><h3>Internal model separate from the external DTO</h3><p>API clients receive ProductResponse, not the supplier’s object.</p><p class="why">Switching suppliers only requires changes in the integration and the mapper.</p></div><div class="decision"><h3>Errors as part of the contract</h3><p>A missing product becomes a 404 with an ErrorResponse body instead of a generic 500.</p><p class="why">Clients can handle the case without reading a stack trace.</p></div><div class="decision"><h3>Tests that don’t need the network</h3><p>ProductClient is mocked with Mockito in the service tests.</p><p class="why">Tests stay fast and don’t fail because the supplier is down.</p></div></div>
+    <div class="case-body decisions"><div class="decision"><h3>Internal model separate from the external DTO</h3><p>API clients receive ProductResponse, not the supplier’s object.</p><p class="why">Switching suppliers only requires changes in the integration and the mapper.</p></div><div class="decision"><h3>Errors as part of the contract</h3><p>A missing product becomes a 404 with an ErrorResponse body instead of a generic 500.</p><p class="why">Clients can handle the case without reading a stack trace.</p></div><div class="decision"><h3>Tests that don’t need the network</h3><p>ProductClient is mocked with Mockito in the service tests.</p><p class="why">Tests stay fast and don’t fail because the supplier is down.</p></div></div>
   </section>
 
   <section class="case-section" aria-labelledby="ver-title">
     <h2 id="ver-title">How I verify it</h2>
-    <ul class="checks"><li>ProductService unit tests with JUnit 5 and Mockito, covering listing, lookup by id and a missing product.</li><li>A Spring Boot context-loading test.</li></ul>
+    <ul class="case-body checks"><li>ProductService unit tests with JUnit 5 and Mockito, covering listing, lookup by id and a missing product.</li><li>A Spring Boot context-loading test.</li></ul>
   </section>
 
   <section class="case-section" aria-labelledby="lim-title">
     <h2 id="lim-title">What I would change today</h2>
-    <ul class="checks checks-open"><li>Inject a RestTemplate or RestClient configured as a bean, with connect and read timeouts, instead of creating it inside the client.</li><li>Move the supplier URL to application configuration.</li><li>Handle the supplier’s 5xx and timeout failures with an explicit 502 or 503 response.</li><li>Add controller integration tests with MockMvc.</li></ul>
+    <ul class="case-body checks checks-open"><li>Inject a RestTemplate or RestClient configured as a bean, with connect and read timeouts, instead of creating it inside the client.</li><li>Move the supplier URL to application configuration.</li><li>Handle the supplier’s 5xx and timeout failures with an explicit 502 or 503 response.</li><li>Add controller integration tests with MockMvc.</li></ul>
   </section>
 
   <section class="case-section" aria-labelledby="learn-title">
     <h2 id="learn-title">What I learned</h2>
-    <p class="learned">Writing the list of improvements was as useful as writing the code. Seeing the limits of a simple project is what gave me judgement for the NF-e Reviewer, such as keeping external dependencies under control and treating failures as part of the result.</p>
+    <p class="case-body learned">Writing the list of improvements was as useful as writing the code. Seeing the limits of a simple project is what gave me judgement for the NF-e Reviewer, such as keeping external dependencies under control and treating failures as part of the result.</p>
   </section>
 
-  <nav class="case-next" aria-label="Next case study">
-    <p class="contact-label">Next case study</p>
-    <a href="/en/projects/revisor-nfe/">NF-e Reviewer: a tax checker that shows its math</a>
+  <nav class="case-next" aria-label="Next case study" data-cursor="Open">
+    <p>Next case study</p>
+    <a href="/en/projects/revisor-nfe/">NF-e Reviewer</a>
   </nav>
 </article>
 </main>
 <footer class="colophon">
-  <div class="colophon-inner">
-    <a class="brand" href="/en/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
-    <p>Hand-built static site, no trackers. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >See this site’s source<span class="ext" aria-hidden="true">↗</span></a></p>
-    <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
-  </div>
+  <a class="brand" href="/en/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
+  <p>Hand-built static site, no trackers. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >See this site’s source<span class="ext" aria-hidden="true">↗</span></a></p>
+  <p class="clock"><span>Local time in Uberlândia</span> <time data-clock>--:--</time></p>
+  <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
 </footer>
 </body>
 </html>

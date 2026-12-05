@@ -9,8 +9,8 @@
 <link rel="alternate" hreflang="pt-BR" href="https://lucassadvjr.github.io/projetos/revisor-nfe/">
 <link rel="alternate" hreflang="en" href="https://lucassadvjr.github.io/en/projects/revisor-nfe/">
 <link rel="alternate" hreflang="x-default" href="https://lucassadvjr.github.io/projetos/revisor-nfe/">
-<meta name="theme-color" content="#f6f8f2">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark">
 <meta name="author" content="Lucas Souza de Andrade">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lucas Souza">
@@ -25,15 +25,18 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/bitter-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="/assets/fonts/fira-sans-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/anton-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('ls-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('first-visit');sessionStorage.setItem('ls-seen','1')}}catch(e){}})(document.documentElement)</script>
 <script src="/assets/js/site.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Revisor de NF-e","headline":"Revisor de NF-e: um conferente fiscal que mostra a conta","description":"Estudo de caso do Revisor de NF-e: motor de regras fiscais em Python, memória de cálculo rastreável, IA restrita a pontos interpretativos e 244 testes.","inLanguage":"pt-BR","codeRepository":"https://github.com/lucassadvjr/revisorNFe","programmingLanguage":["Python","JavaScript"],"author":{"@type":"Person","name":"Lucas Souza de Andrade","url":"https://lucassadvjr.github.io/"}}</script>
 </head>
-<body>
+<body class="page-case">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="loader" aria-hidden="true"><span class="loader-label">Conferindo</span><span class="loader-count">000</span><span class="loader-bar"></span></div>
+<div class="wipe" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
 <header class="masthead">
   <a class="brand" href="/" aria-label="Lucas Souza, página inicial"><svg class="mark-svg" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
   <nav class="nav" aria-label="Principal">
@@ -48,18 +51,20 @@
 <article class="case" aria-labelledby="case-title">
   <header class="case-head">
     <p class="crumb"><a href="/#casos">Voltar para a página inicial</a></p>
-    <p class="record-kind">Automação fiscal com IA sob controle</p>
-    <h1 id="case-title">Revisor de NF-e: um conferente fiscal que mostra a conta</h1>
-    <p class="case-intro">Quem recebe uma nota fiscal precisa saber se os códigos, as bases e os impostos fazem sentido antes de lançá-la. Conheço esse trabalho do lado de quem emite: fui faturista e conferia documentos fiscais eletrônicos todos os dias. O Revisor de NF-e é a ferramenta que eu gostaria de ter tido: confere o que é aritmética, aponta o que precisa de julgamento e mostra a conta de tudo.</p>
-    <dl class="fields fields-facts">
-      <div><dt>Papel</dt><dd>Projeto pessoal: concepção, regras, código e testes</dd></div><div><dt>Período</dt><dd>Desde novembro de 2026</dd></div><div><dt>Situação</dt><dd>Em desenvolvimento ativo; testado com XMLs sintéticos e cinco NF-e reais de referência</dd></div>
-      <div><dt>Tecnologias</dt><dd>Python 3.11+, SQLite, HTTP local, JavaScript, Gemini / Ollama, pytest, GitHub Actions</dd></div>
-    </dl>
-    <p class="record-links"><a href="https://github.com/lucassadvjr/revisorNFe" rel="noopener" >Repositório: github.com/lucassadvjr/revisorNFe<span class="ext" aria-hidden="true">↗</span></a></p>
+    <p class="panel-kind">Automação fiscal com IA sob controle</p>
+    <h1 id="case-title" class="case-title"><span class="w"><span>Revisor</span></span> <span class="w"><span>de</span></span> <span class="w"><span>NF-e:</span></span> <span class="w"><span>um</span></span> <span class="w"><span>conferente</span></span> <span class="w"><span>fiscal</span></span> <span class="w"><span>que</span></span> <span class="w"><span>mostra</span></span> <span class="w"><span>a</span></span> <span class="w"><span>conta</span></span> </h1>
+    <div class="case-intro-grid">
+      <p class="case-intro">Quem recebe uma nota fiscal precisa saber se os códigos, as bases e os impostos fazem sentido antes de lançá-la. Conheço esse trabalho do lado de quem emite: fui faturista e conferia documentos fiscais eletrônicos todos os dias. O Revisor de NF-e é a ferramenta que eu gostaria de ter tido: confere o que é aritmética, aponta o que precisa de julgamento e mostra a conta de tudo.</p>
+      <dl class="fields fields-facts">
+        <div><dt>Papel</dt><dd>Projeto pessoal: concepção, regras, código e testes</dd></div><div><dt>Período</dt><dd>Desde novembro de 2026</dd></div><div><dt>Situação</dt><dd>Em desenvolvimento ativo; testado com XMLs sintéticos e cinco NF-e reais de referência</dd></div>
+        <div><dt>Tecnologias</dt><dd>Python 3.11+, SQLite, HTTP local, JavaScript, Gemini / Ollama, pytest, GitHub Actions</dd></div>
+      </dl>
+    </div>
+    <p class="panel-links"><a href="https://github.com/lucassadvjr/revisorNFe" rel="noopener" >Repositório: github.com/lucassadvjr/revisorNFe<span class="ext" aria-hidden="true">↗</span></a></p>
   </header>
 
-  <section class="case-section"><h2>O problema</h2><p>Uma NF-e modelo 55 traz dezenas de campos fiscais por item. Para uma empresa paulista que recebe a nota, os pontos que mais exigem atenção são a coerência entre CST ou CSOSN e o regime do emitente, a base e o valor do ICMS, a substituição tributária, os códigos cBenef e CEST e os totais da nota.</p><p>Essas regras têm vigência. A tabela de cBenef de São Paulo, por exemplo, tem edições datadas, e um código válido hoje pode não valer para uma nota de meses atrás. Conferir isso à mão é lento e depende da memória de quem confere.</p></section><section class="case-section"><h2>O que o sistema faz</h2><p>O usuário envia o XML, informa o regime da loja e a finalidade da compra. O motor lê a nota, aplica as regras e devolve três coisas: a conclusão, a lista de alertas pendentes e a memória de cálculo.</p><p>A memória de cálculo é o centro do projeto. Para cada conta, ela mostra o valor declarado no XML, o valor calculado, a diferença, o resultado (confere, diverge ou inconclusivo) e a fonte. Um filtro reduz a lista ao que não confere.</p>
-<figure class="printout case-figure" aria-label="Memória de cálculo de uma NF-e fictícia, no formato do Revisor de NF-e" >
+  <section class="case-section"><h2>O problema</h2><div class="case-body"><p>Uma NF-e modelo 55 traz dezenas de campos fiscais por item. Para uma empresa paulista que recebe a nota, os pontos que mais exigem atenção são a coerência entre CST ou CSOSN e o regime do emitente, a base e o valor do ICMS, a substituição tributária, os códigos cBenef e CEST e os totais da nota.</p><p>Essas regras têm vigência. A tabela de cBenef de São Paulo, por exemplo, tem edições datadas, e um código válido hoje pode não valer para uma nota de meses atrás. Conferir isso à mão é lento e depende da memória de quem confere.</p></div></section><section class="case-section"><h2>O que o sistema faz</h2><div class="case-body"><p>O usuário envia o XML, informa o regime da loja e a finalidade da compra. O motor lê a nota, aplica as regras e devolve três coisas: a conclusão, a lista de alertas pendentes e a memória de cálculo.</p><p>A memória de cálculo é o centro do projeto. Para cada conta, ela mostra o valor declarado no XML, o valor calculado, a diferença, o resultado (confere, diverge ou inconclusivo) e a fonte. Um filtro reduz a lista ao que não confere.</p>
+<figure class="printout" aria-label="Memória de cálculo de uma NF-e fictícia, no formato do Revisor de NF-e">
   <div class="paper">
     <p class="pr-head" aria-hidden="true">MEMÓRIA DE CÁLCULO   NF-e mod. 55   exemplo fictício</p>
     <table class="pr-table">
@@ -71,47 +76,47 @@
     <p class="pr-foot">Cada linha guarda o valor do XML, o calculado, a diferença e a fonte.</p>
   </div>
   <p class="stamp" aria-hidden="true"><span>2 pendências</span><span>para conferir</span></p>
-  <button class="replay" type="button" hidden>Imprimir de novo</button>
-</figure></section>
+</figure></div></section>
 
-  <section class="case-section case-wide" aria-labelledby="flow-title">
+  <section class="case-section" aria-labelledby="flow-title">
     <h2 id="flow-title">Arquitetura</h2>
-    <p>O caminho de uma nota pelo painel local. A linha de comando usa o mesmo motor, das etapas 1 a 5. A IA fica no fim da cadeia e só recebe o que as regras não conseguem decidir.</p>
-    <ol class="flow"><li><h3>XML da NF-e</h3><p>Analisado em memória no servidor local. O XML bruto não sai da máquina.</p></li><li><h3>Parser e modelo da nota</h3><p>Lê somente os campos usados pela revisão.</p></li><li><h3>Catálogos versionados</h3><p>cBenef SP (315 códigos), snapshot CEST com 1.475 registros e hash SHA-256, vigências em JSON.</p></li><li><h3>Motor de regras</h3><p>ICMS, base, ST, CFOP, totais, integridade da chave e dos CNPJs, IBS/CBS informativo.</p></li><li><h3>Memória de cálculo e achados</h3><p>Cada achado tem código, regra, item, severidade, fonte e vigência.</p></li><li><h3>Histórico em SQLite</h3><p>Guarda revisões e decisões de conferência e recupera casos parecidos do mesmo fornecedor para o parecer.</p></li><li><h3>Parecer por IA</h3><p>Gemini ou Ollama local, só para pontos interpretativos, citando apenas referências recuperadas.</p></li></ol>
+    <div class="case-body">
+      <p>O caminho de uma nota pelo painel local. A linha de comando usa o mesmo motor, das etapas 1 a 5. A IA fica no fim da cadeia e só recebe o que as regras não conseguem decidir.</p>
+      <ol class="flow"><li><h3>XML da NF-e</h3><p>Analisado em memória no servidor local. O XML bruto não sai da máquina.</p></li><li><h3>Parser e modelo da nota</h3><p>Lê somente os campos usados pela revisão.</p></li><li><h3>Catálogos versionados</h3><p>cBenef SP (315 códigos), snapshot CEST com 1.475 registros e hash SHA-256, vigências em JSON.</p></li><li><h3>Motor de regras</h3><p>ICMS, base, ST, CFOP, totais, integridade da chave e dos CNPJs, IBS/CBS informativo.</p></li><li><h3>Memória de cálculo e achados</h3><p>Cada achado tem código, regra, item, severidade, fonte e vigência.</p></li><li><h3>Histórico em SQLite</h3><p>Guarda revisões e decisões de conferência e recupera casos parecidos do mesmo fornecedor para o parecer.</p></li><li><h3>Parecer por IA</h3><p>Gemini ou Ollama local, só para pontos interpretativos, citando apenas referências recuperadas.</p></li></ol>
+    </div>
   </section>
 
-  <section class="case-section case-wide" aria-labelledby="dec-title">
+  <section class="case-section" aria-labelledby="dec-title">
     <h2 id="dec-title">Decisões de engenharia</h2>
-    <div class="decisions"><div class="decision"><h3>Regras determinísticas antes da IA</h3><p>Contas como base, ICMS e totais não podem depender de um modelo de linguagem. O motor resolve tudo o que é aritmética. A IA recebe grupos de até dois itens com os apontamentos interpretativos restantes, e sem pendências o parecer é montado localmente, sem chamada ao modelo.</p><p class="why">Alternativa considerada: enviar a nota inteira para a IA. Descartada porque o resultado não seria reproduzível nem auditável.</p></div><div class="decision"><h3>Catálogos locais com data e hash</h3><p>A revisão não acessa a internet. O snapshot do CEST guarda o hash do conteúdo e a data da consulta. Snapshot vencido ou incompleto gera alerta em vez de silêncio.</p><p class="why">Alternativa: consultar as fontes oficiais a cada revisão. Descartada por depender de rede e por tornar o resultado diferente a cada dia.</p></div><div class="decision"><h3>Biblioteca padrão no runtime</h3><p>O motor e o painel usam apenas a biblioteca padrão do Python. A única dependência instalada é o pytest.</p><p class="why">Menos dependências significam menos superfície de ataque e instalação simples no computador de quem confere notas.</p></div><div class="decision"><h3>Privacidade por padrão</h3><p>O XML bruto fica local. A chave da API vai no cabeçalho HTTPS, fica em memória e fica fora do histórico. O servidor valida Host e Origin em todas as rotas.</p><p class="why">Notas fiscais trazem dados de empresas e valores de operação.</p></div><div class="decision"><h3>Memória que sugere, nunca aplica</h3><p>Decisões anteriores do mesmo produto do mesmo fornecedor viram sugestão, com origem e data visíveis. A confirmação continua sendo da pessoa.</p><p class="why">Aplicar automaticamente esconderia erros antigos dentro de revisões novas.</p></div></div>
+    <div class="case-body decisions"><div class="decision"><h3>Regras determinísticas antes da IA</h3><p>Contas como base, ICMS e totais não podem depender de um modelo de linguagem. O motor resolve tudo o que é aritmética. A IA recebe grupos de até dois itens com os apontamentos interpretativos restantes, e sem pendências o parecer é montado localmente, sem chamada ao modelo.</p><p class="why">Alternativa considerada: enviar a nota inteira para a IA. Descartada porque o resultado não seria reproduzível nem auditável.</p></div><div class="decision"><h3>Catálogos locais com data e hash</h3><p>A revisão não acessa a internet. O snapshot do CEST guarda o hash do conteúdo e a data da consulta. Snapshot vencido ou incompleto gera alerta em vez de silêncio.</p><p class="why">Alternativa: consultar as fontes oficiais a cada revisão. Descartada por depender de rede e por tornar o resultado diferente a cada dia.</p></div><div class="decision"><h3>Biblioteca padrão no runtime</h3><p>O motor e o painel usam apenas a biblioteca padrão do Python. A única dependência instalada é o pytest.</p><p class="why">Menos dependências significam menos superfície de ataque e instalação simples no computador de quem confere notas.</p></div><div class="decision"><h3>Privacidade por padrão</h3><p>O XML bruto fica local. A chave da API vai no cabeçalho HTTPS, fica em memória e fica fora do histórico. O servidor valida Host e Origin em todas as rotas.</p><p class="why">Notas fiscais trazem dados de empresas e valores de operação.</p></div><div class="decision"><h3>Memória que sugere, nunca aplica</h3><p>Decisões anteriores do mesmo produto do mesmo fornecedor viram sugestão, com origem e data visíveis. A confirmação continua sendo da pessoa.</p><p class="why">Aplicar automaticamente esconderia erros antigos dentro de revisões novas.</p></div></div>
   </section>
 
   <section class="case-section" aria-labelledby="ver-title">
     <h2 id="ver-title">Como o resultado é verificado</h2>
-    <ul class="checks"><li>244 testes automatizados com pytest aprovados na etapa mais recente registrada no projeto (dezembro de 2026).</li><li>Testes de regressão com gabarito: mudanças no comportamento do motor aparecem como diferença em um arquivo versionado.</li><li>XMLs sintéticos cobrindo os 12 CST e os 10 CSOSN, e testes nos limites de vigência (31/12/2026 e 01/01/2027).</li><li>Integração contínua no GitHub Actions em Ubuntu e Windows, com Python 3.11 e 3.13, incluindo um teste de fluxo no navegador com Playwright.</li></ul>
+    <ul class="case-body checks"><li>244 testes automatizados com pytest aprovados na etapa mais recente registrada no projeto (dezembro de 2026).</li><li>Testes de regressão com gabarito: mudanças no comportamento do motor aparecem como diferença em um arquivo versionado.</li><li>XMLs sintéticos cobrindo os 12 CST e os 10 CSOSN, e testes nos limites de vigência (31/12/2026 e 01/01/2027).</li><li>Integração contínua no GitHub Actions em Ubuntu e Windows, com Python 3.11 e 3.13, incluindo um teste de fluxo no navegador com Playwright.</li></ul>
   </section>
 
   <section class="case-section" aria-labelledby="lim-title">
     <h2 id="lim-title">Limites conhecidos</h2>
-    <ul class="checks checks-open"><li>Os catálogos incluídos têm cobertura parcial. Algumas regras são simplificações que ainda precisam de validação com um contador.</li><li>As janelas de vigência carregadas terminam em 31/12/2026 e precisam ser revisadas antes de 2027.</li><li>A validação contra XSD, a assinatura digital e a consulta à SEFAZ estão fora do escopo atual.</li><li>O mapa do art. 39 serve como triagem. Ele não prova enquadramento em benefício fiscal.</li></ul>
+    <ul class="case-body checks checks-open"><li>Os catálogos incluídos têm cobertura parcial. Algumas regras são simplificações que ainda precisam de validação com um contador.</li><li>As janelas de vigência carregadas terminam em 31/12/2026 e precisam ser revisadas antes de 2027.</li><li>A validação contra XSD, a assinatura digital e a consulta à SEFAZ estão fora do escopo atual.</li><li>O mapa do art. 39 serve como triagem. Ele não prova enquadramento em benefício fiscal.</li></ul>
   </section>
 
   <section class="case-section" aria-labelledby="learn-title">
     <h2 id="learn-title">O que aprendi</h2>
-    <p class="learned">Em domínio regulado, um sistema útil é aquele que admite o que não sabe. Os avisos de cobertura, como “sem vigência carregada para a emissão”, foram tão importantes quanto as regras: eles impedem que um silêncio do sistema seja lido como aprovação.</p>
+    <p class="case-body learned">Em domínio regulado, um sistema útil é aquele que admite o que não sabe. Os avisos de cobertura, como “sem vigência carregada para a emissão”, foram tão importantes quanto as regras: eles impedem que um silêncio do sistema seja lido como aprovação.</p>
   </section>
 
-  <nav class="case-next" aria-label="Próximo estudo de caso">
-    <p class="contact-label">Próximo estudo de caso</p>
-    <a href="/projetos/ecommerce-api/">ecommerce-api: isolar um fornecedor externo atrás de um modelo próprio</a>
+  <nav class="case-next" aria-label="Próximo estudo de caso" data-cursor="Abrir">
+    <p>Próximo estudo de caso</p>
+    <a href="/projetos/ecommerce-api/">ecommerce-api</a>
   </nav>
 </article>
 </main>
 <footer class="colophon">
-  <div class="colophon-inner">
-    <a class="brand" href="/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
-    <p>Site estático feito à mão, sem rastreadores. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >Ver o código deste site<span class="ext" aria-hidden="true">↗</span></a></p>
-    <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
-  </div>
+  <a class="brand" href="/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
+  <p>Site estático feito à mão, sem rastreadores. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >Ver o código deste site<span class="ext" aria-hidden="true">↗</span></a></p>
+  <p class="clock"><span>Horário em Uberlândia</span> <time data-clock>--:--</time></p>
+  <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
 </footer>
 </body>
 </html>

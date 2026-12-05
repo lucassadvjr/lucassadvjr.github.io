@@ -9,8 +9,8 @@
 <link rel="alternate" hreflang="pt-BR" href="https://lucassadvjr.github.io/">
 <link rel="alternate" hreflang="en" href="https://lucassadvjr.github.io/en/">
 <link rel="alternate" hreflang="x-default" href="https://lucassadvjr.github.io/">
-<meta name="theme-color" content="#f6f8f2">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark">
 <meta name="author" content="Lucas Souza de Andrade">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lucas Souza">
@@ -25,15 +25,18 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/bitter-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="/assets/fonts/fira-sans-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/anton-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('ls-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('first-visit');sessionStorage.setItem('ls-seen','1')}}catch(e){}})(document.documentElement)</script>
 <script src="/assets/js/site.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","inLanguage":"pt-BR","mainEntity":{"@type":"Person","name":"Lucas Souza de Andrade","alternateName":"Lucas Souza","url":"https://lucassadvjr.github.io/","image":"https://lucassadvjr.github.io/assets/img/work/lucas-souza-720.webp","email":"mailto:lucassa211196@gmail.com","jobTitle":"Desenvolvedor back-end","address":{"@type":"PostalAddress","addressLocality":"Uberlândia","addressRegion":"MG","addressCountry":"BR"},"knowsAbout":["Java","Spring Boot","Python","NF-e","APIs REST","Automação de processos fiscais"],"sameAs":["https://github.com/lucassadvjr","https://www.linkedin.com/in/lucasouzandrade/"]}}</script>
 </head>
-<body>
+<body class="page-home">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="loader" aria-hidden="true"><span class="loader-label">Conferindo</span><span class="loader-count">000</span><span class="loader-bar"></span></div>
+<div class="wipe" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
 <header class="masthead">
   <a class="brand" href="/" aria-label="Lucas Souza, página inicial"><svg class="mark-svg" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
   <nav class="nav" aria-label="Principal">
@@ -46,17 +49,53 @@
 <main id="conteudo">
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <h1 id="hero-title">Software que mostra a própria conta.</h1>
-    <p class="hero-lead">Sou Lucas Souza, estudante de Engenharia de Software e desenvolvedor back-end em Uberlândia. Fui faturista antes de programar. Hoje escrevo sistemas que transformam regras fiscais e de negócio em resultados que qualquer pessoa consegue conferir.</p>
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="hero-meta">
+    <p>Desenvolvedor back-end</p>
+    <p>Uberlândia, Brasil</p>
     <p class="hero-status"><span class="dot" aria-hidden="true"></span>Procurando estágio ou vaga júnior em desenvolvimento back-end.</p>
+  </div>
+  <h1 id="hero-title" class="hero-title"><span class="line" style="--l:0"><span>Software</span></span><span class="line" style="--l:1"><span>que mostra</span></span><span class="line" style="--l:2"><span>a própria conta.</span></span></h1>
+  <div class="hero-foot">
+    <p class="hero-lead">Sou Lucas Souza, estudante de Engenharia de Software e desenvolvedor back-end em Uberlândia. Fui faturista antes de programar. Hoje escrevo sistemas que transformam regras fiscais e de negócio em resultados que qualquer pessoa consegue conferir.</p>
     <p class="hero-actions">
       <a class="cta cta-solid" href="/projetos/revisor-nfe/">Ler o estudo de caso do Revisor de NF-e</a>
       <a class="cta" href="mailto:lucassa211196@gmail.com">Enviar um e-mail</a>
     </p>
+    <p class="counter" aria-hidden="true"><span data-count>0000</span>itens conferidos por você</p>
   </div>
-  
-<figure class="printout" aria-label="Memória de cálculo de uma NF-e fictícia, no formato do Revisor de NF-e" data-animate>
+</section>
+
+<section class="manifesto" id="manifesto" aria-label="Manifesto">
+  <p class="manifesto-text"><span class="w"><span>Fui</span></span> <span class="w"><span>faturista</span></span> <span class="w"><span>antes</span></span> <span class="w"><span>de</span></span> <span class="w"><span>programar.</span></span> <span class="w"><span>Conferia</span></span> <span class="w"><span>documentos</span></span> <span class="w"><span>fiscais</span></span> <span class="w"><span>um</span></span> <span class="w"><span>a</span></span> <span class="w"><span>um.</span></span> <span class="w"><span>Hoje</span></span> <span class="w"><span>escrevo</span></span> <span class="w"><span>sistemas</span></span> <span class="w"><span>que</span></span> <span class="w"><span>fazem</span></span> <span class="w"><span>essa</span></span> <span class="w"><span>conferência</span></span> <span class="w"><span>e</span></span> <span class="w"><span>mostram</span></span> <span class="w"><span>cada</span></span> <span class="w"><span>conta,</span></span> <span class="w"><span>para</span></span> <span class="w"><span>que</span></span> <span class="w"><span>ninguém</span></span> <span class="w"><span>precise</span></span> <span class="w"><span>confiar</span></span> <span class="w"><span>no</span></span> <span class="w"><span>escuro.</span></span> </p>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Java</span><b>✓</b><span>Spring Boot</span><b>✓</b><span>Python</span><b>✓</b><span>NF-e</span><b>✓</b><span>APIs REST</span><b>✓</b><span>SQLite</span><b>✓</b><span>PostgreSQL</span><b>✓</b><span>IA com limites</span><b>✓</b><span>Testes automatizados</span><b>✓</b><span>Java</span><b>✓</b><span>Spring Boot</span><b>✓</b><span>Python</span><b>✓</b><span>NF-e</span><b>✓</b><span>APIs REST</span><b>✓</b><span>SQLite</span><b>✓</b><span>PostgreSQL</span><b>✓</b><span>IA com limites</span><b>✓</b><span>Testes automatizados</span><b>✓</b></div></div>
+
+<section class="work" id="casos" aria-labelledby="casos-title">
+  <header class="work-head">
+    <h2 id="casos-title" class="display">Projetos</h2>
+    <p>Poucos projetos, contados com o problema, as decisões e os limites. O primeiro é o mais recente e o mais completo.</p>
+    <p class="work-hint" aria-hidden="true">Role para avançar pelos projetos</p>
+  </header>
+  <div class="gallery">
+    <div class="gallery-sticky">
+      <div class="gallery-track">
+<article class="panel" aria-labelledby="p-revisor-nfe" data-cursor="Ver caso">
+  <div class="panel-copy">
+    <p class="panel-index"><span>01</span>/04</p>
+    <p class="panel-kind">Automação fiscal com IA sob controle</p>
+    <h3 id="p-revisor-nfe"><a href="/projetos/revisor-nfe/">Revisor de NF-e</a></h3>
+    <p class="panel-summary">Revisa notas fiscais eletrônicas (modelo 55) recebidas por empresas de São Paulo e mostra a conta de cada conferência: bases, ICMS, ICMS-ST, totais, cBenef e CEST.</p>
+    <dl class="fields"><div><dt>Problema</dt><dd>Conferir uma NF-e à mão exige lembrar regras que mudam com a vigência e refazer contas item a item.</dd></div><div><dt>O que construí</dt><dd>Um motor de regras em Python com painel local, histórico em SQLite, memória de cálculo e parecer por IA restrito aos pontos interpretativos.</dd></div><div><dt>Como verifico</dt><dd>244 testes automatizados aprovados, gabaritos de regressão e integração contínua em Linux e Windows.</dd></div></dl>
+    <ul class="stack" aria-label="Tecnologias"><li>Python 3.11+</li><li>SQLite</li><li>HTTP local</li><li>JavaScript</li><li>Gemini / Ollama</li><li>pytest</li><li>GitHub Actions</li></ul>
+    <p class="panel-links">
+      <a class="cta cta-solid" href="/projetos/revisor-nfe/">Ler o estudo de caso<span class="sr-only">: Revisor de NF-e</span></a>
+      <a href="https://github.com/lucassadvjr/revisorNFe" rel="noopener" aria-label="Repositório: Revisor de NF-e">Repositório<span class="ext" aria-hidden="true">↗</span></a>
+    </p>
+  </div>
+  <div class="panel-visual">
+<figure class="printout" aria-label="Memória de cálculo de uma NF-e fictícia, no formato do Revisor de NF-e">
   <div class="paper">
     <p class="pr-head" aria-hidden="true">MEMÓRIA DE CÁLCULO   NF-e mod. 55   exemplo fictício</p>
     <table class="pr-table">
@@ -68,74 +107,67 @@
     <p class="pr-foot">Cada linha guarda o valor do XML, o calculado, a diferença e a fonte.</p>
   </div>
   <p class="stamp" aria-hidden="true"><span>2 pendências</span><span>para conferir</span></p>
-  <button class="replay" type="button" hidden>Imprimir de novo</button>
-</figure>
-</section>
-
-<section class="section" id="casos" aria-labelledby="casos-title">
-  <div class="section-head"><h2 id="casos-title">Projetos</h2><p>Poucos projetos, contados com o problema, as decisões e os limites. O primeiro é o mais recente e o mais completo.</p></div>
-  
-<article class="record record-lead" aria-labelledby="p-revisor-nfe">
-  <header class="record-head">
-    <p class="record-kind">Automação fiscal com IA sob controle</p>
-    <h3 id="p-revisor-nfe"><a href="/projetos/revisor-nfe/">Revisor de NF-e</a></h3>
-    <p class="record-summary">Revisa notas fiscais eletrônicas (modelo 55) recebidas por empresas de São Paulo e mostra a conta de cada conferência: bases, ICMS, ICMS-ST, totais, cBenef e CEST.</p>
-  </header>
-  <dl class="fields">
-    <div><dt>Problema</dt><dd>Conferir uma NF-e à mão exige lembrar regras que mudam com a vigência e refazer contas item a item.</dd></div><div><dt>O que construí</dt><dd>Um motor de regras em Python com painel local, histórico em SQLite, memória de cálculo e parecer por IA restrito aos pontos interpretativos.</dd></div><div><dt>Como verifico</dt><dd>244 testes automatizados aprovados, gabaritos de regressão e integração contínua em Linux e Windows.</dd></div>
-  </dl>
-  <div class="record-foot">
-    <ul class="stack" aria-label="Tecnologias"><li>Python 3.11+</li><li>SQLite</li><li>HTTP local</li><li>JavaScript</li><li>Gemini / Ollama</li><li>pytest</li><li>GitHub Actions</li></ul>
-    <p class="record-links"><a class="cta" href="/projetos/revisor-nfe/">Ler o estudo de caso<span class="sr-only">: Revisor de NF-e</span></a><a href="https://github.com/lucassadvjr/revisorNFe" rel="noopener" aria-label="Repositório: Revisor de NF-e">Repositório<span class="ext" aria-hidden="true">↗</span></a></p>
-  </div>
+</figure></div>
 </article>
-<article class="record" aria-labelledby="p-ecommerce-api">
-  <header class="record-head">
-    <p class="record-kind">API REST com integração externa</p>
+<article class="panel" aria-labelledby="p-ecommerce-api" data-cursor="Ver caso">
+  <div class="panel-copy">
+    <p class="panel-index"><span>02</span>/04</p>
+    <p class="panel-kind">API REST com integração externa</p>
     <h3 id="p-ecommerce-api"><a href="/projetos/ecommerce-api/">ecommerce-api</a></h3>
-    <p class="record-summary">API de produtos em Spring Boot que consome um catálogo externo, converte os dados para um modelo próprio e trata produto inexistente com uma resposta clara.</p>
-  </header>
-  <dl class="fields">
-    <div><dt>Problema</dt><dd>Expor produtos de um fornecedor externo sem acoplar o cliente ao formato desse fornecedor.</dd></div><div><dt>O que construí</dt><dd>Camadas de controller, service, mapper e integração, com tratamento global de erros.</dd></div><div><dt>Como verifico</dt><dd>Testes unitários do service com JUnit 5 e Mockito, isolando a API externa.</dd></div>
-  </dl>
-  <div class="record-foot">
+    <p class="panel-summary">API de produtos em Spring Boot que consome um catálogo externo, converte os dados para um modelo próprio e trata produto inexistente com uma resposta clara.</p>
+    <dl class="fields"><div><dt>Problema</dt><dd>Expor produtos de um fornecedor externo sem acoplar o cliente ao formato desse fornecedor.</dd></div><div><dt>O que construí</dt><dd>Camadas de controller, service, mapper e integração, com tratamento global de erros.</dd></div><div><dt>Como verifico</dt><dd>Testes unitários do service com JUnit 5 e Mockito, isolando a API externa.</dd></div></dl>
     <ul class="stack" aria-label="Tecnologias"><li>Java 17</li><li>Spring Boot</li><li>RestTemplate</li><li>Lombok</li><li>JUnit 5</li><li>Mockito</li><li>Maven</li></ul>
-    <p class="record-links"><a class="cta" href="/projetos/ecommerce-api/">Ler o estudo de caso<span class="sr-only">: ecommerce-api</span></a><a href="https://github.com/lucassadvjr/ecommerce-api" rel="noopener" aria-label="Repositório: ecommerce-api">Repositório<span class="ext" aria-hidden="true">↗</span></a></p>
+    <p class="panel-links">
+      <a class="cta cta-solid" href="/projetos/ecommerce-api/">Ler o estudo de caso<span class="sr-only">: ecommerce-api</span></a>
+      <a href="https://github.com/lucassadvjr/ecommerce-api" rel="noopener" aria-label="Repositório: ecommerce-api">Repositório<span class="ext" aria-hidden="true">↗</span></a>
+    </p>
   </div>
+  <div class="panel-visual"><ol class="layers" aria-label="Arquitetura em camadas"><li style="--i:0"><b>ProductController</b><span>Recebe a requisição HTTP e devolve o modelo interno.</span></li><li style="--i:1"><b>ProductService</b><span>Regras de negócio, proteção contra resposta vazia e tradução de erros.</span></li><li style="--i:2"><b>ProductClient</b><span>Única classe que conhece a URL e o formato do fornecedor.</span></li><li style="--i:3"><b>ProductMapper</b><span>Converte o DTO externo no ProductResponse da API.</span></li><li style="--i:4"><b>GlobalExceptionHandler</b><span>Converte exceções de domínio em respostas HTTP consistentes.</span></li></ol></div>
 </article>
-  <h3 class="subhead">Também construí</h3>
-  <div class="small-records">
-<article class="record record-small" aria-labelledby="p-erp-lsdev">
-  <figure class="shot"><img src="/assets/img/work/erp-dashboard-800.webp" srcset="/assets/img/work/erp-dashboard-800.webp 800w, /assets/img/work/erp-dashboard-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" width="1600" height="859" alt="Painel do ERP LSDEV com gráfico de vendas por dia e produtos mais vendidos" loading="lazy" decoding="async"></figure>
-  <div>
-    <p class="record-kind">Sistema desktop de gestão</p>
-    <h4 id="p-erp-lsdev">ERP LSDEV</h4>
-    <p class="record-summary">ERP desktop com cadastro de produtos, clientes e fornecedores, pedidos de compra e venda, perfis fiscais, entrada de NF-e e painel de vendas.</p>
-    <ul class="stack" aria-label="Tecnologias"><li>Java</li><li>JavaFX</li><li>Spring Boot</li></ul>
+<article class="panel" aria-labelledby="p-erp-lsdev" >
+  <div class="panel-copy">
+    <p class="panel-index"><span>03</span>/04</p>
+    <p class="panel-kind">Sistema desktop de gestão</p>
+    <h3 id="p-erp-lsdev">ERP LSDEV</h3>
+    <p class="panel-summary">ERP desktop com cadastro de produtos, clientes e fornecedores, pedidos de compra e venda, perfis fiscais, entrada de NF-e e painel de vendas.</p>
     
+    <ul class="stack" aria-label="Tecnologias"><li>Java</li><li>JavaFX</li><li>Spring Boot</li></ul>
+    <p class="panel-links">
+      
+      
+    </p>
   </div>
+  <div class="panel-visual"><figure class="shot"><img src="/assets/img/work/erp-dashboard-800.webp" srcset="/assets/img/work/erp-dashboard-800.webp 800w, /assets/img/work/erp-dashboard-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 92vw" width="1600" height="859" alt="Painel do ERP LSDEV com gráfico de vendas por dia e produtos mais vendidos" loading="lazy" decoding="async"></figure></div>
 </article>
-<article class="record record-small" aria-labelledby="p-lookfashion">
-  <figure class="shot"><img src="/assets/img/work/lookfashion-home-800.webp" srcset="/assets/img/work/lookfashion-home-800.webp 800w, /assets/img/work/lookfashion-home-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" width="1600" height="764" alt="Página inicial da loja LookFashion" loading="lazy" decoding="async"></figure>
-  <div>
-    <p class="record-kind">Loja virtual</p>
-    <h4 id="p-lookfashion">LookFashion</h4>
-    <p class="record-summary">Loja de moda feminina em Django, com catálogo, página de produto e fluxo de carrinho.</p>
+<article class="panel" aria-labelledby="p-lookfashion" >
+  <div class="panel-copy">
+    <p class="panel-index"><span>04</span>/04</p>
+    <p class="panel-kind">Loja virtual</p>
+    <h3 id="p-lookfashion">LookFashion</h3>
+    <p class="panel-summary">Loja de moda feminina em Django, com catálogo, página de produto e fluxo de carrinho.</p>
+    
     <ul class="stack" aria-label="Tecnologias"><li>Python</li><li>Django</li><li>SQLite</li></ul>
-    <p class="record-links"><a href="https://github.com/lucassadvjr/lookfashionapp" rel="noopener" aria-label="Repositório: LookFashion">Repositório<span class="ext" aria-hidden="true">↗</span></a></p>
+    <p class="panel-links">
+      
+      <a href="https://github.com/lucassadvjr/lookfashionapp" rel="noopener" aria-label="Repositório: LookFashion">Repositório<span class="ext" aria-hidden="true">↗</span></a>
+    </p>
   </div>
+  <div class="panel-visual"><figure class="shot"><img src="/assets/img/work/lookfashion-home-800.webp" srcset="/assets/img/work/lookfashion-home-800.webp 800w, /assets/img/work/lookfashion-home-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 92vw" width="1600" height="764" alt="Página inicial da loja LookFashion" loading="lazy" decoding="async"></figure></div>
 </article></div>
+      <div class="gallery-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
 </section>
 
 <section class="section" id="metodo" aria-labelledby="metodo-title">
-  <div class="section-head"><h2 id="metodo-title">Como trabalho</h2><p>Princípios que saíram de projetos reais, cada um com a evidência ao lado.</p></div>
-  <ul class="principles">
+  <div class="section-head"><h2 id="metodo-title" class="display">Como trabalho</h2><p>Princípios que saíram de projetos reais, cada um com a evidência ao lado.</p></div>
+  <ol class="principles">
     <li><h3 class="principle">Toda conta tem fonte.</h3><p>No Revisor de NF-e, cada linha da memória de cálculo traz o valor do XML, o valor calculado, a diferença e a norma consultada. Quem confere não precisa confiar em mim.</p></li><li><h3 class="principle">O que é regra, o código decide. O que é interpretação, vai para revisão.</h3><p>Somas, bases e alíquotas são verificadas de forma determinística. A IA só recebe os pontos interpretativos e só pode citar referências que o sistema recuperou.</p></li><li><h3 class="principle">Confiança vem de teste, não de demonstração.</h3><p>Testes de regressão com gabarito, XMLs sintéticos para todos os CST e CSOSN e integração contínua em Linux e Windows.</p></li><li><h3 class="principle">Primeiro entendo quem vai usar.</h3><p>No suporte técnico, reproduzo o problema antes de propor solução. Levo o mesmo hábito para o código: o fluxo começa na pessoa que confere a nota, não na tabela do banco.</p></li>
-  </ul>
+  </ol>
 </section>
 
 <section class="section" id="competencias" aria-labelledby="competencias-title">
-  <div class="section-head"><h2 id="competencias-title">Onde consigo ajudar</h2><p>Agrupado pelo tipo de problema, com o projeto onde isso aparece.</p></div>
+  <div class="section-head"><h2 id="competencias-title" class="display">Onde consigo ajudar</h2><p>Agrupado pelo tipo de problema, com o projeto onde isso aparece.</p></div>
   <div class="table-wrap">
     <table class="ledger">
       <thead><tr><th scope="col">Problema</th><th scope="col">Com o quê</th><th scope="col">Onde aparece</th></tr></thead>
@@ -145,17 +177,17 @@
 </section>
 
 <section class="section" id="trajetoria" aria-labelledby="trajetoria-title">
-  <div class="section-head"><h2 id="trajetoria-title">Trajetória</h2><p>Comecei pela operação. Isso explica por que gosto de sistemas que conferem o próprio trabalho.</p></div>
+  <div class="section-head"><h2 id="trajetoria-title" class="display">Trajetória</h2><p>Comecei pela operação. Isso explica por que gosto de sistemas que conferem o próprio trabalho.</p></div>
   <div class="path">
     <ol class="timeline">
-      <li><p class="when">dez 2023 – ago 2025</p><h3>Faturista</h3><p class="org">Transcol Transportes e Logística, Rio Verde (GO)</p><p>Emissão e conferência de documentos fiscais eletrônicos, integração com sistemas TMS e ERP e apoio aos processos operacionais e financeiros.</p></li><li><p class="when">2024 – 2027</p><h3>Engenharia de Software</h3><p class="org">Bacharelado em andamento</p><p>Desenvolvimento distribuído, redes, virtualização e sistemas escaláveis, aplicados em projetos pessoais.</p></li><li><p class="when">set 2025 – hoje</p><h3>Assistente de suporte</h3><p class="org">Wit Gestão, Uberlândia (MG)</p><p>Diagnóstico de problemas, reprodução de bugs para o time de produto e documentação de soluções. Uso Python em automações e PostgreSQL para analisar dados.</p></li>
+      <li><p class="when">dez 2023 – ago 2025</p><div><h3>Faturista</h3><p class="org">Transcol Transportes e Logística, Rio Verde (GO)</p><p>Emissão e conferência de documentos fiscais eletrônicos, integração com sistemas TMS e ERP e apoio aos processos operacionais e financeiros.</p></div></li><li><p class="when">2024 – 2027</p><div><h3>Engenharia de Software</h3><p class="org">Bacharelado em andamento</p><p>Desenvolvimento distribuído, redes, virtualização e sistemas escaláveis, aplicados em projetos pessoais.</p></div></li><li><p class="when">set 2025 – hoje</p><div><h3>Assistente de suporte</h3><p class="org">Wit Gestão, Uberlândia (MG)</p><p>Diagnóstico de problemas, reprodução de bugs para o time de produto e documentação de soluções. Uso Python em automações e PostgreSQL para analisar dados.</p></div></li>
     </ol>
-    <figure class="portrait"><figcaption>Lucas Souza de Andrade</figcaption><img src="/assets/img/work/lucas-souza-360.webp" srcset="/assets/img/work/lucas-souza-360.webp 360w, /assets/img/work/lucas-souza-720.webp 720w" sizes="(min-width: 900px) 280px, 60vw" width="360" height="450" alt="Lucas Souza, de terno azul-marinho, sorrindo ao ar livre" loading="lazy" decoding="async"></figure>
+    <figure class="portrait"><img src="/assets/img/work/lucas-souza-360.webp" srcset="/assets/img/work/lucas-souza-360.webp 360w, /assets/img/work/lucas-souza-720.webp 720w" sizes="(min-width: 900px) 300px, 70vw" width="360" height="450" alt="Lucas Souza, de terno azul-marinho, sorrindo ao ar livre" loading="lazy" decoding="async"><figcaption>Lucas Souza de Andrade</figcaption></figure>
   </div>
 </section>
 
 <section class="section" id="bancada" aria-labelledby="bancada-title">
-  <div class="section-head"><h2 id="bancada-title">Bancada</h2><p>Estudos e experimentos menores. Servem para testar uma ideia, uma linguagem ou um tipo de interação.</p></div>
+  <div class="section-head"><h2 id="bancada-title" class="display">Bancada</h2><p>Estudos e experimentos menores. Servem para testar uma ideia, uma linguagem ou um tipo de interação.</p></div>
   <ul class="lab">
     <li>
       <h3>Pomodoro</h3>
@@ -177,25 +209,27 @@
 </section>
 
 <section class="contact" id="contato" aria-labelledby="contato-title">
-  <div class="contact-inner">
-    <h2 id="contato-title">Vamos conversar sobre um problema real.</h2>
+  <h2 id="contato-title" class="contact-title"><span class="line"><span>Vamos</span></span> <span class="line"><span>conversar.</span></span></h2>
+  <div class="contact-grid">
     <p class="contact-body">Estou aberto a estágio e vagas júnior em back-end, e a conversas sobre automação de processos fiscais e operacionais. E-mail é o caminho mais rápido.</p>
-    <p class="contact-email"><span class="contact-label">E-mail</span><a href="mailto:lucassa211196@gmail.com">lucassa211196@gmail.com</a><button class="copy" type="button" data-copy="lucassa211196@gmail.com" data-done="E-mail copiado" hidden>Copiar e-mail</button><span class="copy-status" role="status"></span></p>
-    <p class="contact-label">Outros canais</p>
-    <ul class="channels">
-      <li><a href="https://www.linkedin.com/in/lucasouzandrade/" rel="noopener" >LinkedIn<span class="ext" aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/lucassadvjr" rel="noopener" >GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
-      <li><a href="https://wa.me/5564993323728" rel="noopener" >WhatsApp +55 64 99332-3728<span class="ext" aria-hidden="true">↗</span></a></li>
-    </ul>
+    <div>
+      <p class="contact-email"><span class="contact-label">E-mail</span><a class="magnetic" href="mailto:lucassa211196@gmail.com">lucassa211196@gmail.com</a></p>
+      <p class="contact-copy"><button class="copy" type="button" data-copy="lucassa211196@gmail.com" data-done="E-mail copiado" hidden>Copiar e-mail</button><span class="copy-status" role="status"></span></p>
+      <p class="contact-label">Outros canais</p>
+      <ul class="channels">
+        <li><a href="https://www.linkedin.com/in/lucasouzandrade/" rel="noopener" >LinkedIn<span class="ext" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/lucassadvjr" rel="noopener" >GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://wa.me/5564993323728" rel="noopener" >WhatsApp +55 64 99332-3728<span class="ext" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 </main>
 <footer class="colophon">
-  <div class="colophon-inner">
-    <a class="brand" href="/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
-    <p>Site estático feito à mão, sem rastreadores. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >Ver o código deste site<span class="ext" aria-hidden="true">↗</span></a></p>
-    <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
-  </div>
+  <a class="brand" href="/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
+  <p>Site estático feito à mão, sem rastreadores. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >Ver o código deste site<span class="ext" aria-hidden="true">↗</span></a></p>
+  <p class="clock"><span>Horário em Uberlândia</span> <time data-clock>--:--</time></p>
+  <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
 </footer>
 </body>
 </html>
