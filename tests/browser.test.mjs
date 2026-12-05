@@ -61,6 +61,8 @@ test('sem rolagem horizontal de 320 a 1440 px', { skip: skip() }, async () => {
       await page.goto(base + path);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert.ok(overflow <= 0, `${path} em ${width}px transborda ${overflow}px`);
+      const paper = await page.evaluate(() => { const el = document.querySelector('.paper'); return el ? el.scrollWidth - el.clientWidth : 0; });
+      assert.ok(paper <= 0, `${path} em ${width}px: memória de cálculo transborda ${paper}px`);
     }
     await page.close();
   }
