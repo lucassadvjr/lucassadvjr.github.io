@@ -1,45 +1,43 @@
 # Portfólio — Lucas Souza
 
-Portfólio pessoal estático em HTML, CSS e JavaScript, preparado para GitHub Pages. O visual combina uma composição editorial inspirada em interfaces de tecnologia, cores de sinalização, conteúdo original do portfólio, cenas 3D sob demanda e movimentos discretos de interface.
+Site pessoal de Lucas Souza, desenvolvedor back-end. Publicado pelo GitHub Pages em <https://lucassadvjr.github.io>.
 
-## Executar localmente
+Identidade "Memória de cálculo": formulário contínuo, campos no estilo DANFE e carimbo de conferência, a partir do trabalho com documentos fiscais e do Revisor de NF-e. Detalhes em [`docs/agency/`](docs/agency/).
 
-Sirva a pasta por HTTP (módulos JavaScript e import maps não funcionam de forma confiável via `file://`). No VS Code, use Live Server; ou, com Python, rode na raiz do projeto:
+## Como funciona
+
+O conteúdo fica em `src/content/` (português e inglês). Um gerador sem dependências (`scripts/build.mjs`) transforma o conteúdo em HTML estático, versionado na raiz para o GitHub Pages servir como está.
 
 ```bash
-python -m http.server 8000
+npm run build          # gera index.html, en/, projetos/, 404.html, sitemap.xml e robots.txt
+npm test               # verificações estáticas (estrutura, SEO, links, contraste)
+npm run test:browser   # Playwright: console, transbordamento, teclado, movimento reduzido, CLS
+npm run serve          # http://localhost:8000
 ```
 
-Acesse `http://localhost:8000`.
+Requer Node 20 ou superior. O teste de navegador usa o pacote `playwright` e um Chromium; sem eles, é ignorado.
 
-## Modelo 3D Java
+## Editar conteúdo
 
-O modelo usado na hero está em:
+1. Altere `src/content/site.mjs` ou `src/content/projects.mjs`. Toda afirmação deve ter fonte verificável (veja `docs/agency/CONTENT-STRATEGY.md`).
+2. Rode `npm run build` e `npm test`. O teste falha se os HTML estiverem desatualizados em relação a `src/`.
 
-```text
-assets/java_logo.glb
-```
+Para adicionar um estudo de caso, crie um item com `caseStudy: true` e os campos de `pt` e `en` seguindo o Revisor de NF-e como modelo.
 
-A página carrega o arquivo com `GLTFLoader` quando a hero entra na área visível e ajusta automaticamente seu tamanho e centro. O modelo foi preparado com vapor vermelho/laranja e xícara azul, inspirado na identidade do Java. As animações embutidas no `.glb` também são reproduzidas.
+## Estrutura
 
-Para bons resultados, exporte o modelo com o eixo Y para cima e a origem próxima ao centro do objeto. A escala é ajustada automaticamente; posicione a câmera/objeto frontalmente antes de exportar para uma leitura clara no quadro da hero.
+| Caminho | Conteúdo |
+|---|---|
+| `src/` | Conteúdo e templates |
+| `scripts/build.mjs` | Gerador estático |
+| `assets/css/site.css` | Tokens e componentes |
+| `assets/js/site.js` | Melhorias progressivas (impressão animada, copiar e-mail) |
+| `assets/fonts/` | Bitter, Fira Sans e Anonymous Pro em WOFF, com licenças OFL |
+| `assets/img/work/` | Imagens WebP geradas por `tools/build_images.mjs` |
+| `tools/` | Geração de fontes, imagens, ícones e imagens Open Graph |
+| `tests/` | Testes com `node:test` |
+| `docs/agency/` | Auditoria, estratégia, direção criativa, design system, decisões e qualidade |
 
-## Three.js e efeitos
+## Licenças
 
-O Three.js 0.170.0 e o `GLTFLoader` são mapeados pelo import map em `index.html`. A cena da hero é carregada quando se aproxima da tela e pausa fora da área visível. Não é necessário instalar npm, React ou bundler. É preciso ter acesso à CDN do jsDelivr para carregar a biblioteca do objeto Java.
-
-O cursor e as partículas usam Canvas 2D local, sem dependências externas, com uma interpretação própria do movimento orgânico do site [Lando Norris](https://landonorris.com/). O cursor tem rastro verde-lima com inércia e dissipação, expande sobre links/botões e devolve o cursor nativo em campos de edição e na navegação por teclado. As partículas formam três fluxos ondulados, se afastam do mouse e voltam suavemente à posição de origem. O scroll desloca a fase, a profundidade e o impulso dessas faixas, criando parallax conforme a página avança. Os efeitos não interceptam cliques.
-
-O campo é limitado a 1.100 pontos no desktop e 420 em dispositivos de toque, com atualização de fundo a 30 fps e pixel ratio limitado. O cursor customizado só é habilitado com mouse e ponteiro preciso. Mudanças em `prefers-reduced-motion` removem imediatamente os efeitos, sem recarregar a página; retornar à preferência normal os recria. O arquivo anterior `python-cursor.js` não é mais carregado.
-
-As animações respeitam `prefers-reduced-motion`, limitam o pixel ratio e pausam quando a página fica em segundo plano. O restante do conteúdo continua disponível quando WebGL não está ativo.
-
-## Estrutura principal
-
-- `index.html` — conteúdo, navegação e estrutura semântica.
-- `assets/css/main.css` — tokens visuais, layouts responsivos e estados de interação.
-- `assets/js/main.js` — menu, entrada no scroll e carregamento do objeto 3D Java.
-- `assets/js/motion-effects.js` — cursor fluido, partículas reativas e inclinação dos cards.
-- `assets/img/portfolio/` — imagens de projetos já existentes.
-- `assets/java_logo.glb` — modelo 3D exibido na hero.
-- `tools/recolor_java_glb.py` — utilitário usado para reaplicar as cores do Java ao modelo.
+Código sob a licença em `LICENSE`. Fontes sob SIL Open Font License (arquivos em `assets/fonts/`).
