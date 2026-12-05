@@ -1,7 +1,7 @@
 """Gera as fontes auto-hospedadas (WOFF, subconjunto latino) a partir dos TTF OFL.
 
 Uso: python tools/build_fonts.py <pasta-com-os-ttf>
-A pasta deve conter Bitter[wght].ttf, FiraSans-*.ttf e AnonymousPro-Regular.ttf.
+Exemplo: python tools/build_fonts.py /usr/share/fonts/truetype/google-fonts
 """
 import sys
 from pathlib import Path
@@ -11,13 +11,12 @@ SRC = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 OUT = Path(__file__).resolve().parent.parent / "assets" / "fonts"
 UNICODES = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2713-2717"
 FONTS = {
-    "bitter/Bitter[wght].ttf": "bitter-var.woff",
-    "bitter/Bitter-Italic[wght].ttf": "bitter-italic-var.woff",
-    "firasans/FiraSans-Regular.ttf": "fira-sans-400.woff",
-    "firasans/FiraSans-Medium.ttf": "fira-sans-500.woff",
-    "firasans/FiraSans-SemiBold.ttf": "fira-sans-600.woff",
-    "anonymouspro/AnonymousPro-Regular.ttf": "anonymous-pro-400.woff",
-    "anonymouspro/AnonymousPro-Bold.ttf": "anonymous-pro-700.woff",
+    "ofl/anton/Anton-Regular.ttf": "anton-400.woff",
+    "../../opentype/inter/Inter-Regular.otf": "inter-400.woff",
+    "../../opentype/inter/Inter-Medium.otf": "inter-500.woff",
+    "../../opentype/inter/Inter-SemiBold.otf": "inter-600.woff",
+    "ofl/anonymouspro/AnonymousPro-Regular.ttf": "anonymous-pro-400.woff",
+    "ofl/anonymouspro/AnonymousPro-Bold.ttf": "anonymous-pro-700.woff",
 }
 
 for src, out in FONTS.items():
