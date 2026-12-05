@@ -131,7 +131,7 @@ a:hover .ext { transform: translate(2px, -2px); }
 @keyframes pulse { 50% { box-shadow: 0 0 0 9px #6e84ff00; } }
 .hero-title {
   align-self: end; margin: 2rem 0 1.5rem;
-  font: 400 clamp(3.4rem, min(13.4vw, 21svh), 16rem)/.84 var(--display); text-transform: uppercase; letter-spacing: -.01em;
+  font: 400 clamp(3.4rem, min(13vw, 20svh), 15.5rem)/.92 var(--display); text-transform: uppercase; letter-spacing: -.01em;
 }
 .line { display: block; overflow: hidden; padding: .24em 0 .02em; margin-top: -.24em; }
 .line > span { display: block; }
