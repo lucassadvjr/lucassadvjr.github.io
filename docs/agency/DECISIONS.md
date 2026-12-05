@@ -16,3 +16,7 @@
 | D12 | 05/12/2026 | Controle de abastecimento e todo-list retirados | Sem repositório ou evidência (abastecimento) e redundante com a API de usuários (todo-list), conforme o conselho | Sim |
 | D13 | 05/12/2026 | Página antiga do Pomodoro deixou de ser apontada para a raiz | O link anterior levava ao próprio portfólio; agora aponta para `/pomodoro/` publicado | — |
 | D14 | 05/12/2026 | Correções do conselho independente aplicadas (ver QUALITY-REPORT) | Afirmações sem prova sobre faturamento e piloto; JPA atribuído ao projeto errado | — |
+| D15 | 05/12/2026 | Nova direção v2 "Livro-razão ao vivo" (branch `rebrand-v2-live-ledger`) | Retorno do Lucas: v1 sem impacto | v1 preservada em `rebrand-memoria-de-calculo` |
+| D16 | 05/12/2026 | WebGL e animações escritos à mão, sem GSAP/Three.js/Lenis | Sem acesso ao npm; shader de ~40 linhas é mais leve que as bibliotecas | Sim |
+| D17 | 05/12/2026 | Galeria horizontal fixada só quando os painéis cabem na altura da tela (a partir de 1200 px de largura) | Evitar conteúdo cortado em notebooks pequenos | Sim |
+| D18 | 05/12/2026 | Pré-carregador de 0,65 s só na primeira visita da sessão | Impacto de entrada sem prejudicar o LCP em visitas seguintes | Sim |

@@ -1,6 +1,6 @@
 # Checkpoint — reformulação do portfólio
 
-Branch local: `rebrand-memoria-de-calculo` (a partir de `main` em `e071181`). **Nada foi enviado ao GitHub.**
+Branch atual: `rebrand-v2-live-ledger` (direção v2, escura e interativa), criado a partir de `rebrand-memoria-de-calculo` (v1). **Nada foi enviado ao GitHub.**
 
 ## Fases
 
@@ -17,10 +17,14 @@ Branch local: `rebrand-memoria-de-calculo` (a partir de `main` em `e071181`). **
 | 9 Refinement | Uma rodada concluída | `QUALITY-REPORT.md` |
 | 10 Delivery | Commits locais prontos; aguardando autorização para publicar | — |
 
+## v2
+
+Após o retorno do Lucas (v1 sem impacto), a identidade foi refeita: hero em WebGL com campo de dígitos interativo, Anton em escala de cartaz, galeria horizontal, coreografia de rolagem. Testes: 12/12 estáticos, 5/5 navegador. Aguardando retorno sobre a v2.
+
 ## Para continuar
 
 ```bash
-git checkout rebrand-memoria-de-calculo
+git checkout rebrand-v2-live-ledger
 npm run build && npm test && npm run test:browser
 npm run serve   # http://localhost:8000
 ```

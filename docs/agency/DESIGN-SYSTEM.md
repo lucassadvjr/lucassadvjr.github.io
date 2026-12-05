@@ -1,3 +1,7 @@
+# Design system
+
+> **v2 em vigor ("Livro-razão ao vivo")**: tokens em `assets/css/site.css`. Cores: `--void #05070d`, `--void-2 #0c111d`, `--paper #edece6`, `--mute #a3a8b4` (8,4:1), `--signal #6e84ff` (5,9:1), `--signal-fill #3550f0` (texto branco 5,6:1), `--warn #ff7a5c`. Tipos: Anton (títulos, caixa-alta), Inter 400/500/600 (texto), Anonymous Pro (dados). O formulário contínuo mantém os tokens claros descritos abaixo. A seção a seguir documenta a v1, que continua valendo para o componente de papel.
+
 # Design system — "Memória de cálculo"
 
 Fonte da verdade: variáveis em `assets/css/site.css` (`:root`).

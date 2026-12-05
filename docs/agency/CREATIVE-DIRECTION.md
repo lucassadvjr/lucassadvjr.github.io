@@ -47,3 +47,19 @@ Ajustes feitos depois da primeira passada, para evitar clichês de páginas gera
 - Sem rótulos em caixa-alta acima de cada título, sem numeração decorativa (só a trajetória e o fluxo de arquitetura, que são sequências reais, são numerados), sem palavra destacada em cor no título.
 - Monoespaçada restrita à "impressão" e às datas; rótulos de campo usam a fonte de texto.
 - O carimbo é o único elemento rotacionado e o único com textura.
+
+---
+
+## v2 — "Livro-razão ao vivo" (05/12/2026, após retorno do Lucas)
+
+**Retorno**: a v1 ficou contida e com cara de site genérico; o pedido foi um visual impactante, moderno e único, no nível dos premiados da Awwwards.
+
+**O que mudou de lugar e o que ficou**: o conceito narrativo (software que mostra a conta) e todo o conteúdo verificado ficaram. A expressão mudou do papel estático para um sistema vivo.
+
+- **Assinatura**: um campo de dígitos em WebGL (shader próprio, sem bibliotecas) cobre o hero como um livro-razão em fluxo. Onde o cursor passa, os números viram ✓ azuis e um contador mostra quantos itens o visitante conferiu. Uma varredura periódica "confere" faixas da tela sozinha.
+- **Tipografia**: Anton (condensada, caixa-alta) em escala de cartaz, até 16 rem; Inter para texto; Anonymous Pro para dados.
+- **Cor**: fundo `#05070d`, papel `#edece6`, azul de conferência `#6e84ff`. O formulário contínuo claro do Revisor aparece como um objeto físico dentro do site escuro.
+- **Coreografia**: pré-carregador curto com contador (só na primeira visita da sessão), títulos revelados por máscara, manifesto com palavras que acendem com a rolagem, faixa de stack cuja velocidade segue a rolagem, galeria horizontal fixada de projetos, cursor com rótulo, e-mail magnético, transições entre páginas e linhas do fluxo de arquitetura que se desenham.
+- **Regras mantidas**: tudo desliga com `prefers-reduced-motion`; sem JavaScript o conteúdo aparece completo; a galeria só fixa quando todos os painéis cabem na tela.
+
+Referências de linguagem (inspiração, não cópia): tipografia de cartaz e galerias horizontais recorrentes nos Sites of the Day da Awwwards em 2026; o campo de glifos é uma interpretação própria, ligada ao domínio fiscal do Lucas.
