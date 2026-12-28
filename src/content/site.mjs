@@ -72,9 +72,9 @@ export const home = {
     description: 'Lucas Souza, desenvolvedor back-end em Uberlândia (Java, Spring Boot, Python). Transforma regras de negócio e fiscais em sistemas que mostram a conta.',
     hero: {
       title: 'Software que mostra a própria conta.',
-      lead: 'Sou Lucas Souza, estudante de Engenharia de Software e desenvolvedor back-end em Uberlândia. Fui faturista antes de programar. Hoje escrevo sistemas que transformam regras fiscais e de negócio em resultados que qualquer pessoa consegue conferir.',
+      lead: 'Fui faturista antes de programar. Hoje estudo Engenharia de Software e escrevo sistemas que transformam regras fiscais e de negócio em resultados que qualquer pessoa consegue conferir.',
       status: 'Procurando estágio ou vaga júnior em desenvolvimento back-end.',
-      primary: 'Ler o estudo de caso do Revisor de NF-e',
+      primary: 'Explorar Revisor de NF-e',
       secondary: 'Enviar um e-mail',
     },
     printout: {
@@ -150,9 +150,9 @@ export const home = {
     description: 'Lucas Souza, Software Engineering student in Uberlândia, Brazil. Back-end developer (Java, Spring Boot, Python) who turns business and tax rules into verifiable systems.',
     hero: {
       title: 'Software that shows its work.',
-      lead: 'I’m Lucas Souza, a Software Engineering student and back-end developer in Uberlândia, Brazil. I worked as a billing clerk before I wrote code. Now I build systems that turn tax and business rules into results anyone can check.',
+      lead: 'I worked as a billing clerk before I wrote code. Today I study Software Engineering and build systems that turn tax and business rules into results anyone can check.',
       status: 'Looking for a back-end internship or junior role.',
-      primary: 'Read the NF-e Reviewer case study',
+      primary: 'Explore NF-e Reviewer',
       secondary: 'Send an email',
     },
     printout: {

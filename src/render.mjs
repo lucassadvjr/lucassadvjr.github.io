@@ -48,8 +48,8 @@ function layout({ locale, path, alt, title, description, body, jsonLd, type = 'w
 <link rel="alternate" hreflang="${ui.pt.lang}" href="${SITE_URL + alt.pt}">
 <link rel="alternate" hreflang="en" href="${SITE_URL + alt.en}">
 <link rel="alternate" hreflang="x-default" href="${SITE_URL + alt.pt}">
-<meta name="theme-color" content="#05070d">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f6f3eb">
+<meta name="color-scheme" content="light">
 <meta name="author" content="${esc(person.fullName)}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="Lucas Souza">
@@ -67,13 +67,12 @@ function layout({ locale, path, alt, title, description, body, jsonLd, type = 'w
 <link rel="preload" href="/assets/fonts/anton-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('ls-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('first-visit');sessionStorage.setItem('ls-seen','1')}}catch(e){}})(document.documentElement)</script>
+<script>document.documentElement.classList.add('js')</script>
 <script src="/assets/js/site.js" defer></script>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body class="${pageClass}">
 <a class="skip" href="#conteudo">${esc(t.skip)}</a>
-<div class="loader" aria-hidden="true"><span class="loader-label">${esc(l.loader)}</span><span class="loader-count">000</span><span class="loader-bar"></span></div>
 <div class="wipe" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
 <header class="masthead">
@@ -162,21 +161,20 @@ export function renderHome(locale) {
   const marquee = [...l.marquee, ...l.marquee];
   const body = html`
 <section class="hero" aria-labelledby="hero-title">
-  <canvas class="field" aria-hidden="true"></canvas>
-  <div class="hero-meta">
-    <p>${l.role}</p>
-    <p>${l.place}</p>
-    <p class="hero-status"><span class="dot" aria-hidden="true"></span>${h.hero.status}</p>
-  </div>
-  <h1 id="hero-title" class="hero-title">${l.heroLines.map((line, i) => html`${i ? ' ' : ''}<span class="line" style="--l:${i}"><span>${line}</span></span>`)}</h1>
-  <div class="hero-foot">
+  <div class="hero-copy">
+    <div class="hero-meta"><span class="hero-role">${l.role}</span><span>${l.place}</span></div>
+    <h1 id="hero-title" class="hero-title">Lucas <em>Souza.</em></h1>
     <p class="hero-lead">${h.hero.lead}</p>
     <p class="hero-actions">
-      <a class="cta cta-solid" href="${routes.case(lead.slug)[locale]}">${h.hero.primary}</a>
-      <a class="cta" href="mailto:${person.email}">${h.hero.secondary}</a>
+      <a class="cta cta-solid" href="${routes.case(lead.slug)[locale]}">${h.hero.primary}<span aria-hidden="true">↗</span></a>
+      <a class="hero-email" href="mailto:${person.email}">${h.hero.secondary}</a>
     </p>
-    <p class="counter" aria-hidden="true"><span data-count>0000</span>${l.counter}</p>
+    <p class="availability"><span aria-hidden="true"></span>${h.hero.status}</p>
   </div>
+  <figure class="hero-art">
+    <img src="/assets/img/work/ledger-960.jpg" srcset="/assets/img/work/ledger-480.jpg 480w, /assets/img/work/ledger-960.jpg 960w" sizes="(min-width: 840px) 42vw, 100vw" width="960" height="1200" alt="${locale === 'pt' ? 'Fita de formulário contínuo em espiral sobre fundo azul.' : 'A spiral of continuous-feed paper against a blue background.'}" fetchpriority="high">
+    <figcaption>${l.heroLines.join(' ')}<span aria-hidden="true">↙</span></figcaption>
+  </figure>
 </section>
 
 <section class="manifesto" id="manifesto" aria-label="${locale === 'pt' ? 'Manifesto' : 'Manifesto'}">

@@ -86,11 +86,11 @@ test('movimento reduzido e ausência de JavaScript mostram o conteúdo completo,
     const context = await browser.newContext(options);
     const page = await context.newPage();
     await page.goto(base + '/');
-    const opacities = await page.$$eval('.printout tbody tr, .printout .stamp, .hero-title .line > span, .manifesto .w > span', (els) => els.map((el) => getComputedStyle(el).opacity));
+    const opacities = await page.$$eval('.printout tbody tr, .printout .stamp, .hero-title, .manifesto .w > span', (els) => els.map((el) => getComputedStyle(el).opacity));
     assert.ok(opacities.every((o) => Number(o) > 0.8), JSON.stringify(options));
-    const shifted = await page.$$eval('.hero-title .line > span', (els) => els.some((el) => getComputedStyle(el).transform !== 'none'));
+    const shifted = await page.$$eval('.hero-title', (els) => els.some((el) => getComputedStyle(el).transform !== 'none'));
     assert.equal(shifted, false, `título deslocado com ${JSON.stringify(options)}`);
-    assert.equal(await page.$eval('.loader', (el) => getComputedStyle(el).display), 'none');
+    assert.equal(await page.locator('.loader:visible').count(), 0);
     await context.close();
   }
 });
