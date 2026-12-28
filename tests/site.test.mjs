@@ -1,11 +1,12 @@
 // Verificações estáticas das páginas geradas. Executar: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { allPages, html, raw, esc } from '../src/render.mjs';
 import { home } from '../src/content/site.mjs';
+import { wordmark } from '../src/wordmark.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pages = allPages();
@@ -24,7 +25,8 @@ test('o template escapa interpolações e preserva raw()', () => {
 test('os arquivos gerados estão atualizados em relação a src/', () => {
   for (const page of pages) {
     assert.ok(existsSync(fileFor(page.path)), `falta ${page.path}; rode npm run build`);
-    assert.equal(readFileSync(fileFor(page.path), 'utf8'), page.html, `${page.path} desatualizado; rode npm run build`);
+    // O Git no Windows pode trazer os arquivos com CRLF; isso não os torna desatualizados.
+    assert.equal(readFileSync(fileFor(page.path), 'utf8').replace(/\r\n/g, '\n'), page.html, `${page.path} desatualizado; rode npm run build`);
   }
 });
 
@@ -69,6 +71,8 @@ for (const page of pages) {
     const ld = doc.match(/<script type="application\/ld\+json">(.+?)<\/script>/s);
     if (ld) JSON.parse(ld[1]);
     const h1Text = doc.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '');
+    assert.ok(h1Text.trim().split(/\s+/).length >= 2 && /\p{L}{2}/u.test(h1Text), `h1 sem texto real: "${h1Text}"`);
+    assert.doesNotMatch(doc.match(/<h1[^>]*>/)[0], /aria-hidden|\shidden/, 'h1 escondido da leitura');
     assert.doesNotMatch(h1Text, /\S(?:que|that)\b|mostraa|showsits/, `h1 sem espaços entre linhas: ${h1Text}`);
     assert.doesNotMatch(doc, /lorem ipsum|\bTODO\b|>undefined<|\[object Object\]/);
   });
@@ -97,12 +101,66 @@ test('pares de cor de texto atingem contraste AA', () => {
   const css = readFileSync(join(ROOT, 'assets/css/site.css'), 'utf8');
   const token = (name) => css.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))[1];
   const pairs = [
-    ['paper', 'void'], ['paper', 'void-2'], ['mute', 'void'], ['mute', 'void-2'], ['mute', 'void-3'], ['signal', 'void'], ['signal', 'void-2'], ['warn', 'void'],
-    ['ink', 'sheet'], ['ink-2', 'sheet'], ['ink-2', 'band'], ['stamp', 'sheet'], ['alert', 'band'],
+    ['ink', 'paper'], ['mute', 'paper'], ['foil', 'paper'], ['alert', 'paper'],
+    ['paper', 'night'], ['night-mute', 'night'], ['foil-light', 'night'],
+    ['paper', 'ink'], ['paper', 'foil'],
   ];
   for (const [fg, bg] of pairs) {
     const r = ratio(token(fg), token(bg));
     assert.ok(r >= 4.5, `${fg} sobre ${bg}: ${r.toFixed(2)}`);
   }
-  assert.ok(ratio('#ffffff', token('signal-fill')) >= 4.5, 'texto branco no botão');
+});
+
+// Identidade v3: palavra em SVG, balões e tipografia única.
+for (const page of pages.filter((p) => ['/', '/en/'].includes(p.path))) {
+  test(`${page.path}: o hero traz a palavra LUCAS em SVG e um canvas decorativo`, () => {
+    const start = page.html.search(/<section[^>]*\sdata-liquid[\s>=]/);
+    assert.ok(start >= 0, 'section com data-liquid');
+    const hero = page.html.slice(start, page.html.indexOf('</section>', start));
+    for (const [name, shape] of Object.entries(wordmark)) {
+      const svg = (hero.match(/<svg[\s\S]*?<\/svg>/g) || []).find((s) => new RegExp(`class="[^"]*\\bword-${name}\\b`).test(s));
+      assert.ok(svg, `falta o svg .word-${name}`);
+      assert.ok(svg.includes(`viewBox="${shape.viewBox.join(' ')}"`), `viewBox de .word-${name}`);
+      for (const { ch, d } of shape.letters) assert.ok(svg.includes(d), `letra ${ch} ausente em .word-${name}`);
+      assert.match(svg, /class="[^"]*\bword-still\b/, `composição parada em .word-${name}`);
+    }
+    assert.match(hero, /<canvas[^>]*class="[^"]*\bliquid\b/);
+    for (const attr of ['data-liquid-material', 'data-liquid-pause']) assert.match(hero, new RegExp(`<button[^>]*\\s${attr}[\\s>=]`), attr);
+    assert.match(hero.match(/<button[^>]*\sdata-liquid-pause[^>]*>/)[0], /aria-pressed="false"/);
+  });
+}
+
+test('todo canvas é invisível para leitores de tela', () => {
+  for (const page of pages) for (const tag of page.html.match(/<canvas[^>]*>/g) || []) assert.match(tag, /aria-hidden="true"/, `${page.path}: ${tag}`);
+});
+
+test('os oito balões existem, com transparência, no quadro certo e dentro do peso', () => {
+  const widths = { wide: { l: 2800, s: 1400 }, tall: { l: 1600, s: 800 } };
+  for (const shape of ['wide', 'tall']) for (const material of ['vinyl', 'foil']) for (const size of ['l', 's']) {
+    const name = `${shape}-${material}-${size}.webp`;
+    const file = join(ROOT, 'assets/img/balloon', name);
+    assert.ok(existsSync(file), `falta ${name}`);
+    const data = readFileSync(file);
+    const limit = size === 'l' ? 300 : 110;
+    assert.ok(data.length <= limit * 1024, `${name}: ${(data.length / 1024).toFixed(1)} KB, teto ${limit} KB`);
+    // Cabeçalho VP8X do WebP: sinal de alfa e dimensões.
+    assert.equal(data.toString('latin1', 12, 16), 'VP8X', `${name}: sem cabeçalho estendido (alfa)`);
+    assert.ok(data[20] & 0x10, `${name}: sem canal alfa`);
+    const [w, h] = [data.readUIntLE(24, 3) + 1, data.readUIntLE(27, 3) + 1];
+    assert.equal(w, widths[shape][size], `${name}: largura`);
+    const [, , vw, vh] = wordmark[shape].viewBox;
+    assert.ok(Math.abs(h - (w * vh) / vw) <= 1, `${name}: ${w}x${h} não segue o viewBox ${vw}x${vh}`);
+  }
+});
+
+test('nenhuma referência às fontes removidas, e as fontes citadas no CSS existem', () => {
+  const removed = /\b(?:Anton|Inter)\b|Anonymous Pro|anton-\d|inter-\d|anonymous-pro/;
+  const css = readFileSync(join(ROOT, 'assets/css/site.css'), 'utf8');
+  const sources = [['assets/css/site.css', css], ...pages.map((p) => [p.path, p.html]),
+    ...readdirSync(join(ROOT, 'assets/js')).map((f) => [f, readFileSync(join(ROOT, 'assets/js', f), 'utf8')])];
+  for (const [name, text] of sources) assert.equal(text.match(removed)?.[0], undefined, name);
+  assert.deepEqual(readdirSync(join(ROOT, 'assets/fonts')).filter((f) => /anton|inter|anonymous/i.test(f)), [], 'arquivos de fontes removidas');
+  const urls = all(/url\(["']?([^"')]+)["']?\)/g, css).filter((u) => !/^(data:|#)/.test(u));
+  assert.ok(urls.some((u) => u.includes('archivo-var.woff2')), 'Archivo não está no CSS');
+  for (const url of urls) assert.ok(existsSync(url.startsWith('/') ? join(ROOT, url) : join(ROOT, 'assets/css', url)), `recurso do CSS inexistente: ${url}`);
 });

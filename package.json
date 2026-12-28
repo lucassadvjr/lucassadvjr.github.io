@@ -7,7 +7,7 @@
     "build": "node scripts/build.mjs",
     "test": "node --test tests/site.test.mjs",
     "test:browser": "node --test tests/browser.test.mjs",
-    "serve": "python3 -m http.server 8000"
+    "serve": "node tests/serve.mjs"
   },
   "engines": { "node": ">=20" }
 }

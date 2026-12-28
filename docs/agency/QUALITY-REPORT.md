@@ -1,5 +1,7 @@
 # Relatório de qualidade
 
+> Relatório da v2. O `tools/build_fonts.py` citado abaixo foi removido na v3, que usa a Archivo variável em WOFF2.
+
 ## Testes automatizados (05/12/2026)
 
 | Suíte | Resultado | O que cobre |

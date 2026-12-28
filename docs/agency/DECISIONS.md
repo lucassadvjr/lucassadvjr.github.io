@@ -20,3 +20,13 @@
 | D16 | 05/12/2026 | WebGL e animações escritos à mão, sem GSAP/Three.js/Lenis | Sem acesso ao npm; shader de ~40 linhas é mais leve que as bibliotecas | Sim |
 | D17 | 05/12/2026 | Galeria horizontal fixada só quando os painéis cabem na altura da tela (a partir de 1200 px de largura) | Evitar conteúdo cortado em notebooks pequenos | Sim |
 | D18 | 05/12/2026 | Pré-carregador de 0,65 s só na primeira visita da sessão | Impacto de entrada sem prejudicar o LCP em visitas seguintes | Sim |
+| D19 | 28/12/2026 | Nova direção v3 "Líquido" (branch `rebrand-v3-liquido`) | Pedido do Lucas, a partir de duas imagens de referência: página branca, palavra gigante em preto e um líquido preto que revela as letras como balões | v2 preservada em `rebrand-v2-live-ledger` |
+| D20 | 28/12/2026 | Usar da referência só a ideia, com nome, letras, textos e imagens próprios | O trabalho de origem é de um estúdio de Paris; copiar seria apropriação | — |
+| D21 | 28/12/2026 | Balões pré-renderizados em WebP, em dois recortes (uma linha e LU/CAS), dois materiais e dois tamanhos | Aparência fotorrealista sem carregar motor 3D nem modelo na página | Sim; `tools/build_balloons.mjs` |
+| D22 | 28/12/2026 | Geometria única da palavra em `src/wordmark.mjs`, usada pelo SVG, pelos balões, pelo canvas e pelas imagens Open Graph | Letra plana e balão precisam coincidir ao pixel | Sim |
+| D23 | 28/12/2026 | As letras pretas são SVG no DOM; o canvas só desenha a mancha e é transparente fora dela | Sem JavaScript, sem WebGL ou com movimento reduzido, a composição parada continua completa | Sim |
+| D24 | 28/12/2026 | Archivo variável em WOFF2 como única família; saem Anton, Inter e Anonymous Pro | Um arquivo cobre texto e título; as letras da palavra são da mesma família | Sim |
+| D25 | 28/12/2026 | Saem pré-carregador, cursor customizado, faixa rolante, galeria horizontal, rótulos em caixa-alta e numeração decorativa | A pesquisa de referências mostrou sites fortes sem esses recursos; o hero concentra o movimento. Substitui D17 e D18 | Sim |
+| D26 | 28/12/2026 | Projetos em blocos com evidência grande (memória de cálculo, fluxo de arquitetura ou captura real) | O trabalho deve ocupar mais espaço que a descrição dele | Sim |
+| D27 | 28/12/2026 | Botões visíveis para pausar o líquido e trocar o material | Movimento contínuo precisa de controle (WCAG 2.2.2) | — |
+| D28 | 28/12/2026 | Testes de navegador também no Windows, com o Edge instalado, e Playwright indicado por `PLAYWRIGHT_PATH` | O repositório segue sem dependências; o ambiente atual é Windows | Sim |

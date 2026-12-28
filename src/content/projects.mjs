@@ -6,7 +6,6 @@ export const projects = [
     slug: 'revisor-nfe',
     caseStudy: true,
     repo: 'https://github.com/lucassadvjr/revisorNFe',
-    year: '2026',
     stack: ['Python 3.11+', 'SQLite', 'HTTP local', 'JavaScript', 'Gemini / Ollama', 'pytest', 'GitHub Actions'],
     languages: ['Python', 'JavaScript'],
     pt: {
@@ -18,7 +17,6 @@ export const projects = [
         ['O que construí', 'Um motor de regras em Python com painel local, histórico em SQLite, memória de cálculo e parecer por IA restrito aos pontos interpretativos.'],
         ['Como verifico', '244 testes automatizados aprovados, gabaritos de regressão e integração contínua em Linux e Windows.'],
       ],
-      status: 'Em desenvolvimento ativo',
       title: 'Revisor de NF-e: um conferente fiscal que mostra a conta',
       description: 'Estudo de caso do Revisor de NF-e: motor de regras fiscais em Python, memória de cálculo rastreável, IA restrita a pontos interpretativos e 244 testes.',
       intro: 'Quem recebe uma nota fiscal precisa saber se os códigos, as bases e os impostos fazem sentido antes de lançá-la. Conheço esse trabalho do lado de quem emite: fui faturista e conferia documentos fiscais eletrônicos todos os dias. O Revisor de NF-e é a ferramenta que eu gostaria de ter tido: confere o que é aritmética, aponta o que precisa de julgamento e mostra a conta de tudo.',
@@ -88,7 +86,6 @@ export const projects = [
         ['What I built', 'A Python rules engine with a local dashboard, SQLite history, a calculation log and an AI opinion limited to interpretive points.'],
         ['How I verify it', '244 passing automated tests, golden regression files and continuous integration on Linux and Windows.'],
       ],
-      status: 'Actively developed',
       title: 'NF-e Reviewer: a tax checker that shows its math',
       description: 'Case study of the NF-e Reviewer: a Python tax rules engine with a traceable calculation log, AI limited to interpretive points and 244 tests.',
       intro: 'Whoever receives a tax invoice in Brazil needs to know whether the codes, bases and taxes make sense before booking it. I know this work from the issuing side: as a billing clerk I checked electronic tax documents every day. The NF-e Reviewer is the tool I wish I had: it checks the arithmetic, flags what needs judgement and shows the math for everything.',
@@ -155,7 +152,6 @@ export const projects = [
     caseStudy: true,
     repo: 'https://github.com/Atomo87/Space-Apps-Hackathon',
     url: 'https://geosafra.softrix.com.br/',
-    year: '2026',
     stack: ['Python', 'FastAPI', 'NASA POWER', 'SRTM', 'MODIS / HLS', 'NASA Earthdata', 'pytest', 'Docker', 'Render'],
     languages: ['Python', 'PHP', 'TypeScript'],
     pt: {
@@ -167,7 +163,6 @@ export const projects = [
         ['Minha parte', 'O geo-service em Python/FastAPI: busca os dados da NASA, calcula os indicadores e roda o motor de rotação.'],
         ['Como verifico', '98 testes em pytest no serviço de dados e motor determinístico: cada nota volta a um dado e a uma regra.'],
       ],
-      status: 'Publicado',
       title: 'GeoSafra: rotação de culturas com dados da NASA',
       description: 'Estudo de caso do GeoSafra, feito em dupla no NASA Space Apps Challenge 2026: serviço Python/FastAPI com NASA POWER, SRTM e MODIS e um motor de rotação auditável.',
       intro: 'O GeoSafra nasceu no NASA Space Apps Challenge 2026, em Uberlândia, para o desafio “Virada no Campo: adaptando fazendas com dados da NASA”. Fiz o projeto em dupla com o Leandro (@Atomo87): ele construiu a aplicação web em Laravel e eu, o serviço de dados que conversa com a NASA e calcula as análises.',
@@ -236,7 +231,6 @@ export const projects = [
         ['My part', 'The Python/FastAPI geo-service: it fetches NASA data, computes the indicators and runs the rotation engine.'],
         ['How I verify it', '98 pytest tests in the data service and a deterministic engine: every score traces back to data and a rule.'],
       ],
-      status: 'Live',
       title: 'GeoSafra: crop rotation with NASA data',
       description: 'Case study of GeoSafra, built as a team of two at NASA Space Apps Challenge 2026: a Python/FastAPI service with NASA POWER, SRTM and MODIS and an auditable rotation engine.',
       intro: 'GeoSafra was built at NASA Space Apps Challenge 2026 in Uberlândia, Brazil, for a challenge on adapting farms with NASA data. I built it with Leandro (@Atomo87): he built the Laravel web app and I built the data service that talks to NASA and computes the analyses.',
@@ -301,7 +295,6 @@ export const projects = [
     slug: 'ecommerce-api',
     caseStudy: true,
     repo: 'https://github.com/lucassadvjr/ecommerce-api',
-    year: '2026',
     stack: ['Java 17', 'Spring Boot', 'RestTemplate', 'Lombok', 'JUnit 5', 'Mockito', 'Maven'],
     languages: ['Java'],
     pt: {
@@ -313,7 +306,6 @@ export const projects = [
         ['O que construí', 'Camadas de controller, service, mapper e integração, com tratamento global de erros.'],
         ['Como verifico', 'Testes unitários do service com JUnit 5 e Mockito, isolando a API externa.'],
       ],
-      status: 'Projeto de estudo concluído',
       title: 'ecommerce-api: isolar um fornecedor externo atrás de um modelo próprio',
       description: 'Estudo de caso da ecommerce-api: API REST em Java e Spring Boot com integração externa, camada de mapeamento, tratamento de erros e testes com Mockito.',
       intro: 'Um projeto de estudo com uma pergunta prática: como expor dados de um serviço de terceiros sem deixar que o formato desse serviço vaze para quem consome a minha API? A resposta foi separar bem as camadas e testar o service sem depender da rede.',
@@ -376,7 +368,6 @@ export const projects = [
         ['What I built', 'Controller, service, mapper and integration layers, with global error handling.'],
         ['How I verify it', 'Service unit tests with JUnit 5 and Mockito, isolating the external API.'],
       ],
-      status: 'Completed study project',
       title: 'ecommerce-api: hiding an external supplier behind my own model',
       description: 'Case study of ecommerce-api: a Java and Spring Boot REST API with an external integration, a mapping layer, error handling and Mockito tests.',
       intro: 'A study project with a practical question: how do I expose data from a third-party service without letting its format leak into the clients of my API? The answer was clean layering and service tests that don’t need the network.',
@@ -434,7 +425,6 @@ export const projects = [
   {
     slug: 'erp-lsdev',
     caseStudy: false,
-    year: '',
     stack: ['Java', 'JavaFX', 'Spring Boot'],
     images: [
       ['erp-dashboard', 1600, 859],
@@ -456,7 +446,6 @@ export const projects = [
     slug: 'lookfashion',
     caseStudy: false,
     repo: 'https://github.com/lucassadvjr/lookfashionapp',
-    year: '',
     stack: ['Python', 'Django', 'SQLite'],
     images: [['lookfashion-home', 1600, 764]],
     pt: {
@@ -498,6 +487,4 @@ export const lab = [
     pt: 'CRUD de usuários com busca por e-mail, para praticar persistência com JPA.',
     en: 'User CRUD with lookup by email, to practice persistence with JPA.',
   },
-
-
 ];

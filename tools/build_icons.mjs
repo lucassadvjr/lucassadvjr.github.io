@@ -1,29 +1,74 @@
-// Gera favicon.ico, apple-touch-icon.png e as imagens Open Graph (pt/en) a partir de SVG.
-// Uso: node tools/build_icons.mjs  (requer sharp e as fontes Bitter/Fira instaladas no sistema)
+// Gera favicon.ico, apple-touch-icon.png e as imagens Open Graph (pt/en) na identidade v3.
+// Uso: BALLOON_TOOLS=<pasta que contém node_modules com sharp e fontkit> node tools/build_icons.mjs [icons|og]
+// As imagens Open Graph dependem de assets/img/balloon/wide-foil-l.webp (tools/build_balloons.mjs).
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
-const require = createRequire(import.meta.url);
-let sharp;
-try { sharp = require('sharp'); } catch { sharp = require('/opt/npm-tools/node_modules/sharp'); }
+import { join, dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { wordmark } from '../src/wordmark.mjs';
 
-const icon = readFileSync('favicon.svg');
-const png32 = await sharp(icon, { density: 300 }).resize(32, 32).png().toBuffer();
-const header = Buffer.alloc(22);
-header.writeUInt16LE(0, 0); header.writeUInt16LE(1, 2); header.writeUInt16LE(1, 4);
-header.writeUInt8(32, 6); header.writeUInt8(32, 7); header.writeUInt8(0, 8); header.writeUInt8(0, 9);
-header.writeUInt16LE(1, 10); header.writeUInt16LE(32, 12); header.writeUInt32LE(png32.length, 14); header.writeUInt32LE(22, 18);
-writeFileSync('favicon.ico', Buffer.concat([header, png32]));
-await sharp(icon, { density: 600 }).resize(180, 180).flatten({ background: '#05070d' }).png().toFile('apple-touch-icon.png');
+process.chdir(join(dirname(fileURLToPath(import.meta.url)), '..'));
+async function load(name) {
+  for (const dir of [process.env.BALLOON_TOOLS, '/opt/npm-tools', '.'].filter(Boolean)) {
+    let file;
+    try { file = createRequire(join(resolve(dir), 'x.js')).resolve(name); } catch { continue; }
+    return import(pathToFileURL(file).href); // import() serve para pacotes CommonJS e ES
+  }
+  throw new Error(`${name} não encontrado; indique BALLOON_TOOLS`);
+}
+const sharp = (await load('sharp')).default;
+const only = process.argv[2];
 
-const digits = () => { let out = ''; let seed = 7; for (let y = 40; y < 630; y += 26) for (let x = 20; x < 1200; x += 22) { seed = (seed * 9301 + 49297) % 233280; const r = seed / 233280; if (r < 0.42) continue; const check = x > 760 && x < 1120 && y > 360 && y < 560 && r > 0.6; out += `<text x="${x}" y="${y}" font-family="Anonymous Pro" font-size="17" fill="${check ? '#6e84ff' : '#edece6'}" fill-opacity="${check ? 0.95 : (r - 0.42) * 0.35}">${check ? '✓' : '0123456789%=+$'[Math.floor(r * 140) % 14]}</text>`; } return out; };
-const og = (lines, sub) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <rect width="1200" height="630" fill="#05070d"/>${digits()}
-  <rect x="0" y="380" width="1200" height="250" fill="url(#f)"/><defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070d" stop-opacity="0"/><stop offset="1" stop-color="#05070d"/></linearGradient></defs>
-  <g fill="none" stroke="#ffffff" stroke-width="5"><rect x="64" y="56" width="52" height="52" rx="4"/><path d="M79 70V97H92L106 78" stroke-width="7" stroke-linecap="square"/></g>
-  <text x="134" y="94" font-family="Inter" font-weight="600" font-size="28" fill="#edece6">Lucas Souza</text>
-  <text font-family="Anton" font-size="116" fill="#edece6"><tspan x="60" y="300">${lines[0]}</tspan><tspan x="60" y="430" fill="#6e84ff">${lines[1]}</tspan></text>
-  <text x="64" y="540" font-family="Anonymous Pro" font-size="28" fill="#a3a8b4">${sub}</text>
-</svg>`;
-await sharp(Buffer.from(og(['SOFTWARE QUE MOSTRA', 'A PRÓPRIA CONTA.'], 'Desenvolvedor back-end — Java, Spring Boot, Python'))).png().toFile('assets/img/og-pt.png');
-await sharp(Buffer.from(og(['SOFTWARE THAT', 'SHOWS ITS WORK.'], 'Back-end developer — Java, Spring Boot, Python'))).png().toFile('assets/img/og-en.png');
-console.log('icons and og images written');
+async function icons() {
+  const icon = readFileSync('favicon.svg');
+  const png32 = await sharp(icon, { density: 300 }).resize(32, 32).png().toBuffer();
+  const header = Buffer.alloc(22);
+  header.writeUInt16LE(0, 0); header.writeUInt16LE(1, 2); header.writeUInt16LE(1, 4);
+  header.writeUInt8(32, 6); header.writeUInt8(32, 7); header.writeUInt8(0, 8); header.writeUInt8(0, 9);
+  header.writeUInt16LE(1, 10); header.writeUInt16LE(32, 12); header.writeUInt32LE(png32.length, 14); header.writeUInt32LE(22, 18);
+  writeFileSync('favicon.ico', Buffer.concat([header, png32]));
+  // O iOS arredonda o ícone: fundo branco inteiro, com a mancha afastada das bordas.
+  const mark = await sharp(icon, { density: 600 }).resize(148, 148).png().toBuffer();
+  await sharp({ create: { width: 180, height: 180, channels: 3, background: '#ffffff' } })
+    .composite([{ input: mark, left: 16, top: 16 }]).png().toFile('apple-touch-icon.png');
+}
+
+const W = 1200; const H = 630;
+const S = 2; // desenha no dobro e reduz: bordas limpas
+const WORD = { x: 24, width: 1152, y: 150 };
+const scale = WORD.width / wordmark.wide.viewBox[2];
+
+const fontkit = only === 'icons' ? null : await load('fontkit');
+/** Texto em curvas, a partir da própria Archivo do site: não depende de fonte instalada. */
+function textPath(text, size, x, y, axes) {
+  const font = fontkit.openSync('assets/fonts/archivo-var.woff2').getVariation(axes);
+  const k = size / font.unitsPerEm;
+  const run = font.layout(text);
+  let pen = 0; let out = '';
+  run.glyphs.forEach((glyph, i) => {
+    out += `<path transform="translate(${x + pen * k} ${y}) scale(${k} ${-k})" d="${glyph.path.toSVG()}"/>`;
+    pen += run.positions[i].xAdvance;
+  });
+  return out;
+}
+
+async function og(file, role) {
+  const svg = (body) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W * S}" height="${H * S}" viewBox="0 0 ${W} ${H}">${body}</svg>`);
+  const letters = wordmark.wide.letters.map((l) => `<path d="${l.d}"/>`).join('');
+  const flat = svg(`<rect width="${W}" height="${H}" fill="#ffffff"/><g fill="#0a0a0a"><g transform="translate(${WORD.x} ${WORD.y}) scale(${scale})">${letters}</g>${textPath(role, 34, WORD.x + 60 * scale, 570, { wght: 500, wdth: 100 })}</g>`);
+  // Mancha: círculos fundidos por desfoque e limiar, como o líquido do hero.
+  const drops = [[560, 250, 150], [690, 300, 165], [800, 215, 105], [455, 330, 82], [905, 330, 74], [800, 478, 24], [440, 462, 19], [640, 425, 70]];
+  const blob = svg(`<filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="20"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 40 -19"/></filter><g filter="url(#g)">${drops.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`);
+  const balloon = await sharp('assets/img/balloon/wide-foil-l.webp').resize({ width: WORD.width * S }).png().toBuffer();
+  const inside = await sharp({ create: { width: W * S, height: H * S, channels: 4, background: '#000000' } })
+    .composite([{ input: balloon, left: WORD.x * S, top: WORD.y * S }, { input: await sharp(blob).png().toBuffer(), blend: 'dest-in' }]).png().toBuffer();
+  const full = await sharp(flat).composite([{ input: inside }]).png().toBuffer();
+  await sharp(full).resize(W, H).flatten({ background: '#ffffff' }).png({ compressionLevel: 9 }).toFile(file);
+}
+
+if (only !== 'og') await icons();
+if (only !== 'icons') {
+  await og('assets/img/og-pt.png', 'Lucas Souza, desenvolvedor back-end. Java, Spring Boot e Python.');
+  await og('assets/img/og-en.png', 'Lucas Souza, back-end developer. Java, Spring Boot and Python.');
+}
+console.log('ícones e imagens Open Graph gerados');

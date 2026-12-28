@@ -1,5 +1,26 @@
 # Direção criativa
 
+> **Em vigor: v3 "Líquido"** (28/12/2026), descrita logo abaixo. A v1 e a v2 ficam registradas em seguida como histórico.
+
+## v3 — "Líquido"
+
+**Origem**: pedido do Lucas, a partir de duas imagens de referência de um estúdio de Paris. Usamos a ideia (palavra gigante, mancha líquida, letras infláveis), nunca o nome, os textos ou as imagens do estúdio.
+
+- **Assinatura**: página branca, LUCAS em preto chapado na largura da tela. Um líquido preto de borda dura segue o cursor; dentro dele, as mesmas letras aparecem como balões, em foil azul-violeta ou vinil branco.
+- **Cor**: branco, preto e cinza. O azul-violeta do foil é o único acento.
+- **Tipografia**: só Archivo variável. A palavra usa a Archivo Black, da mesma família.
+- **Movimento**: concentrado no hero, com botão de pausa. Abaixo dele, só respostas curtas a passar o mouse e ao foco. Nada espera a rolagem para aparecer.
+- **Projetos**: um por bloco, texto curto ao lado de uma evidência grande: memória de cálculo, fluxo de arquitetura ou captura real.
+- **Fechamento**: contato em fundo preto que começa em tinta escorrendo, e-mail de margem a margem e links em quatro colunas. Sem a palavra em balão, a pedido do Lucas: ela fica só no hero.
+
+**O que a pesquisa mudou**: estudamos os sites de Vercel, Stripe, Paco Coursey, Emil Kowalski, Teenage Engineering e Rauno. Deles vieram o título de seção como frase (primeira oração em preto, continuação em cinza, no mesmo corpo), o estudo de caso em coluna única, a evidência maior que o texto e a contenção do movimento fora do hero. Também decidimos evitar rótulos em caixa-alta sobre títulos, numeração decorativa, setas em todo link, gradientes, cursor customizado, pré-carregador, faixa rolante e galeria horizontal.
+
+**O que fica das versões anteriores**: o conteúdo verificado, a versão em inglês e o monograma "L" que termina em sinal de conferido, redesenhado como balão dentro da mancha.
+
+---
+
+# Histórico: v1 e v2
+
 Três conceitos foram desenvolvidos e comparados. O escolhido foi **A. Memória de cálculo**.
 
 ## A. Memória de cálculo (escolhido)

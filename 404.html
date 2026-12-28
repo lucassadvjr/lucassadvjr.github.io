@@ -9,8 +9,8 @@
 <link rel="alternate" hreflang="pt-BR" href="https://lucassadvjr.github.io/">
 <link rel="alternate" hreflang="en" href="https://lucassadvjr.github.io/en/">
 <link rel="alternate" hreflang="x-default" href="https://lucassadvjr.github.io/">
-<meta name="theme-color" content="#05070d">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <meta name="author" content="Lucas Souza de Andrade">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lucas Souza">
@@ -25,25 +25,16 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/anton-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('ls-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('first-visit');sessionStorage.setItem('ls-seen','1')}}catch(e){}})(document.documentElement)</script>
-<script src="/assets/js/site.js" defer></script>
-
+<script type="module" src="/assets/js/site.js"></script>
 </head>
-<body class="page-404">
+<body id="topo" class="page-404">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<div class="loader" aria-hidden="true"><span class="loader-label">Conferindo</span><span class="loader-count">000</span><span class="loader-bar"></span></div>
-<div class="wipe" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
 <header class="masthead">
-  <a class="brand" href="/" aria-label="Lucas Souza, página inicial"><svg class="mark-svg" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
-  <nav class="nav" aria-label="Principal">
-    <ul>
-      <li><a href="/#casos">Projetos</a></li><li><a href="/#metodo">Como trabalho</a></li><li><a href="/#trajetoria">Trajetória</a></li><li><a href="/#contato">Contato</a></li>
-    </ul>
-  </nav>
+  <a class="brand" href="/" aria-label="Lucas Souza, página inicial">Lucas Souza</a>
+  <nav class="nav" aria-label="Principal"><ul><li><a href="/#casos">Projetos</a></li><li><a href="/#metodo">Como trabalho</a></li><li><a href="/#trajetoria">Trajetória</a></li></ul></nav>
+  <a class="masthead-contact" href="/#contato">Contato</a>
   <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
 </header>
 <main id="conteudo">
@@ -51,15 +42,43 @@
 <section class="notfound" aria-labelledby="nf-title">
   <p class="notfound-code" aria-hidden="true">404</p>
   <h1 id="nf-title">Esta página não existe</h1>
-  <p>O endereço pode ter mudado na reformulação do portfólio. Os projetos continuam na página inicial. <a href="/">Voltar para a página inicial</a>.</p>
-  <p lang="en">The address may have changed when the portfolio was rebuilt. All projects are on the home page. <a href="/en/">Back to the home page</a>.</p>
+  <div class="notfound-body">
+    <p>O endereço pode ter mudado na reformulação do portfólio. Os projetos continuam na página inicial. <a href="/">Voltar para a página inicial</a>.</p>
+    <p lang="en">The address may have changed when the portfolio was rebuilt. All projects are on the home page. <a href="/en/">Back to the home page</a>.</p>
+  </div>
 </section>
 </main>
 <footer class="colophon">
-  <a class="brand" href="/"><svg class="mark-svg" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5V22.5H15.5L24.5 9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Lucas Souza</span></a>
-  <p>Site estático feito à mão, sem rastreadores. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener" >Ver o código deste site<span class="ext" aria-hidden="true">↗</span></a></p>
-  <p class="clock"><span>Horário em Uberlândia</span> <time data-clock>--:--</time></p>
-  <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
+  <svg class="ink-edge" viewBox="0 0 1440 150" preserveAspectRatio="xMinYMax slice" aria-hidden="true" focusable="false"><path d="M0 151V120C70 110 122 130 196 126C258 122 270 88 260 60C250 30 272 8 302 9C334 10 348 40 337 68C327 96 352 118 412 122C520 129 640 104 760 111C850 116 936 136 992 114C1042 94 1034 64 1062 45C1094 24 1138 36 1141 68C1144 98 1180 115 1242 117C1320 119 1382 100 1440 101V151Z"/><path d="M388 20C398 14 409 18 408 29C407 42 391 56 382 50C374 45 379 26 388 20ZM1178 24C1188 16 1202 20 1201 33C1200 49 1180 66 1170 59C1161 52 1167 33 1178 24ZM1224 6C1229 3 1235 5 1235 11C1234 18 1226 24 1222 21C1218 18 1219 9 1224 6Z"/></svg>
+  <div class="colophon-grid">
+    <nav aria-label="Rodapé">
+      <h2>Página inicial</h2>
+      <ul><li><a href="/#casos">Projetos</a></li><li><a href="/#metodo">Como trabalho</a></li><li><a href="/#trajetoria">Trajetória</a></li><li><a href="/#contato">Contato</a></li></ul>
+    </nav>
+    <div>
+      <h2>Estudos de caso</h2>
+      <ul><li><a href="/projetos/revisor-nfe/">Revisor de NF-e</a></li><li><a href="/projetos/geosafra/">GeoSafra</a></li><li><a href="/projetos/ecommerce-api/">ecommerce-api</a></li></ul>
+    </div>
+    <div>
+      <h2>Fale comigo</h2>
+      <ul>
+        <li><a href="mailto:lucassa211196@gmail.com">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/lucasouzandrade/" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/lucassadvjr" rel="noopener">GitHub</a></li>
+        <li><a href="https://wa.me/5564993323728" rel="noopener" aria-label="WhatsApp: +55 64 99332-3728">WhatsApp</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Uberlândia, Brasil</h2>
+      <p class="clock" hidden>Agora são <time data-clock></time></p>
+      <p><a href="/en/" hreflang="en" lang="en">English</a></p>
+    </div>
+  </div>
+  <div class="colophon-end">
+    <p>© <span data-year>2026</span> Lucas Souza de Andrade</p>
+    <p>Site estático feito à mão, sem rastreadores. <a href="https://github.com/lucassadvjr/lucassadvjr.github.io" rel="noopener">Ver o código deste site</a></p>
+    <p><a href="#topo">Voltar ao topo</a></p>
+  </div>
 </footer>
 </body>
 </html>
