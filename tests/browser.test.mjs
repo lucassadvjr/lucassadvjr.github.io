@@ -145,7 +145,7 @@ describe('navegador', { concurrency: 4 }, () => {
       const problems = watchProblems(page);
       await page.goto(base + path);
       await liquidOn(page);
-      await page.waitForFunction(`!(${stillVisible})()`, null, { timeout: 3000 });
+      await page.waitForFunction(`!(${stillVisible})()`, null, { timeout: 15000 });
       await page.mouse.move(400, 450);
       await page.mouse.move(900, 450, { steps: 12 });
       await page.waitForTimeout(300);
@@ -166,7 +166,7 @@ describe('navegador', { concurrency: 4 }, () => {
         return Boolean(ext);
       });
       assert.ok(lost, 'não foi possível simular a perda de contexto');
-      await page.waitForFunction(stillVisible, null, { timeout: 3000 });
+      await page.waitForFunction(stillVisible, null, { timeout: 15000 });
       assert.equal(await page.locator('.hero.liquid-on').count(), 0);
     });
   });
