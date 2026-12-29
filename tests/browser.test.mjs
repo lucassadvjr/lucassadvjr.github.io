@@ -1,20 +1,11 @@
 // Testes no navegador (Chromium ou Edge via Playwright). Executar: npm run test:browser
-// Requer o pacote playwright, fora do repositório: PLAYWRIGHT_PATH aponta para a pasta dele
-// (…/node_modules/playwright). Navegador: CHROME_PATH, o Chrome do Linux ou o Edge do Windows.
-// Sem o pacote, os testes são ignorados.
+// Requer npm install uma vez (playwright é dependência só de desenvolvimento).
+// Navegador: CHROME_PATH, o Chrome do Linux ou o Edge do Windows.
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { createRequire } from 'node:module';
+import { chromium } from 'playwright';
 import { serve } from './serve.mjs';
-
-const require = createRequire(import.meta.url);
-let chromium;
-for (const id of [process.env.PLAYWRIGHT_PATH, 'playwright', '/opt/npm-tools/node_modules/playwright'].filter(Boolean)) {
-  try { ({ chromium } = require(id)); break; } catch { /* tenta o próximo */ }
-}
-// Caminho informado e quebrado é erro de configuração, não motivo para ignorar tudo em silêncio.
-if (process.env.PLAYWRIGHT_PATH && !chromium) throw new Error(`playwright não encontrado em PLAYWRIGHT_PATH=${process.env.PLAYWRIGHT_PATH}`);
 
 const PAGES = ['/', '/en/', '/projetos/revisor-nfe/', '/projetos/geosafra/', '/projetos/ecommerce-api/', '/en/projects/revisor-nfe/', '/en/projects/geosafra/', '/en/projects/ecommerce-api/', '/404.html'];
 const HOMES = ['/', '/en/'];
@@ -22,7 +13,6 @@ const LINUX_CHROME = '/usr/bin/google-chrome';
 
 let server; let base; let browser;
 before(async () => {
-  if (!chromium) return;
   server = await serve();
   base = `http://localhost:${server.address().port}`;
   const executablePath = process.env.CHROME_PATH || (existsSync(LINUX_CHROME) ? LINUX_CHROME : undefined);
@@ -75,7 +65,7 @@ const hiddenTexts = () => {
   return out;
 };
 
-describe('navegador', { skip: !chromium && 'playwright indisponível', concurrency: 4 }, () => {
+describe('navegador', { concurrency: 4 }, () => {
   test('páginas carregam sem erros de console nem requisições externas', async () => {
     await each(PAGES, 3, (path) => withPage({}, async (page) => {
       const problems = watchProblems(page);
@@ -264,7 +254,7 @@ describe('navegador', { skip: !chromium && 'playwright indisponível', concurren
 });
 
 // Fora do bloco paralelo: a medição não disputa CPU com as outras páginas.
-test('estabilidade visual e LCP medidos localmente', { skip: !chromium && 'playwright indisponível' }, async () => {
+test('estabilidade visual e LCP medidos localmente', async () => {
   await withPage({ viewport: { width: 390, height: 844 } }, async (page) => {
     await page.goto(base + '/', { waitUntil: 'networkidle' });
     await page.waitForTimeout(3500);

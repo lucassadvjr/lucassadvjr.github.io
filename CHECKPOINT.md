@@ -17,7 +17,7 @@ A v3 nasceu de um pedido do Lucas com duas imagens de referência. Direção em 
 ```bash
 git checkout rebrand-v3-liquido
 npm run build && npm test
-npm run test:browser   # requer PLAYWRIGHT_PATH; ver README
+npm run test:browser   # requer npm install uma vez
 npm run serve          # http://localhost:8000
 ```
 

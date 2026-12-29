@@ -1,0 +1,40 @@
+name: Testes
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  estaticos:
+    name: Páginas geradas, links, SEO e contraste
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # Sem npm ci: o build e estes testes não têm dependências, e o fluxo prova isso.
+      - run: npm test
+
+  navegador:
+    name: Navegador
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Usa o Chrome que já vem na máquina do GitHub.
+      - run: npm run test:browser

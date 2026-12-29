@@ -15,11 +15,7 @@ npm run test:browser   # Playwright: console, transbordamento, teclado, líquido
 npm run serve          # http://localhost:8000
 ```
 
-Requer Node 20 ou superior. O teste de navegador usa o Edge no Windows ou o Chrome no Linux (`CHROME_PATH` indica outro) e o pacote `playwright`, instalado fora do repositório. Sem o pacote, é ignorado.
-
-```powershell
-$env:PLAYWRIGHT_PATH = "C:\ferramentas\node_modules\playwright"; npm run test:browser
-```
+Requer Node 20 ou superior. Só o teste de navegador precisa instalar algo, uma vez: `npm install` traz o Playwright, que usa o Edge no Windows ou o Chrome no Linux (`CHROME_PATH` indica outro). O GitHub Actions roda as duas suítes a cada envio.
 
 Para refazer balões, ícones e imagens Open Graph, `BALLOON_TOOLS` indica a pasta que contém `node_modules` com `sharp`, `fontkit` e `playwright`:
 

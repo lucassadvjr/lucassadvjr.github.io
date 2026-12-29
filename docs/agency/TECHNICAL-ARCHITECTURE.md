@@ -61,7 +61,8 @@ Os HTML gerados ficam na raiz e são versionados, porque o GitHub Pages serve o 
 ## Testes
 
 - `npm test`: HTML gerado, SEO, links, contraste, palavra em SVG, balões e fontes.
-- `npm run test:browser`: Playwright no Edge (Windows), no Chrome (Linux) ou no navegador de `CHROME_PATH`. O pacote fica fora do repositório e é indicado por `PLAYWRIGHT_PATH`. Sem o pacote, os testes são ignorados.
+- `npm run test:browser`: Playwright no Edge (Windows), no Chrome (Linux) ou no navegador de `CHROME_PATH`. O pacote é dependência só de desenvolvimento (`npm install`); sem ele, o teste falha em vez de ser ignorado.
+- GitHub Actions (`.github/workflows/testes.yml`): roda as duas suítes a cada envio.
 
 ## Publicação
 

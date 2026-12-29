@@ -9,5 +9,10 @@
     "test:browser": "node --test tests/browser.test.mjs",
     "serve": "node tests/serve.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
 }

@@ -30,3 +30,4 @@
 | D26 | 28/12/2026 | Projetos em blocos com evidência grande (memória de cálculo, fluxo de arquitetura ou captura real) | O trabalho deve ocupar mais espaço que a descrição dele | Sim |
 | D27 | 28/12/2026 | Botões visíveis para pausar o líquido e trocar o material | Movimento contínuo precisa de controle (WCAG 2.2.2) | — |
 | D28 | 28/12/2026 | Testes de navegador também no Windows, com o Edge instalado, e Playwright indicado por `PLAYWRIGHT_PATH` | O repositório segue sem dependências; o ambiente atual é Windows | Sim |
+| D29 | 28/12/2026 | Playwright como dependência de desenvolvimento e testes no GitHub Actions a cada envio (substitui a parte do `PLAYWRIGHT_PATH` em D28) | Sem o pacote, os testes de navegador eram ignorados em silêncio; o site publicado e o build seguem sem dependências | Sim |
