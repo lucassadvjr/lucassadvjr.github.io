@@ -11,7 +11,7 @@
 - **Tipografia**: só Archivo variável. A palavra usa a Archivo Black, da mesma família.
 - **Movimento**: concentrado no hero, com botão de pausa. Abaixo dele, só respostas curtas a passar o mouse e ao foco. Nada espera a rolagem para aparecer.
 - **Projetos**: um por bloco, texto curto ao lado de uma evidência grande: memória de cálculo, fluxo de arquitetura ou captura real.
-- **Fechamento**: contato em fundo preto que começa em tinta escorrendo, e-mail de margem a margem e links em quatro colunas. Sem a palavra em balão, a pedido do Lucas: ela fica só no hero.
+- **Fechamento**: contato em fundo preto que começa em tinta escorrendo, e-mail em tamanho médio e centralizado (pedido do Lucas) e links em quatro colunas. Sem a palavra em balão, a pedido do Lucas: ela fica só no hero.
 
 **O que a pesquisa mudou**: estudamos os sites de Vercel, Stripe, Paco Coursey, Emil Kowalski, Teenage Engineering e Rauno. Deles vieram o título de seção como frase (primeira oração em preto, continuação em cinza, no mesmo corpo), o estudo de caso em coluna única, a evidência maior que o texto e a contenção do movimento fora do hero. Também decidimos evitar rótulos em caixa-alta sobre títulos, numeração decorativa, setas em todo link, gradientes, cursor customizado, pré-carregador, faixa rolante e galeria horizontal.
 

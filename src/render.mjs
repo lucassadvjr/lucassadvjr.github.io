@@ -171,6 +171,13 @@ function flow(c) {
 
 const shot = ([name, w, h], alt) => html`<figure class="shot"><img src="/assets/img/work/${name}-800.webp" srcset="/assets/img/work/${name}-800.webp 800w, /assets/img/work/${name}-1600.webp 1600w" sizes="(min-width: 1000px) 64vw, 94vw" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"></figure>`;
 
+/** Resultado de uma consulta: cada valor com a fonte, e a ausência dita com todas as letras. */
+const lookup = (l) => html`<figure class="lookup">
+  <figcaption class="pr-head"><b>${l.title}</b> <span>${l.operation}</span></figcaption>
+  <dl>${l.rows.map(([name, value, source]) => html`<div${raw(value ? '' : ' class="is-missing"')}><dt>${name}</dt><dd class="lookup-value">${value ?? l.missing}</dd><dd class="lookup-source">${source}</dd></div>`)}</dl>
+  <p class="pr-foot">${l.foot}</p>
+</figure>`;
+
 function projectBlock(p, locale) {
   const c = p[locale];
   const t = ui[locale];
@@ -178,6 +185,7 @@ function projectBlock(p, locale) {
   let evidence;
   if (p.slug === 'revisor-nfe') evidence = printout(home[locale].printout);
   else if (p.caseStudy) evidence = flow(c);
+  else if (c.lookup) evidence = lookup(c.lookup);
   else evidence = shot(p.images[0], c.alts[0]);
   return html`
 <article class="project" aria-labelledby="p-${p.slug}">
@@ -186,7 +194,7 @@ function projectBlock(p, locale) {
     <p class="project-kind">${c.kind}</p>
     <p class="project-summary">${c.summary}</p>
     ${c.fields ? html`<dl class="fields">${c.fields.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>` : ''}
-    <p class="project-stack"><span class="sr-only">${t.techLabel}: </span>${p.stack.join(', ')}</p>
+    <p class="project-stack"><span class="sr-only">${t.techLabel}: </span>${(c.stack ?? p.stack).join(', ')}</p>
     ${href || p.url || p.repo ? html`<p class="links">
       ${href ? html`<a class="pill" href="${href}">${t.caseCta}<span class="sr-only">: ${c.name}</span></a>` : ''}
       ${p.url ? external(p.url, t.live, c.name) : ''}

@@ -15,7 +15,7 @@
 ## Ordem da home e por quê
 
 1. **Hero**: quem é, o que faz, de onde vem o diferencial, o que procura, duas ações (estudo de caso, e-mail). A memória de cálculo mostra o tipo de trabalho antes de qualquer explicação.
-2. **Projetos**: o Revisor primeiro (mais recente e mais forte), depois a ecommerce-api (mostra Java/Spring, o foco das vagas), depois ERP LSDEV e LookFashion com capturas reais.
+2. **Projetos**: o Revisor primeiro (mais recente e mais forte), depois a ecommerce-api (mostra Java/Spring, o foco das vagas), depois Sabiá, Balcão e Auditor Fiscal (repositórios privados, sem link para o código), ERP LSDEV e LookFashion com capturas reais.
 3. **Como trabalho**: quatro princípios, cada um com evidência.
 4. **Onde consigo ajudar**: competências por problema, com o projeto onde aparecem. Substitui listas de tecnologias.
 5. **Trajetória**: sequência real (faturista → graduação → suporte) com foto.

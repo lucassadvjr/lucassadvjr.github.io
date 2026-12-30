@@ -119,7 +119,7 @@ export const home = {
     },
     work: {
       title: 'Projetos',
-      intro: 'Poucos projetos, contados com o problema, as decisões e os limites. O primeiro é o mais recente e o mais completo.',
+      intro: 'Poucos projetos, contados com o problema, as decisões e os limites. O primeiro é o mais completo.',
     },
     method: {
       title: 'Como trabalho',
@@ -195,7 +195,7 @@ export const home = {
     },
     work: {
       title: 'Work',
-      intro: 'A few projects, told with the problem, the decisions and the limits. The first one is the most recent and the most complete.',
+      intro: 'A few projects, told with the problem, the decisions and the limits. The first one is the most complete.',
     },
     method: {
       title: 'How I work',

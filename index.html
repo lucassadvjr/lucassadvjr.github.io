@@ -74,7 +74,7 @@
 </section>
 
 <section class="section" id="casos" aria-labelledby="casos-title">
-  <div class="section-head"><h2 id="casos-title">Projetos.</h2> <p>Poucos projetos, contados com o problema, as decisões e os limites. O primeiro é o mais recente e o mais completo.</p></div>
+  <div class="section-head"><h2 id="casos-title">Projetos.</h2> <p>Poucos projetos, contados com o problema, as decisões e os limites. O primeiro é o mais completo.</p></div>
   <div class="projects">
 <article class="project" aria-labelledby="p-revisor-nfe">
   <div class="project-copy">
@@ -132,6 +132,47 @@
     </p>
   </div>
   <div class="project-evidence"><ol class="flow flow-layers" aria-label="Arquitetura em camadas"><li><b>ProductController</b> <span>Recebe a requisição HTTP e devolve o modelo interno.</span></li><li><b>ProductService</b> <span>Regras de negócio, proteção contra resposta vazia e tradução de erros.</span></li><li><b>ProductClient</b> <span>Única classe que conhece a URL e o formato do fornecedor.</span></li><li><b>ProductMapper</b> <span>Converte o DTO externo no ProductResponse da API.</span></li><li><b>GlobalExceptionHandler</b> <span>Converte exceções de domínio em respostas HTTP consistentes.</span></li></ol></div>
+</article>
+<article class="project" aria-labelledby="p-sabia">
+  <div class="project-copy">
+    <h3 id="p-sabia">Sabiá</h3>
+    <p class="project-kind">Informação pública em linguagem simples</p>
+    <p class="project-summary">Site independente que conta o que a Câmara de Uberlândia decidiu, em português simples e em voz alta. Reúne votações, leis publicadas e um glossário, sempre com link para a fonte oficial.</p>
+    
+    <p class="project-stack"><span class="sr-only">Tecnologias: </span>Python, SQLite, HTML, CSS, JavaScript, Cloudflare Pages</p>
+    <p class="links">
+      
+      <a href="https://sabiaudi.pages.dev/" rel="noopener" aria-label="Ver publicado: Sabiá">Ver publicado</a>
+      
+    </p>
+  </div>
+  <div class="project-evidence"><figure class="shot"><img src="/assets/img/work/sabia-home-800.webp" srcset="/assets/img/work/sabia-home-800.webp 800w, /assets/img/work/sabia-home-1600.webp 1600w" sizes="(min-width: 1000px) 64vw, 94vw" width="1600" height="860" alt="Página inicial do Sabiá, com o nome em letras grandes, a ilustração de um pássaro e a busca por assunto" loading="lazy" decoding="async"></figure></div>
+</article>
+<article class="project" aria-labelledby="p-balcao">
+  <div class="project-copy">
+    <h3 id="p-balcao">Balcão</h3>
+    <p class="project-kind">Gestão de loja, em desenvolvimento</p>
+    <p class="project-summary">Sistema web para o dia a dia de uma loja: vendas, estoque, compras pelo XML da nota, financeiro, caixa e relatórios, com papéis de acesso e histórico das operações. A emissão de notas fiscais é só simulada, e o sistema ainda não foi usado em uma loja real.</p>
+    
+    <p class="project-stack"><span class="sr-only">Tecnologias: </span>TypeScript, Vue, Node.js, Fastify, PostgreSQL</p>
+    
+  </div>
+  <div class="project-evidence"><figure class="shot"><img src="/assets/img/work/balcao-inicio-800.webp" srcset="/assets/img/work/balcao-inicio-800.webp 800w, /assets/img/work/balcao-inicio-1600.webp 1600w" sizes="(min-width: 1000px) 64vw, 94vw" width="1600" height="900" alt="Tela inicial do Balcão com dados de exemplo: vendas por dia, pendências e saldos" loading="lazy" decoding="async"></figure></div>
+</article>
+<article class="project" aria-labelledby="p-auditor-fiscal">
+  <div class="project-copy">
+    <h3 id="p-auditor-fiscal">Auditor Fiscal</h3>
+    <p class="project-kind">Consulta tributária com fonte</p>
+    <p class="project-summary">Programa de terminal que consulta produtos por descrição, NCM ou EAN e mostra os dados fiscais com a fonte de cada um, conforme os estados de origem e destino. Quando não há dado, ele informa a ausência em vez de estimar o tributo.</p>
+    
+    <p class="project-stack"><span class="sr-only">Tecnologias: </span>Python, SQLite, Ollama (opcional)</p>
+    
+  </div>
+  <div class="project-evidence"><figure class="lookup">
+  <figcaption class="pr-head"><b>NCM 0901.21.00, café torrado não descafeinado</b> <span>MG para SP</span></figcaption>
+  <dl><div><dt>IPI</dt><dd class="lookup-value">0%</dd><dd class="lookup-source">TIPI 2022, ADE RFB 001/2026, linha 1105</dd></div><div class="is-missing"><dt>Alíquota de ICMS</dt><dd class="lookup-value">não encontrado</dd><dd class="lookup-source">Sem fonte na base</dd></div><div class="is-missing"><dt>Situação de ST</dt><dd class="lookup-value">não encontrado</dd><dd class="lookup-source">Sem fonte na base</dd></div><div class="is-missing"><dt>FCP</dt><dd class="lookup-value">não encontrado</dd><dd class="lookup-source">Sem fonte na base</dd></div></dl>
+  <p class="pr-foot">Consulta feita em uma base só com a tabela TIPI. Sem fonte, o programa não mostra número.</p>
+</figure></div>
 </article>
 <article class="project" aria-labelledby="p-erp-lsdev">
   <div class="project-copy">

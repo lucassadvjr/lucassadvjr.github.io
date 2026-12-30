@@ -74,7 +74,7 @@
 </section>
 
 <section class="section" id="casos" aria-labelledby="casos-title">
-  <div class="section-head"><h2 id="casos-title">Work.</h2> <p>A few projects, told with the problem, the decisions and the limits. The first one is the most recent and the most complete.</p></div>
+  <div class="section-head"><h2 id="casos-title">Work.</h2> <p>A few projects, told with the problem, the decisions and the limits. The first one is the most complete.</p></div>
   <div class="projects">
 <article class="project" aria-labelledby="p-revisor-nfe">
   <div class="project-copy">
@@ -132,6 +132,47 @@
     </p>
   </div>
   <div class="project-evidence"><ol class="flow flow-layers" aria-label="Layered architecture"><li><b>ProductController</b> <span>Receives the HTTP request and returns the internal model.</span></li><li><b>ProductService</b> <span>Business rules, empty-response guard and error translation.</span></li><li><b>ProductClient</b> <span>The only class that knows the supplier’s URL and format.</span></li><li><b>ProductMapper</b> <span>Maps the external DTO to the API’s ProductResponse.</span></li><li><b>GlobalExceptionHandler</b> <span>Turns domain exceptions into consistent HTTP responses.</span></li></ol></div>
+</article>
+<article class="project" aria-labelledby="p-sabia">
+  <div class="project-copy">
+    <h3 id="p-sabia">Sabiá</h3>
+    <p class="project-kind">Public information in plain language</p>
+    <p class="project-summary">An independent site that explains what the Uberlândia City Council decided, in plain Portuguese and read aloud. It brings together votes, published laws and a glossary, always linking to the official source.</p>
+    
+    <p class="project-stack"><span class="sr-only">Technologies: </span>Python, SQLite, HTML, CSS, JavaScript, Cloudflare Pages</p>
+    <p class="links">
+      
+      <a href="https://sabiaudi.pages.dev/" rel="noopener" aria-label="See it live: Sabiá">See it live</a>
+      
+    </p>
+  </div>
+  <div class="project-evidence"><figure class="shot"><img src="/assets/img/work/sabia-home-800.webp" srcset="/assets/img/work/sabia-home-800.webp 800w, /assets/img/work/sabia-home-1600.webp 1600w" sizes="(min-width: 1000px) 64vw, 94vw" width="1600" height="860" alt="Sabiá home page, with the name in large letters, an illustration of a bird and a topic search" loading="lazy" decoding="async"></figure></div>
+</article>
+<article class="project" aria-labelledby="p-balcao">
+  <div class="project-copy">
+    <h3 id="p-balcao">Balcão</h3>
+    <p class="project-kind">Store management, in development</p>
+    <p class="project-summary">A web system for running a store day to day: sales, stock, purchases from the invoice XML, finance, cash register and reports, with access roles and an operation history. Tax invoice issuing is simulated only, and the system has not been used in a real store yet.</p>
+    
+    <p class="project-stack"><span class="sr-only">Technologies: </span>TypeScript, Vue, Node.js, Fastify, PostgreSQL</p>
+    
+  </div>
+  <div class="project-evidence"><figure class="shot"><img src="/assets/img/work/balcao-inicio-800.webp" srcset="/assets/img/work/balcao-inicio-800.webp 800w, /assets/img/work/balcao-inicio-1600.webp 1600w" sizes="(min-width: 1000px) 64vw, 94vw" width="1600" height="900" alt="Balcão home screen with sample data: daily sales, pending items and balances" loading="lazy" decoding="async"></figure></div>
+</article>
+<article class="project" aria-labelledby="p-auditor-fiscal">
+  <div class="project-copy">
+    <h3 id="p-auditor-fiscal">Auditor Fiscal</h3>
+    <p class="project-kind">Tax lookup with sources</p>
+    <p class="project-summary">A terminal program that looks up products by description, NCM code or EAN and shows the tax data with the source of each value, according to the origin and destination states. When there is no data, it says so instead of estimating the tax.</p>
+    
+    <p class="project-stack"><span class="sr-only">Technologies: </span>Python, SQLite, Ollama (optional)</p>
+    
+  </div>
+  <div class="project-evidence"><figure class="lookup">
+  <figcaption class="pr-head"><b>NCM 0901.21.00, roasted coffee, not decaffeinated</b> <span>MG to SP</span></figcaption>
+  <dl><div><dt>IPI (federal excise tax)</dt><dd class="lookup-value">0%</dd><dd class="lookup-source">TIPI 2022, ADE RFB 001/2026, row 1105</dd></div><div class="is-missing"><dt>ICMS rate (state tax)</dt><dd class="lookup-value">not found</dd><dd class="lookup-source">No source in the database</dd></div><div class="is-missing"><dt>Tax substitution (ST)</dt><dd class="lookup-value">not found</dd><dd class="lookup-source">No source in the database</dd></div><div class="is-missing"><dt>FCP (state surcharge)</dt><dd class="lookup-value">not found</dd><dd class="lookup-source">No source in the database</dd></div></dl>
+  <p class="pr-foot">Lookup run on a database holding only the TIPI table. Without a source, the program shows no number.</p>
+</figure></div>
 </article>
 <article class="project" aria-labelledby="p-erp-lsdev">
   <div class="project-copy">
